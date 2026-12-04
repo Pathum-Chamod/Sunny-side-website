@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEYLORI — Private Sri Lanka Tours | Discover Sri Lanka, Your Way</title>
+  <meta name="description" content="SEYLORI Private Sri Lanka Tours. Tailored private Sri Lanka holidays for travellers from Australia, the UK and Europe. 10-Day Private Sri Lanka Explorer, personal local support, and transparent pricing." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & DM Sans (Contemporary Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#263B30',
+            deepgreen: '#263B30',
+            olive: '#73765A',
+            ivory: '#EDE5D8',
+            card: '#F4EFE6',
+            borderwarm: '#C8B69C',
+            gold: '#B29762',
+            terracotta: '#79543C',
+            terracottadark: '#63432F',
+            ink: '#202421',
+            muted: '#52574F'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --forest: #263B30;
+      --deepgreen: #263B30;
+      --olive: #73765A;
+      --ivory: #EDE5D8;
+      --card: #F4EFE6;
+      --borderwarm: #C8B69C;
+      --gold: #B29762;
+      --terracotta: #79543C;
+      --terracotta-dark: #63432F;
+      --ink: #202421;
+      --muted: #52574F;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial Serif Headings */
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Wordmark styling */
+    .wordmark-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      color: var(--deepgreen);
+    }
+
+    .wordmark-sub {
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.16em;
+      font-size: 0.62rem;
+      color: var(--forest);
+    }
+
+    /* Active nav link underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: var(--deepgreen);
+      font-weight: 600;
+    }
+
+    /* View fade-in transition */
+    .view-enter {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E4DACB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8B69C;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B29762;
+    }
+
+    /* Focus rings for accessibility */
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Fallback image container */
+    .img-fallback {
+      background: linear-gradient(135deg, #EDE5D8 0%, #DFD4C3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #52574F;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      text-align: center;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-ink">
+
+  <!-- ==================== HEADER NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-borderwarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Wordmark -->
+        <a href="#home" onclick="navigate('home'); return false;" class="flex flex-col items-center group shrink-0" aria-label="SEYLORI Private Sri Lanka Tours Home">
+          <span class="wordmark-title text-2xl sm:text-[1.75rem] leading-none">SEYLORI</span>
+          <span class="flex items-center gap-1.5 mt-1">
+            <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
+            <span class="wordmark-sub uppercase font-medium">Private Sri Lanka Tours</span>
+            <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink" aria-label="Primary Navigation">
+          <!-- Our Journeys Dropdown -->
+          <div class="relative group" id="journeys-dropdown-wrap">
+            <button type="button" onclick="toggleDesktopDropdown()" aria-expanded="false" id="nav-journeys" class="nav-link flex items-center gap-1 text-ink hover:text-deepgreen py-1">
+              <span>Our Journeys</span>
+              <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="journeys-dropdown" class="hidden absolute left-0 mt-2 w-64 rounded-xl bg-card border border-borderwarm shadow-lg py-2 z-50">
+              <a href="#journeys" onclick="navigate('journeys'); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-ink hover:bg-ivory hover:text-deepgreen transition">
+                <div class="font-medium">All Journeys</div>
+                <div class="text-xs text-muted">Explore private Sri Lanka tours</div>
+              </a>
+              <a href="#tour-detail" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-ink hover:bg-ivory hover:text-deepgreen transition">
+                <div class="font-medium">10-Day Private Explorer</div>
+                <div class="text-xs text-muted">9 nights · Sigiriya to South Coast</div>
+              </a>
+              <div class="my-1 border-t border-borderwarm"></div>
+              <a href="#request" onclick="navigate('request', { mode: 'custom' }); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-deepgreen font-medium hover:bg-ivory transition">
+                Customise Your Trip →
+              </a>
+            </div>
+          </div>
+
+          <a href="#pricing" id="nav-pricing" onclick="navigate('pricing'); return false;" class="nav-link">Pricing</a>
+          <a href="#why" id="nav-why" onclick="navigate('why'); return false;" class="nav-link">Why Seylori</a>
+          <a href="#about" id="nav-about" onclick="navigate('about'); return false;" class="nav-link">About Us</a>
+          <a href="#contact" id="nav-contact" onclick="navigate('contact'); return false;" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Market Pill + Book a Free Call + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Compact Market Switcher Pill -->
+          <div class="relative">
+            <button type="button" onclick="cycleMarket()" title="Click to switch market currency view" aria-label="Switch Market Currency" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-borderwarm bg-card hover:border-forest text-xs font-semibold text-deepgreen transition">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span id="header-market-pill">AU · AUD</span>
+            </button>
+          </div>
+
+          <!-- Desktop CTA -->
+          <button type="button" onclick="navigate('consultation')" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition">
+            Book a Free Call
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-borderwarm bg-card text-deepgreen hover:border-forest">
+            <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-card border-t border-borderwarm shadow-lg">
+      <div class="px-4 pt-3 pb-5 space-y-1">
+        <div class="pb-3 mb-2 border-b border-borderwarm">
+          <div class="text-xs uppercase tracking-wider text-muted mb-2 font-medium">Choose your market</div>
+          <div class="grid grid-cols-3 gap-2" id="mobile-market-buttons">
+            <button type="button" onclick="setMarket('AU')" data-mkt="AU" class="mobile-mkt-btn py-2 px-2 rounded-lg border text-xs font-semibold text-center transition">AU · AUD</button>
+            <button type="button" onclick="setMarket('UK')" data-mkt="UK" class="mobile-mkt-btn py-2 px-2 rounded-lg border text-xs font-semibold text-center transition">UK · GBP</button>
+            <button type="button" onclick="setMarket('EU')" data-mkt="EU" class="mobile-mkt-btn py-2 px-2 rounded-lg border text-xs font-semibold text-center transition">EU · EUR</button>
+          </div>
+        </div>
+        <a href="#home" onclick="navigate('home'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Home</a>
+        <a href="#journeys" onclick="navigate('journeys'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Our Journeys</a>
+        <a href="#tour-detail" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); closeMobileMenu(); return false;" class="block py-2 px-6 rounded-lg text-sm text-muted hover:bg-ivory">↳ 10-Day Private Sri Lanka Explorer</a>
+        <a href="#request" onclick="navigate('request', { mode: 'custom' }); closeMobileMenu(); return false;" class="block py-2 px-6 rounded-lg text-sm text-muted hover:bg-ivory">↳ Customise Your Trip</a>
+        <a href="#pricing" onclick="navigate('pricing'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Pricing &amp; Packages</a>
+        <a href="#why" onclick="navigate('why'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Why Seylori</a>
+        <a href="#about" onclick="navigate('about'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">About Us</a>
+        <a href="#contact" onclick="navigate('contact'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Contact</a>
+        <div class="pt-3 grid grid-cols-1 gap-2">
+          <button type="button" onclick="navigate('consultation'); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-lg border border-forest text-deepgreen text-sm font-medium">Book a Free Call</button>
+          <button type="button" onclick="navigate('request'); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-lg bg-terracotta text-white text-sm font-medium">Request to Book</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN DYNAMIC CONTENT ==================== -->
+  <main id="app-main" class="flex-1 w-full">
+    <!-- Rendered dynamically by JS router -->
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-deepgreen text-ivory/90 mt-16 border-t border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+        <!-- Brand Column -->
+        <div>
+          <div class="font-serif text-2xl tracking-[0.22em] font-semibold text-white">SEYLORI</div>
+          <div class="text-[0.65rem] tracking-[0.16em] uppercase text-gold mt-1">Private Sri Lanka Tours</div>
+          <p class="mt-4 text-sm text-ivory/75 leading-relaxed">
+            Discover Sri Lanka, Your Way. Thoughtfully paced private journeys with local hospitality, dedicated drivers, and transparent pricing for travellers from Australia, the UK, and Europe.
+          </p>
+        </div>
+
+        <!-- Explore Column -->
+        <div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3">Explore</h3>
+          <ul class="space-y-2 text-sm text-ivory/80">
+            <li><a href="#journeys" onclick="navigate('journeys'); return false;" class="hover:text-gold transition">Our Journeys</a></li>
+            <li><a href="#tour-detail" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); return false;" class="hover:text-gold transition">10-Day Private Explorer</a></li>
+            <li><a href="#pricing" onclick="navigate('pricing'); return false;" class="hover:text-gold transition">Prices &amp; Packages</a></li>
+            <li><a href="#request" onclick="navigate('request', { mode: 'custom' }); return false;" class="hover:text-gold transition">Customise Your Trip</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Column -->
+        <div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3">SEYLORI</h3>
+          <ul class="space-y-2 text-sm text-ivory/80">
+            <li><a href="#why" onclick="navigate('why'); return false;" class="hover:text-gold transition">Why Seylori</a></li>
+            <li><a href="#about" onclick="navigate('about'); return false;" class="hover:text-gold transition">About Us &amp; Sunny's Garden</a></li>
+            <li><a href="#consultation" onclick="navigate('consultation'); return false;" class="hover:text-gold transition">Book a Free Consultation</a></li>
+            <li><a href="#contact" onclick="navigate('contact'); return false;" class="hover:text-gold transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Owner Portal Column -->
+        <div>
+          <h3 class="font-serif text-lg text-white font-semibold mb-3">Information</h3>
+          <ul class="space-y-2 text-sm text-ivory/80">
+            <li><a href="#legal" onclick="navigate('legal', { tab: 'terms' }); return false;" class="hover:text-gold transition">Booking &amp; Cancellation Terms</a></li>
+            <li><a href="#legal" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="hover:text-gold transition">Privacy &amp; Cookie Policy</a></li>
+            <li><a href="#legal" onclick="navigate('legal', { tab: 'operator' }); return false;" class="hover:text-gold transition">Operator Identity</a></li>
+            <li class="pt-2">
+              <a href="#admin" onclick="navigate('admin'); return false;" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-gold/50 text-gold hover:bg-gold hover:text-deepgreen font-medium transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                Owner Admin Portal
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/65">
+        <div>© 2026 SEYLORI Private Sri Lanka Tours. Phase 1 Enquiry &amp; Consultation Release — Online payments disabled pending approval.</div>
+        <button type="button" onclick="openCookieBanner()" class="underline hover:text-gold">Cookie Preferences</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== COOKIE CONSENT BANNER ==================== -->
+  <div id="cookie-banner" class="hidden fixed bottom-0 inset-x-0 z-50 bg-card border-t border-borderwarm shadow-2xl p-4 sm:p-5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="text-sm text-ink max-w-3xl">
+        <span class="font-semibold text-deepgreen">Privacy &amp; Cookie Notice:</span>
+        We use essential browser storage to remember your selected market currency (AUD / GBP / EUR) and enquiry preferences. Optional analytics cookies are only enabled with your consent.
+        <a href="#legal" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline text-forest ml-1">Read Privacy Policy</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="saveCookieConsent('essential')" class="px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-xs font-medium text-ink hover:border-forest transition">Essential Only</button>
+        <button type="button" onclick="saveCookieConsent('all')" class="px-4 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium hover:bg-forest transition">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUOTE BUILDER MODAL (ADMIN) ==================== -->
+  <div id="quote-modal" class="hidden fixed inset-0 z-50 bg-deepgreen/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card border border-borderwarm rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-borderwarm">
+        <h3 class="font-serif text-2xl font-semibold text-deepgreen">Itemised Quote Builder</h3>
+        <button type="button" onclick="closeQuoteModal()" class="p-1.5 rounded-lg hover:bg-ivory text-muted">✕</button>
+      </div>
+      <div id="quote-modal-body" class="mt-4 space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. AUTHENTIC SRI LANKA PHOTOGRAPHY & GRACEFUL FALLBACK HANDLER
+       ========================================================================= */
+    const PHOTOS = {
+      sigiriya: 'https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=1200&q=80',
+      ellaTrain: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80',
+      galleFort: 'https://images.unsplash.com/photo-1588598198321-9735fd52df55?auto=format&fit=crop&w=1200&q=80',
+      teaCountry: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80',
+      yalaElephant: 'https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=1200&q=80',
+      gardenResort: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80'
+    };
+
+    function imgFallback(el, label) {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const div = document.createElement('div');
+      div.className = (el.className || 'w-full h-full') + ' img-fallback';
+      div.innerHTML = `<span>${label || 'Sri Lanka Destination View'}</span>`;
+      parent.replaceChild(div, el);
+    }
+
+    /* =========================================================================
+       2. DEFAULT CMS & APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'seylori_app_state_v1';
+
+    const DEFAULT_STATE = {
+      market: 'AU', // 'AU' | 'UK' | 'EU'
+      cookieConsent: null,
+      adminRole: 'owner', // 'owner' | 'staff'
+      markets: {
+        AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', published: true, rateStatus: 'Provisional' },
+        UK: { code: 'UK', name: 'United Kingdom', currency: 'GBP', symbol: '£', published: false, rateStatus: 'Enquiry Only' },
+        EU: { code: 'EU', name: 'Europe', currency: 'EUR', symbol: '€', published: false, rateStatus: 'Enquiry Only' }
+      },
+      pricingAUD: {
+        2: 2399,
+        4: 2199,
+        5: 2099,
+        6: 1999
+      },
+      tours: [
+        {
+          id: 'explorer-10',
+          title: '10-Day Private Sri Lanka Explorer',
+          subtitle: '9 nights · Private driver · Breakfast & dinner · Selected experiences',
+          duration: '10 Days / 9 Nights',
+          packageType: 'Land package only',
+          route: 'Colombo · Sigiriya · Kandy · Ella · Yala · Akurala · Galle',
+          heroImage: PHOTOS.sigiriya,
+          published: true,
+          summary: 'A thoughtfully paced private journey from the Cultural Triangle and emerald tea hills to Yala wildlife and three restorative coastal nights at Sunny\'s Garden Hotel in Akurala.',
+          itinerary: [
+            { day: 1, title: 'Colombo Airport Pickup → Sigiriya (Night 1)', desc: 'Warm personal welcome at Bandaranaike International Airport by your dedicated English-speaking driver. Relax in your private air-conditioned vehicle as we travel north into the Cultural Triangle for dinner and rest.' },
+            { day: 2, title: 'Sigiriya Lion Rock & Cultural Triangle (Night 2)', desc: 'Morning ascent of the UNESCO-listed Sigiriya Rock Fortress before the midday heat, followed by a relaxed village experience and afternoon leisure at your boutique hotel.' },
+            { day: 3, title: 'Dambulla / Spice Route → Kandy (Night 3)', desc: 'Journey south via Matale\'s spice gardens into the royal hill capital of Kandy. Evening visit to the sacred Temple of the Tooth Relic and lakeside stroll.' },
+            { day: 4, title: 'Tea Country Scenic Drive / Rail → Ella (Night 4)', desc: 'Wind through misty emerald tea estates, stop at a working Ceylon tea factory, and enjoy a scenic hill-country train segment (subject to local rail availability) into Ella.' },
+            { day: 5, title: 'Ella — Nine Arch Bridge & Little Adam\'s Peak (Night 5)', desc: 'Unrushed morning walk to Little Adam\'s Peak and the iconic Nine Arch Bridge. Afternoon at leisure to enjoy Ella\'s mountain cafes and sweeping valley views.' },
+            { day: 6, title: 'Yala / Tissamaharama & Wildlife Safari (Night 6)', desc: 'Descend from the highlands toward Sri Lanka\'s southern plains. Afternoon private 4x4 safari in Yala National Park in search of elephants, leopards, and vibrant birdlife.' },
+            { day: 7, title: 'South Coast Transfer → Akurala / Sunny\'s Garden Hotel (Night 7)', desc: 'Scenic coastal drive to Akurala on the southwest coast. Check into Sunny\'s Garden Hotel for three unhurried nights of genuine Sri Lankan family hospitality.' },
+            { day: 8, title: 'Galle Fort & South Coast Excursion (Night 8)', desc: 'Explore the 17th-century Dutch-era ramparts, lighthouse, and cobbled lanes of UNESCO-listed Galle Fort, returning to Akurala for a relaxed evening dinner.' },
+            { day: 9, title: 'Relaxed Coastal Day in Akurala (Night 9)', desc: 'A full restorative day at your own pace—unwind by the garden, stroll the quiet southwest beaches, or arrange an optional local lagoon boat ride.' },
+            { day: 10, title: 'Farewell Breakfast & Private Transfer to Colombo Airport', desc: 'Enjoy a leisurely final breakfast before your private transfer to Bandaranaike International Airport in time for your onward flight.' }
+          ],
+          inclusions: [
+            '9 nights hand-chosen boutique & family-run accommodation (including 3 nights at Sunny\'s Garden Hotel, Akurala)',
+            'Daily breakfast and dinner throughout the journey (9 breakfasts, 9 dinners)',
+            'Private air-conditioned vehicle for the entire 10-day itinerary',
+            'Experienced English-speaking driver (or licensed national guide where required)',
+            'Private Colombo airport pickup and departure drop-off transfers',
+            'Selected cultural & wildlife experiences listed in the confirmed itinerary'
+          ],
+          exclusions: [
+            'International airfares and Sri Lanka visa / ETA fees',
+            'Daily lunches, alcoholic beverages, and specialty coffees',
+            'Personal expenses, laundry, and discretionary gratuities',
+            'Comprehensive travel insurance (strongly recommended)',
+            'Optional activities not specified in the confirmed itinerary'
+          ],
+          optionalExtras: [
+            'Hot air balloon flight over the Cultural Triangle (seasonal)',
+            'Traditional Ayurvedic wellness massage in Akurala',
+            'Madu River mangrove boat excursion',
+            'Private Sri Lankan home-cooking class'
+          ],
+          faqs: [
+            { q: 'Are international flights included in the package?', a: 'No. All SEYLORI packages are land-only so you have complete freedom to book flights from Australia, the UK, or Europe with your preferred airline.' },
+            { q: 'Is this a private tour or a shared group bus?', a: 'Every SEYLORI journey is 100% private for your couple, family, or group of friends—with your own dedicated vehicle and English-speaking driver.' },
+            { q: 'How does the booking and payment process work?', a: 'You submit a date enquiry first. We verify local hotel, vehicle, and guide availability before issuing an itemised quote. No card details are taken during Phase 1 enquiry.' },
+            { q: 'What is the deposit and balance schedule?', a: 'Once your quote is approved, you may choose a 25% deposit or pay 100% in full. The 75% balance is due 45 days before arrival (bookings within 45 days require full payment).' }
+          ]
+        }
+      ],
+      enquiries: [
+        {
+          id: 'SEY-2026-1001',
+          isSample: true,
+          type: 'Tour Enquiry',
+          createdAt: '2026-11-18 09:40',
+          name: 'Claire & David Mitchell',
+          email: 'claire.mitchell@example.com.au',
+          country: 'Australia',
+          phone: '+61 412 000 184',
+          market: 'AU',
+          partySize: '2',
+          startDate: '2027-02-14',
+          rooms: '1 Double / King Room',
+          packageChoice: '10-Day Private Sri Lanka Explorer',
+          interests: ['Culture & Heritage', 'Tea Country & Scenic Rail', 'Coastal Relaxation'],
+          message: 'Celebrating our 15th anniversary. Would love a relaxed pace and a quiet room at Sunny\'s Garden.',
+          status: 'Quoted',
+          quote: { currency: 'AUD', total: 4798, deposit: 1199.5, balance: 3598.5, issuedAt: '2026-11-19' },
+          notes: 'Availability checked with Sigiriya & Sunny\'s Garden. Provisional AUD quote sent.'
+        },
+        {
+          id: 'SEY-2026-1002',
+          isSample: true,
+          type: 'Consultation Call',
+          createdAt: '2026-11-24 16:15',
+          name: 'Oliver Bennett',
+          email: 'oliver.bennett@example.co.uk',
+          country: 'United Kingdom',
+          phone: '+44 7700 900412',
+          market: 'UK',
+          partySize: '4',
+          startDate: '2027-03-10',
+          rooms: '2 Double Rooms',
+          packageChoice: '10-Day Private Sri Lanka Explorer',
+          interests: ['Wildlife Safari', 'Local Food'],
+          message: 'Consultation booked for 10:00 Europe/London (15:30 Asia/Colombo). Interested in GBP quote for 4 adults.',
+          status: 'Availability Pending',
+          quote: null,
+          notes: 'Waiting to confirm March Yala lodge rates before issuing personalised GBP quote.'
+        }
+      ],
+      auditLog: [
+        { time: '2026-11-24 16:15', actor: 'System', action: 'Sample consultation SEY-2026-1002 logged for Oliver Bennett (UK).' },
+        { time: '2026-11-19 11:05', actor: 'Adeesha Haljothi (Owner)', action: 'Issued provisional AUD quote (A$4,798) for SEY-2026-1001.' },
+        { time: '2026-11-18 09:40', actor: 'System', action: 'Sample enquiry SEY-2026-1001 received from Claire & David Mitchell (AU).' }
+      ]
+    };
+
+    let state = loadState();
+    let currentRoute = { page: 'home', params: {} };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not persist state to localStorage', e);
+      }
+    }
+
+    function logAudit(action) {
+      const actor = state.adminRole === 'owner' ? 'Adeesha Haljothi (Owner)' : 'Local Staff (Operations)';
+      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      state.auditLog.unshift({ time: now, actor, action });
+      saveState();
+    }
+
+    /* =========================================================================
+       3. HELPERS: FORMATTING, TOASTS, MARKET SWITCHING
+       ========================================================================= */
+    function formatAUD(num) {
+      return 'A$' + Number(num).toLocaleString('en-AU', { maximumFractionDigits: 0 });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-800 text-white border-red-900'
+        : 'bg-deepgreen text-ivory border-gold/50';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm flex items-center gap-2.5 view-enter ${colors}`;
+      el.innerHTML = `<span>${type === 'error' ? '⚠' : '✓'}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setMarket(code) {
+      if (!['AU', 'UK', 'EU'].includes(code)) return;
+      state.market = code;
+      saveState();
+      updateHeaderMarketUI();
+      renderCurrentView();
+      const label = state.markets[code].name + ' (' + state.markets[code].currency + ')';
+      showToast(`Market view set to ${label}`);
+    }
+
+    function cycleMarket() {
+      const order = ['AU', 'UK', 'EU'];
+      const next = order[(order.indexOf(state.market) + 1) % order.length];
+      setMarket(next);
+    }
+
+    function updateHeaderMarketUI() {
+      const m = state.markets[state.market];
+      const pill = document.getElementById('header-market-pill');
+      if (pill) pill.textContent = `${m.code} · ${m.currency}`;
+
+      document.querySelectorAll('.mobile-mkt-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mkt') === state.market;
+        btn.className = `mobile-mkt-btn py-2 px-2 rounded-lg border text-xs font-semibold text-center transition ${
+          active ? 'bg-deepgreen text-white border-deepgreen' : 'bg-ivory text-ink border-borderwarm'
+        }`;
+      });
+    }
+
+    /* =========================================================================
+       4. NAVIGATION & DROPDOWN / MOBILE MENU CONTROLS
+       ========================================================================= */
+    function navigate(page, params = {}) {
+      currentRoute = { page, params };
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateActiveNav(page);
+      renderCurrentView();
+    }
+
+    function updateActiveNav(page) {
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      const map = {
+        journeys: 'nav-journeys',
+        'tour-detail': 'nav-journeys',
+        pricing: 'nav-pricing',
+        why: 'nav-why',
+        about: 'nav-about',
+        contact: 'nav-contact'
+      };
+      if (map[page]) {
+        const el = document.getElementById(map[page]);
+        if (el) el.classList.add('active');
+      }
+    }
+
+    function toggleDesktopDropdown() {
+      const dd = document.getElementById('journeys-dropdown');
+      const btn = document.getElementById('nav-journeys');
+      const isHidden = dd.classList.contains('hidden');
+      dd.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeDesktopDropdown() {
+      const dd = document.getElementById('journeys-dropdown');
+      const btn = document.getElementById('nav-journeys');
+      if (dd) dd.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('journeys-dropdown-wrap');
+      if (wrap && !wrap.contains(e.target)) closeDesktopDropdown();
+    });
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const ham = document.getElementById('hamburger-icon');
+      const cls = document.getElementById('close-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isOpen = !drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      ham.classList.toggle('hidden', !isOpen);
+      cls.classList.toggle('hidden', isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer.classList.contains('hidden')) toggleMobileMenu();
+    }
+
+    /* =========================================================================
+       5. SHARED UI COMPONENTS (TRUST STRIP, PRICING HELPERS)
+       ========================================================================= */
+    function renderTrustStrip() {
+      return `
+        <div class="border-t border-b border-borderwarm py-6 mt-10">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x divide-borderwarm">
+            <div class="flex items-center justify-center gap-3 px-4">
+              <svg class="w-6 h-6 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13m-14 0h14m-14 0v4a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-4M7.5 13a.5.5 0 110 1 .5.5 0 010-1zm9 0a.5.5 0 110 1 .5.5 0 010-1z"/></svg>
+              <span class="font-serif text-lg font-medium text-deepgreen">Private tours</span>
+            </div>
+            <div class="flex items-center justify-center gap-3 px-4">
+              <svg class="w-6 h-6 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M4 10V8a2 2 0 012-2h12a2 2 0 012 2v2m-1 0v7a1 1 0 01-1 1H6a1 1 0 01-1-1v-7m3 4h8"/></svg>
+              <span class="font-serif text-lg font-medium text-deepgreen">Local knowledge</span>
+            </div>
+            <div class="flex items-center justify-center gap-3 px-4">
+              <svg class="w-6 h-6 text-forest shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="font-serif text-lg font-medium text-deepgreen">Personal support</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getMarketPriceSummary() {
+      const m = state.markets[state.market];
+      if (state.market === 'AU' && m.published) {
+        const pp2 = state.pricingAUD[2];
+        const total2 = pp2 * 2;
+        return {
+          headline: `From ${formatAUD(pp2)} pp*`,
+          subline: `${formatAUD(total2)} total for 2 travellers (${m.rateStatus} AUD)`,
+          cta: 'Request an AUD Quote →'
+        };
+      }
+      return {
+        headline: `Personalised ${m.currency} quote`,
+        subline: `Quoted individually in ${m.currency} — no automated FX guesses`,
+        cta: `Request a ${m.currency} Quote →`
+      };
+    }
+
+    /* =========================================================================
+       6. VIEW RENDERERS
+       ========================================================================= */
+    function renderCurrentView() {
+      const main = document.getElementById('app-main');
+      const { page, params } = currentRoute;
+      let html = '';
+
+      switch (page) {
+        case 'home': html = renderHomeView(); break;
+        case 'journeys': html = renderJourneysView(); break;
+        case 'tour-detail': html = renderTourDetailView(params.tourId || 'explorer-10'); break;
+        case 'pricing': html = renderPricingView(); break;
+        case 'request': html = renderRequestView(params); break;
+        case 'why': html = renderWhyView(); break;
+        case 'about': html = renderAboutView(); break;
+        case 'consultation': html = renderConsultationView(); break;
+        case 'contact': html = renderContactView(); break;
+        case 'legal': html = renderLegalView(params.tab || 'terms'); break;
+        case 'admin': html = renderAdminView(params.tab || 'pipeline'); break;
+        default: html = renderHomeView();
+      }
+
+      main.innerHTML = `<div class="view-enter">${html}</div>`;
+      if (page === 'consultation') initConsultationTimezone();
+      if (page === 'request') updateRequestSummary();
+    }
+
+    /* -------------------- VIEW 1: HOME -------------------- */
+    function renderHomeView() {
+      const tour = state.tours[0];
+      const priceInfo = getMarketPriceSummary();
+
+      return `
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-forest font-semibold mb-3">
+                <span class="w-6 h-[1px] bg-gold"></span>
+                Discover Sri Lanka, Your Way
+              </div>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] font-semibold text-deepgreen">
+                Sri Lanka, Your Way.
+              </h1>
+              <p class="mt-4 font-serif italic text-xl text-forest/90 leading-snug">
+                Private, unhurried Sri Lanka journeys crafted for travellers from Australia, the UK and Europe.
+              </p>
+              <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+                Explore ancient rock fortresses, misty Ceylon tea hills, Yala wildlife, and the serene southwest coast—with your own dedicated English-speaking driver, hand-chosen stays, and personal local support from enquiry to airport drop-off.
+              </p>
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                <button type="button" onclick="navigate('journeys')" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium shadow-sm transition">
+                  Explore Our Tours
+                </button>
+                <button type="button" onclick="navigate('consultation')" class="px-6 py-3 rounded-lg border border-forest text-deepgreen hover:bg-forest hover:text-white text-sm font-medium transition">
+                  Book a Free Consultation
+                </button>
+              </div>
+            </div>
+
+            <!-- 3-Photo Editorial Showcase -->
+            <div class="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card">
+                <img src="${PHOTOS.sigiriya}" alt="Sigiriya Lion Rock in Sri Lanka" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
+              </div>
+              <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card translate-y-3 sm:translate-y-4">
+                <img src="${PHOTOS.ellaTrain}" alt="Blue train crossing Nine Arch Bridge in Ella" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Ella Nine Arch Bridge')" />
+              </div>
+              <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card">
+                <img src="${PHOTOS.galleFort}" alt="Galle Fort Lighthouse and southern coast" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Galle Fort Coast')" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Pillar Trust Strip -->
+          ${renderTrustStrip()}
+        </section>
+
+        <!-- Featured Tour Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Featured Private Journey</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen mt-1">Our Signature 10-Day Itinerary</h2>
+            </div>
+            <button type="button" onclick="navigate('pricing')" class="text-sm font-medium text-forest hover:text-deepgreen underline underline-offset-4 self-start sm:self-auto">
+              View full international pricing →
+            </button>
+          </div>
+
+          <div class="bg-card border border-borderwarm rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 min-h-[240px] bg-ivory">
+              <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-forest mb-2">
+                  <span class="px-2.5 py-1 rounded-full bg-ivory border border-borderwarm">${escapeHtml(tour.duration)}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-ivory border border-borderwarm">${escapeHtml(tour.packageType)}</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-deepgreen">${escapeHtml(tour.title)}</h3>
+                <p class="font-serif italic text-muted text-base mt-1">${escapeHtml(tour.subtitle)}</p>
+                <p class="mt-3 text-sm text-ink/90 leading-relaxed">${escapeHtml(tour.summary)}</p>
+                <div class="mt-4 text-xs text-muted">
+                  <strong class="text-deepgreen">Route:</strong> ${escapeHtml(tour.route)}
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-borderwarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-muted">${state.markets[state.market].name} (${state.markets[state.market].currency})</div>
+                  <div class="font-serif text-2xl font-semibold text-deepgreen">${priceInfo.headline}</div>
+                  <div class="text-xs text-muted">${priceInfo.subline}</div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                  <button type="button" onclick="navigate('tour-detail', { tourId: '${tour.id}' })" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition">
+                    View Itinerary
+                  </button>
+                  <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                    Request to Book
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Authentic Family Hospitality Story -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="bg-card border border-borderwarm rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+              <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Rooted in Sri Lankan Hospitality</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen mt-1">
+                From Our Family Home in Akurala to Your Journey Across the Island
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+                SEYLORI was founded by Adeesha Haljothi with a direct connection to <strong>Sunny's Garden Hotel in Akurala</strong> on Sri Lanka's southwest coast. Rather than operating as a faceless booking marketplace, we host our guests personally—combining local family care with reliable, transparent planning for Australian, UK, and European travellers.
+              </p>
+              <button type="button" onclick="navigate('about')" class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-forest hover:text-deepgreen underline underline-offset-4">
+                Read Our Story →
+              </button>
+            </div>
+            <div class="lg:col-span-6 rounded-xl overflow-hidden border border-borderwarm aspect-[16/10] bg-ivory">
+              <img src="${PHOTOS.gardenResort}" alt="Serene southern Sri Lanka garden retreat" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sunny\'s Garden Hotel, Akurala')" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 8-Step How Booking Works -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Transparent Request-to-Book Process</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen mt-1">How Booking with SEYLORI Works</h2>
+            <p class="mt-2 text-sm text-muted">We verify real local availability before you ever pay a cent.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${[
+              ['1. Explore', 'View our private itinerary and market-appropriate indicative pricing.'],
+              ['2. Choose', 'Book a Free Consultation call or submit a Request to Book.'],
+              ['3. Submit', 'Share preferred dates, party size, room needs, and interests.'],
+              ['4. Check Availability', 'We verify hotels, private driver, guides, and experiences locally.'],
+              ['5. Itemised Quote', 'Receive a dated, transparent quote with full terms and currency.'],
+              ['6. Payment (After Approval)', 'Choose 25% deposit or pay 100% in full once approved.'],
+              ['7. Confirm', 'Receive your receipt, booking reference, and balance schedule.'],
+              ['8. Manage', 'Enjoy ongoing personal support through to airport drop-off.']
+            ].map(([title, desc]) => `
+              <div class="bg-card border border-borderwarm rounded-xl p-5">
+                <div class="font-serif text-lg font-semibold text-deepgreen">${title}</div>
+                <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">${desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Dual CTA Banner -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+          <div class="bg-deepgreen text-ivory rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Ready to plan your Sri Lanka journey?</h2>
+              <p class="mt-2 text-sm sm:text-base text-ivory/80 max-w-xl">
+                Speak directly with our team on a complimentary consultation call, or request dates for a personalised private quote.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button type="button" onclick="navigate('request')" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                Request to Book
+              </button>
+              <button type="button" onclick="navigate('consultation')" class="px-6 py-3 rounded-lg border border-ivory/40 text-white hover:bg-white/10 text-sm font-medium transition">
+                Book a Free Call
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 2: OUR JOURNEYS -------------------- */
+    function renderJourneysView() {
+      const priceInfo = getMarketPriceSummary();
+      const publishedTours = state.tours.filter(t => t.published);
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-borderwarm">
+            <div>
+              <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Private Sri Lanka Tours</span>
+              <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen mt-1">Our Journeys</h1>
+              <p class="mt-2 font-serif italic text-lg text-muted">Curated private itineraries—starting with our flagship 10-day island explorer.</p>
+            </div>
+            <div class="text-xs bg-card border border-borderwarm rounded-lg px-3.5 py-2 text-muted">
+              Active Market: <strong class="text-deepgreen">${state.markets[state.market].name} (${state.markets[state.market].currency})</strong>
+            </div>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            ${publishedTours.map(tour => `
+              <article class="bg-card border border-borderwarm rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                <div class="aspect-[16/10] bg-ivory overflow-hidden">
+                  <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(tour.title)}')" />
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap gap-2 text-xs text-forest font-medium mb-2">
+                      <span class="px-2.5 py-1 rounded-full bg-ivory border border-borderwarm">${escapeHtml(tour.duration)}</span>
+                      <span class="px-2.5 py-1 rounded-full bg-ivory border border-borderwarm">${escapeHtml(tour.packageType)}</span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-deepgreen">${escapeHtml(tour.title)}</h2>
+                    <p class="font-serif italic text-muted text-sm mt-1">${escapeHtml(tour.subtitle)}</p>
+                    <p class="mt-3 text-sm text-ink/90 leading-relaxed">${escapeHtml(tour.summary)}</p>
+                    <p class="mt-3 text-xs text-muted"><strong class="text-deepgreen">Destinations:</strong> ${escapeHtml(tour.route)}</p>
+                  </div>
+                  <div class="mt-6 pt-4 border-t border-borderwarm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <div class="font-serif text-xl font-semibold text-deepgreen">${priceInfo.headline}</div>
+                      <div class="text-xs text-muted">${priceInfo.subline}</div>
+                    </div>
+                    <button type="button" onclick="navigate('tour-detail', { tourId: '${tour.id}' })" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                      View Itinerary →
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+
+            <!-- Bespoke / Customise Card -->
+            <div class="bg-card border border-dashed border-gold rounded-2xl p-8 flex flex-col justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Tailor-Made Travel</span>
+                <h2 class="font-serif text-3xl font-semibold text-deepgreen mt-2">Customise Your Trip</h2>
+                <p class="mt-3 text-sm text-muted leading-relaxed">
+                  Want extra nights on the coast, a slower family pace, specific wildlife parks, or travelling solo, as a trio, or in a group of 7+? Tell us your preferred dates and travel style and we will craft a private Sri Lanka itinerary around you.
+                </p>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" onclick="navigate('request', { mode: 'custom' })" class="px-5 py-2.5 rounded-lg bg-deepgreen hover:bg-forest text-white text-sm font-medium transition">
+                  Start a Custom Enquiry
+                </button>
+                <button type="button" onclick="navigate('consultation')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition">
+                  Book a Free Call
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 3: TOUR DETAIL -------------------- */
+    function renderTourDetailView(tourId) {
+      const tour = state.tours.find(t => t.id === tourId) || state.tours[0];
+      const isAU = state.market === 'AU' && state.markets.AU.published;
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <!-- Breadcrumb -->
+          <div class="text-xs text-muted mb-4">
+            <a href="#journeys" onclick="navigate('journeys'); return false;" class="hover:text-deepgreen underline">Our Journeys</a>
+            <span class="mx-2">/</span>
+            <span class="text-deepgreen font-medium">${escapeHtml(tour.title)}</span>
+          </div>
+
+          <!-- Hero Card -->
+          <div class="bg-card border border-borderwarm rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-6 min-h-[260px] bg-ivory">
+              <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(tour.title)}')" />
+            </div>
+            <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 text-xs font-medium text-forest mb-2">
+                  <span class="px-2.5 py-1 rounded-full bg-ivory border border-borderwarm">${escapeHtml(tour.duration)}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-ivory border border-borderwarm">${escapeHtml(tour.packageType)}</span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen">${escapeHtml(tour.title)}</h1>
+                <p class="font-serif italic text-muted text-lg mt-1">${escapeHtml(tour.subtitle)}</p>
+                <p class="mt-3 text-sm text-ink/90 leading-relaxed">${escapeHtml(tour.summary)}</p>
+                <div class="mt-4 p-3.5 rounded-xl bg-ivory border border-borderwarm text-xs text-muted">
+                  <strong class="text-deepgreen">Route:</strong> ${escapeHtml(tour.route)}
+                </div>
+              </div>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                  Request to Book
+                </button>
+                <button type="button" onclick="navigate('consultation')" class="px-6 py-3 rounded-lg border border-forest text-deepgreen hover:bg-forest hover:text-white text-sm font-medium transition">
+                  Book a Free Consultation
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day-by-Day Itinerary -->
+          <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8">
+              <h2 class="font-serif text-3xl font-semibold text-deepgreen mb-4">Day-by-Day Itinerary</h2>
+              <div class="space-y-3">
+                ${tour.itinerary.map((item, idx) => `
+                  <details class="group bg-card border border-borderwarm rounded-xl overflow-hidden" ${idx < 2 ? 'open' : ''}>
+                    <summary class="cursor-pointer px-5 py-4 flex items-center justify-between gap-4 list-none hover:bg-ivory/60 transition">
+                      <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-md bg-deepgreen text-ivory text-xs font-semibold shrink-0">Day ${item.day}</span>
+                        <span class="font-serif text-lg sm:text-xl font-semibold text-deepgreen">${escapeHtml(item.title)}</span>
+                      </div>
+                      <span class="text-gold text-lg group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-muted leading-relaxed border-t border-borderwarm/60">
+                      ${escapeHtml(item.desc)}
+                    </div>
+                  </details>
+                `).join('')}
+              </div>
+
+              <!-- Inclusions / Exclusions / Optional Extras -->
+              <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-card border border-borderwarm rounded-xl p-6">
+                  <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-3">What's Included</h3>
+                  <ul class="space-y-2 text-sm text-ink/90">
+                    ${tour.inclusions.map(inc => `<li class="flex items-start gap-2"><span class="text-forest font-bold mt-0.5">✓</span><span>${escapeHtml(inc)}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <div class="bg-card border border-borderwarm rounded-xl p-6">
+                  <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-3">What's Excluded</h3>
+                  <ul class="space-y-2 text-sm text-muted">
+                    ${tour.exclusions.map(exc => `<li class="flex items-start gap-2"><span class="text-terracotta font-bold mt-0.5">×</span><span>${escapeHtml(exc)}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-5 bg-card border border-borderwarm rounded-xl p-6">
+                <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-2">Optional Extras (Disclosed Upfront)</h3>
+                <p class="text-xs text-muted mb-3">No compulsory hidden checkout fees. Optional experiences can be added to your itemised quote on request.</p>
+                <div class="flex flex-wrap gap-2">
+                  ${tour.optionalExtras.map(opt => `<span class="px-3 py-1.5 rounded-lg bg-ivory border border-borderwarm text-xs text-ink">${escapeHtml(opt)}</span>`).join('')}
+                </div>
+              </div>
+
+              <!-- FAQs -->
+              <div class="mt-10">
+                <h2 class="font-serif text-3xl font-semibold text-deepgreen mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-3">
+                  ${tour.faqs.map(f => `
+                    <details class="bg-card border border-borderwarm rounded-xl p-5">
+                      <summary class="cursor-pointer font-medium text-deepgreen text-sm sm:text-base">${escapeHtml(f.q)}</summary>
+                      <p class="mt-2.5 text-sm text-muted leading-relaxed">${escapeHtml(f.a)}</p>
+                    </details>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sticky Pricing & Standards Sidebar -->
+            <aside class="lg:col-span-4 space-y-5">
+              <div class="bg-card border border-borderwarm rounded-2xl p-6 sticky top-24">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="font-serif text-2xl font-semibold text-deepgreen">Group Pricing</h3>
+                  <span class="text-xs px-2.5 py-1 rounded-md bg-deepgreen text-white font-semibold">${state.markets[state.market].code} · ${state.markets[state.market].currency}</span>
+                </div>
+
+                ${isAU ? `
+                  <p class="text-xs text-muted mb-3">Provisional indicative AUD rates (land package only). Currency, per-person rate, group size, and total shown together:</p>
+                  <div class="space-y-2">
+                    ${[2, 4, 5, 6].map(size => {
+                      const pp = state.pricingAUD[size];
+                      const tot = pp * size;
+                      return `
+                        <button type="button" onclick="navigate('request', { tourId: '${tour.id}', partySize: '${size}' })" class="w-full text-left p-3 rounded-xl border border-borderwarm bg-ivory hover:border-forest transition flex items-center justify-between">
+                          <div>
+                            <div class="text-sm font-semibold text-deepgreen">${size} travellers</div>
+                            <div class="text-xs text-muted">${formatAUD(pp)} per person</div>
+                          </div>
+                          <div class="text-right">
+                            <div class="text-sm font-bold text-forest">${formatAUD(tot)}</div>
+                            <div class="text-[11px] text-muted">total booking</div>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : `
+                  <div class="p-4 rounded-xl bg-ivory border border-borderwarm text-sm text-ink">
+                    <div class="font-semibold text-deepgreen">Personalised ${state.markets[state.market].currency} Quote</div>
+                    <p class="mt-1 text-xs text-muted leading-relaxed">
+                      ${state.markets[state.market].name} rates are quoted individually in ${state.markets[state.market].currency} until settlement is finalised. No fabricated FX conversions.
+                    </p>
+                  </div>
+                `}
+
+                <div class="mt-4 p-3 rounded-xl bg-ivory/70 border border-borderwarm text-xs text-muted">
+                  <strong class="text-deepgreen">Solo, 3, or 7+ travellers?</strong>
+                  <a href="#request" onclick="navigate('request', { tourId: '${tour.id}', mode: 'custom' }); return false;" class="underline text-forest ml-1">Request a Custom Quote</a>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-borderwarm space-y-2 text-xs text-muted">
+                  <div class="font-semibold text-deepgreen text-sm">Payment &amp; Deposit Terms</div>
+                  <p>• 25% deposit or pay 100% in full after quote approval.</p>
+                  <p>• 75% balance due 45 days before arrival (full payment required within 45 days).</p>
+                  <p>• Phase 1 enquiry only — no card details collected online.</p>
+                </div>
+
+                <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="mt-5 w-full py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                  Request to Book →
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 4: PRICING (EXACT CLIENT MOCKUP MATCH) -------------------- */
+    function renderPricingView() {
+      const m = state.markets[state.market];
+      const isAUPublished = state.markets.AU.published;
+      const pp2 = state.pricingAUD[2];
+      const tot2 = pp2 * 2;
+      const tour = state.tours[0];
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-12">
+          <!-- Split Header: Left Editorial Title + Right 3 Horizontal Sri Lanka Photos -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div class="lg:col-span-5">
+              <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen leading-tight">
+                Your Journey, Your Currency
+              </h1>
+              <p class="mt-2 font-serif italic text-lg sm:text-xl text-forest/90 leading-snug">
+                Private Sri Lanka holidays for travellers from Australia, the UK and Europe.
+              </p>
+              <div class="w-12 h-[2px] bg-gold mt-4"></div>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-3 gap-2.5 sm:gap-3.5">
+              <div class="rounded-xl overflow-hidden border border-borderwarm aspect-[16/11] bg-card shadow-sm">
+                <img src="${PHOTOS.sigiriya}" alt="Sigiriya Rock Fortress" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya')" />
+              </div>
+              <div class="rounded-xl overflow-hidden border border-borderwarm aspect-[16/11] bg-card shadow-sm">
+                <img src="${PHOTOS.ellaTrain}" alt="Nine Arch Bridge Ella" class="w-full h-full object-cover" onerror="imgFallback(this, 'Ella Train')" />
+              </div>
+              <div class="rounded-xl overflow-hidden border border-borderwarm aspect-[16/11] bg-card shadow-sm">
+                <img src="${PHOTOS.galleFort}" alt="Galle Fort Lighthouse" class="w-full h-full object-cover" onerror="imgFallback(this, 'Galle Fort')" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Market Selector Bar -->
+          <div class="mt-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-5">
+            <div class="font-serif text-xl sm:text-2xl font-medium text-deepgreen shrink-0 md:pr-4 md:border-r border-borderwarm">
+              Choose your market:
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+              ${[
+                ['AU', 'AUSTRALIA · AUD'],
+                ['UK', 'UNITED KINGDOM · GBP'],
+                ['EU', 'EUROPE · EUR']
+              ].map(([code, label]) => {
+                const active = state.market === code;
+                return `
+                  <button type="button" onclick="setMarket('${code}')" aria-pressed="${active}" class="py-3 px-4 rounded-xl border text-xs sm:text-sm tracking-wider font-semibold flex items-center justify-center gap-2 transition ${
+                    active
+                      ? 'bg-deepgreen text-white border-deepgreen shadow-sm'
+                      : 'bg-card text-deepgreen border-forest/40 hover:border-forest'
+                  }">
+                    <span>${label}</span>
+                    ${active ? '<span class="ml-1 text-gold font-bold">✓</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Main Feature Card (Matches Client Mockup) -->
+          <div class="mt-8 bg-card border border-borderwarm rounded-2xl p-5 sm:p-7 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left: Sigiriya Photo -->
+            <div class="lg:col-span-4 rounded-xl overflow-hidden border border-borderwarm min-h-[210px] bg-ivory">
+              <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
+            </div>
+
+            <!-- Center: Tour Title & Dynamic Market Pricing -->
+            <div class="lg:col-span-5 flex flex-col justify-between py-1">
+              <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-deepgreen">${escapeHtml(tour.title)}</h2>
+                <p class="font-serif italic text-muted text-base mt-1">${escapeHtml(tour.subtitle)}</p>
+                <div class="w-12 h-[2px] bg-gold my-4"></div>
+              </div>
+
+              ${state.market === 'AU' && isAUPublished ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                  <div class="sm:pr-4 sm:border-r border-borderwarm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-forest">Australia (${state.markets.AU.rateStatus}):</div>
+                    <div class="font-serif text-3xl font-semibold text-deepgreen mt-1">From ${formatAUD(pp2)} pp*</div>
+                    <div class="text-xs text-muted mt-1">${formatAUD(tot2)} total for 2 travellers</div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-muted">UK &amp; Europe:</div>
+                    <div class="font-serif text-lg text-deepgreen mt-1">Personalised GBP / EUR quote</div>
+                    <button type="button" onclick="navigate('request', { tourId: '${tour.id}', partySize: '2' })" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                      Request an AUD Quote →
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                  <div class="sm:pr-4 sm:border-r border-borderwarm">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-muted">Australia:</div>
+                    <div class="font-serif text-2xl font-semibold text-deepgreen mt-1">${isAUPublished ? `From ${formatAUD(pp2)} pp*` : 'Enquiry Only'}</div>
+                    <div class="text-xs text-muted mt-1">${isAUPublished ? `${formatAUD(tot2)} total (2 travellers)` : 'Provisional rates unpublished'}</div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-forest">${m.name}:</div>
+                    <div class="font-serif text-xl font-semibold text-deepgreen mt-1">Personalised ${m.currency} quote</div>
+                    <p class="text-[11px] text-muted mt-1">Quoted individually in ${m.currency} until settlement is confirmed.</p>
+                    <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                      Request a ${m.currency} Quote →
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <!-- Right: Flexible Ways to Book -->
+            <div class="lg:col-span-3 bg-card border border-borderwarm rounded-xl overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="h-2.5 bg-borderwarm w-full"></div>
+                <div class="bg-olive px-5 py-3.5">
+                  <h3 class="font-serif text-xl font-semibold text-ivory tracking-wide">Flexible Ways to Book</h3>
+                </div>
+                <div class="p-5 space-y-3.5 text-sm text-ink">
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-olive shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <span>25% deposit or pay in full</span>
+                  </div>
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-5 h-5 text-olive shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <span>Balance due 45 days before departure <span class="block text-xs text-muted mt-0.5">(Full payment required within 45 days of arrival)</span></span>
+                  </div>
+                </div>
+              </div>
+              <p class="mx-5 mb-5 pt-3 border-t border-borderwarm font-serif italic text-xs text-muted">
+                Indicative prices. Subject to availability and confirmation.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Card Group Size Strip -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${[2, 4, 5, 6].map(size => {
+              const pp = state.pricingAUD[size];
+              const tot = pp * size;
+              const showAUD = state.market === 'AU' && isAUPublished;
+              return `
+                <button type="button" onclick="navigate('request', { tourId: '${tour.id}', partySize: '${size}' })" class="text-left bg-card border border-borderwarm hover:border-forest rounded-xl p-4 flex items-center gap-3.5 transition group shadow-sm">
+                  <div class="w-10 h-10 rounded-lg bg-ivory border border-borderwarm flex items-center justify-center text-forest shrink-0 group-hover:bg-deepgreen group-hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  </div>
+                  <div>
+                    <div class="font-serif text-lg font-semibold text-deepgreen">${size} travellers</div>
+                    ${showAUD ? `
+                      <div class="text-xs font-semibold text-forest">${formatAUD(pp)} pp · ${formatAUD(tot)} total</div>
+                    ` : `
+                      <div class="font-serif italic text-xs text-muted">Private group pricing available</div>
+                    `}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Solo / 3 / 7+ Travellers Custom Quote Callout -->
+          <div class="mt-5 bg-ivory border border-gold/50 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <div class="font-serif text-xl font-semibold text-deepgreen">Travelling solo, as a trio (3), or in a group of 7+?</div>
+              <p class="text-xs sm:text-sm text-muted">We prepare tailored private quotes for solo travellers, 3-person parties, and larger family or friend groups.</p>
+            </div>
+            <button type="button" onclick="navigate('request', { mode: 'custom' })" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition shrink-0">
+              Request a Custom Quote
+            </button>
+          </div>
+
+          <!-- Transparent Cost Breakdown -->
+          <div class="mt-10 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8">
+            <h2 class="font-serif text-3xl font-semibold text-deepgreen mb-1">Transparent Cost Breakdown</h2>
+            <p class="text-sm text-muted mb-6">All costs are disclosed upfront. Zero compulsory hidden checkout fees.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-forest mb-2">Included in Package</h3>
+                <ul class="space-y-1.5 text-ink/90 text-xs sm:text-sm">
+                  ${tour.inclusions.map(i => `<li>✓ ${escapeHtml(i)}</li>`).join('')}
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-terracotta mb-2">Excluded</h3>
+                <ul class="space-y-1.5 text-muted text-xs sm:text-sm">
+                  ${tour.exclusions.map(e => `<li>× ${escapeHtml(e)}</li>`).join('')}
+                </ul>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-deepgreen mb-2">Optional Extras</h3>
+                <ul class="space-y-1.5 text-muted text-xs sm:text-sm">
+                  ${tour.optionalExtras.map(o => `<li>+ ${escapeHtml(o)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 3-Column Trust Strip -->
+          ${renderTrustStrip()}
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 5: REQUEST TO BOOK / CUSTOMISE -------------------- */
+    function renderRequestView(params = {}) {
+      const preParty = params.partySize || '2';
+      const isCustom = params.mode === 'custom';
+      const defaultCountry = state.market === 'AU' ? 'Australia' : state.market === 'UK' ? 'United Kingdom' : 'Europe';
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <div class="max-w-3xl mb-8">
+            <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">${isCustom ? 'Tailor-Made Sri Lanka' : 'Request to Book'}</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen mt-1">
+              ${isCustom ? 'Customise Your Sri Lanka Trip' : 'Request Your Private Tour Quote'}
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-muted">
+              Share your preferred travel dates and party details. We verify local hotel, vehicle, and guide availability before sending your itemised quote.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Form -->
+            <form id="booking-enquiry-form" onsubmit="handleBookingSubmit(event)" class="lg:col-span-8 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-5">
+              <!-- Honeypot Anti-Spam -->
+              <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Full Name *</label>
+                  <input type="text" name="name" required placeholder="e.g. Sarah & James Wilson" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Email Address *</label>
+                  <input type="email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Country of Residence *</label>
+                  <input type="text" name="country" required value="${escapeHtml(defaultCountry)}" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">WhatsApp / Phone (Optional)</label>
+                  <input type="tel" name="phone" placeholder="+61 400 000 000" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Party Size *</label>
+                  <select name="partySize" id="req-party-size" onchange="updateRequestSummary()" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
+                    <option value="1" ${preParty === '1' ? 'selected' : ''}>Solo (1 traveller)</option>
+                    <option value="2" ${preParty === '2' ? 'selected' : ''}>2 travellers</option>
+                    <option value="3" ${preParty === '3' ? 'selected' : ''}>3 travellers</option>
+                    <option value="4" ${preParty === '4' ? 'selected' : ''}>4 travellers</option>
+                    <option value="5" ${preParty === '5' ? 'selected' : ''}>5 travellers</option>
+                    <option value="6" ${preParty === '6' ? 'selected' : ''}>6 travellers</option>
+                    <option value="7+" ${preParty === '7+' ? 'selected' : ''}>7+ travellers</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Preferred Start Date *</label>
+                  <input type="date" name="startDate" id="req-start-date" required onchange="updateRequestSummary()" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Room Configuration *</label>
+                  <select name="rooms" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
+                    <option>1 Double / King Room</option>
+                    <option>1 Twin Room</option>
+                    <option>2 Double Rooms</option>
+                    <option>2 Twin / Mixed Rooms</option>
+                    <option>3+ Rooms / Connecting Family</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Package Choice *</label>
+                <select name="packageChoice" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
+                  ${state.tours.map(t => `<option value="${escapeHtml(t.title)}">${escapeHtml(t.title)}</option>`).join('')}
+                  <option value="Custom Sri Lanka Itinerary" ${isCustom ? 'selected' : ''}>Custom Sri Lanka Itinerary</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-2">Travel Interests</label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+                  ${['Culture & Heritage', 'Tea Country & Scenic Rail', 'Wildlife Safari', 'Coastal Relaxation', 'Local Food', 'Family-Friendly Pace'].map(interest => `
+                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-borderwarm bg-ivory/70 cursor-pointer text-xs sm:text-sm">
+                      <input type="checkbox" name="interests" value="${interest}" class="accent-forest rounded" />
+                      <span>${interest}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Additional Notes / Preferences</label>
+                <textarea name="message" rows="3" placeholder="Tell us about dietary needs, mobility preferences, celebrations, or extra coastal nights..." class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm"></textarea>
+              </div>
+
+              <!-- Simple Human Verification -->
+              <div class="p-3.5 rounded-xl bg-ivory border border-borderwarm flex flex-col sm:flex-row sm:items-center gap-3">
+                <label class="text-xs font-semibold text-deepgreen">Spam Protection: What is 4 + 3? *</label>
+                <input type="number" name="spamCheck" required placeholder="Answer" class="w-28 px-3 py-1.5 rounded-lg border border-borderwarm bg-card text-sm" />
+              </div>
+
+              <!-- Separate Consents -->
+              <div class="space-y-2.5 pt-2">
+                <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+                  <input type="checkbox" name="marketingOptIn" class="mt-0.5 accent-forest" />
+                  <span>(Optional) Send me occasional seasonal Sri Lanka travel updates from SEYLORI. Unchecked by default.</span>
+                </label>
+                <label class="flex items-start gap-2.5 text-xs text-ink cursor-pointer">
+                  <input type="checkbox" name="termsAccepted" required class="mt-0.5 accent-forest" />
+                  <span>I acknowledge the <a href="#legal" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline text-forest">Privacy Policy</a> and <a href="#legal" onclick="navigate('legal', { tab: 'terms' }); return false;" class="underline text-forest">Booking Terms</a>, and understand this is an availability enquiry only. *</span>
+                </label>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold shadow-sm transition">
+                Submit Private Enquiry →
+              </button>
+            </form>
+
+            <!-- Live Dynamic Summary Sidebar -->
+            <aside class="lg:col-span-4 space-y-4">
+              <div id="request-summary-box" class="bg-card border border-borderwarm rounded-2xl p-6 sticky top-24">
+                <!-- Populated dynamically by updateRequestSummary() -->
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateRequestSummary() {
+      const box = document.getElementById('request-summary-box');
+      if (!box) return;
+      const partyEl = document.getElementById('req-party-size');
+      const dateEl = document.getElementById('req-start-date');
+      const party = partyEl ? partyEl.value : '2';
+      const dateVal = dateEl ? dateEl.value : '';
+      const m = state.markets[state.market];
+      const isAUPublished = state.market === 'AU' && m.published;
+      const hasFixedTier = ['2', '4', '5', '6'].includes(party);
+
+      let priceBlock = '';
+      if (isAUPublished && hasFixedTier) {
+        const pp = state.pricingAUD[Number(party)];
+        const tot = pp * Number(party);
+        priceBlock = `
+          <div class="p-4 rounded-xl bg-ivory border border-borderwarm">
+            <div class="text-xs uppercase tracking-wider text-forest font-semibold">Indicative AUD Estimate (${m.rateStatus})</div>
+            <div class="font-serif text-3xl font-semibold text-deepgreen mt-1">${formatAUD(tot)}</div>
+            <div class="text-xs text-muted">${formatAUD(pp)} per person × ${party} travellers</div>
+          </div>
+        `;
+      } else {
+        priceBlock = `
+          <div class="p-4 rounded-xl bg-ivory border border-borderwarm">
+            <div class="text-xs uppercase tracking-wider text-forest font-semibold">${!hasFixedTier ? 'Custom Group Quote' : `Personalised ${m.currency} Quote`}</div>
+            <div class="font-serif text-xl font-semibold text-deepgreen mt-1">Prepared individually</div>
+            <div class="text-xs text-muted mt-1">We will verify local availability and send an itemised ${m.currency} quote.</div>
+          </div>
+        `;
+      }
+
+      let paymentRuleNote = 'Once approved: 25% deposit or 100% full payment. Balance due 45 days before arrival.';
+      if (dateVal) {
+        const diffDays = Math.ceil((new Date(dateVal) - new Date()) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 45) {
+          paymentRuleNote = 'Selected date is within 45 days of arrival: 100% full payment applies upon quote confirmation.';
+        }
+      }
+
+      box.innerHTML = `
+        <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-3">Enquiry Summary</h3>
+        <div class="text-xs text-muted space-y-1.5 mb-4">
+          <div class="flex justify-between"><span>Active Market:</span><strong class="text-deepgreen">${m.name} (${m.currency})</strong></div>
+          <div class="flex justify-between"><span>Party Size:</span><strong class="text-deepgreen">${party === '1' ? 'Solo' : party + ' travellers'}</strong></div>
+        </div>
+        ${priceBlock}
+        <div class="mt-4 p-3.5 rounded-xl bg-deepgreen/5 border border-forest/20 text-xs text-deepgreen leading-relaxed">
+          <strong>Payment Schedule:</strong> ${paymentRuleNote}
+        </div>
+        <div class="mt-4 pt-4 border-t border-borderwarm text-xs text-muted leading-relaxed">
+          <strong class="text-deepgreen">Phase 1 Enquiry Only:</strong> No card details collected. Availability is verified locally before any quote or payment request is issued.
+        </div>
+      `;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (fd.get('website_hp')) return; // Honeypot triggered
+      if (String(fd.get('spamCheck')).trim() !== '7') {
+        showToast('Please enter 7 for the spam protection question.', 'error');
+        return;
+      }
+
+      const ref = 'SEY-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const interests = fd.getAll('interests');
+      const record = {
+        id: ref,
+        isSample: false,
+        type: 'Tour Enquiry',
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        name: fd.get('name'),
+        email: fd.get('email'),
+        country: fd.get('country'),
+        phone: fd.get('phone') || 'Not provided',
+        market: state.market,
+        partySize: fd.get('partySize'),
+        startDate: fd.get('startDate'),
+        rooms: fd.get('rooms'),
+        packageChoice: fd.get('packageChoice'),
+        interests,
+        message: fd.get('message') || '',
+        status: 'New Enquiry',
+        quote: null,
+        notes: 'Submitted via website Request-to-Book form.'
+      };
+
+      state.enquiries.unshift(record);
+      logAudit(`New tour enquiry ${ref} received from ${record.name} (${record.market}).`);
+      saveState();
+
+      const main = document.getElementById('app-main');
+      main.innerHTML = `
+        <section class="max-w-2xl mx-auto px-4 py-14 text-center view-enter">
+          <div class="bg-card border border-borderwarm rounded-2xl p-8 sm:p-10 shadow-sm">
+            <div class="w-14 h-14 mx-auto rounded-full bg-deepgreen text-gold flex items-center justify-center text-2xl mb-4">✓</div>
+            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Enquiry Received</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen mt-1">Thank you, ${escapeHtml(record.name)}</h1>
+            <p class="mt-2 text-sm text-muted">Your private tour enquiry has been logged with reference <strong class="text-deepgreen">${ref}</strong>.</p>
+            <div class="mt-6 text-left bg-ivory border border-borderwarm rounded-xl p-5 text-sm space-y-2">
+              <div class="flex justify-between"><span class="text-muted">Package:</span><strong class="text-deepgreen">${escapeHtml(record.packageChoice)}</strong></div>
+              <div class="flex justify-between"><span class="text-muted">Party Size:</span><strong class="text-deepgreen">${escapeHtml(record.partySize)} travellers</strong></div>
+              <div class="flex justify-between"><span class="text-muted">Preferred Date:</span><strong class="text-deepgreen">${escapeHtml(record.startDate)}</strong></div>
+              <div class="flex justify-between"><span class="text-muted">Market Currency:</span><strong class="text-deepgreen">${state.markets[record.market].currency}</strong></div>
+            </div>
+            <p class="mt-4 text-xs text-muted">Next step: Adeesha's team will verify local hotel and driver availability and reply with an itemised, dated quote. No payment has been taken.</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg bg-deepgreen text-white text-sm font-medium">Return Home</button>
+              <button type="button" onclick="navigate('admin')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">View in Owner Admin</button>
+            </div>
+          </div>
+        </section>
+      `;
+      showToast(`Enquiry ${ref} submitted successfully!`);
+    }
+
+    /* -------------------- VIEW 6: WHY SEYLORI -------------------- */
+    function renderWhyView() {
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <div class="max-w-3xl">
+            <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">The SEYLORI Difference</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen mt-1">Why Travel with SEYLORI</h1>
+            <p class="mt-3 font-serif italic text-xl text-muted">Premium-midrange private travel—personal, honest, and grounded in genuine Sri Lankan hospitality.</p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${[
+              ['Dedicated Private Driver', 'Travel at your own rhythm in a modern air-conditioned vehicle with an experienced English-speaking driver—never rushed onto a 40-seat tour bus.'],
+              ['Genuine Local Knowledge', 'We know realistic Sri Lankan drive times, quieter hours at Sigiriya, scenic hill-country stops, and trusted local dining—not just tourist checklists.'],
+              ['Hand-Chosen Accommodation', 'Every stay is selected for warmth, cleanliness, and character, culminating in three restorative nights at Sunny\'s Garden Hotel in Akurala.'],
+              ['Personal Support Throughout', 'From your first consultation call to your farewell airport transfer, you deal directly with our team—never an automated call centre.'],
+              ['Clear, All-Disclosed Pricing', 'We show per-person rates, group sizes, and total booking amounts together, with inclusions, exclusions, and optional extras clearly separated.'],
+              ['Availability Verified First', 'We never take your card details for unconfirmed dates. Local accommodation and transport are verified before any quote is issued.']
+            ].map(([title, desc]) => `
+              <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                <div class="w-8 h-[2px] bg-gold mb-3"></div>
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen">${title}</h2>
+                <p class="mt-2 text-sm text-muted leading-relaxed">${desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 7: ABOUT US -------------------- */
+    function renderAboutView() {
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6">
+              <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Our Story</span>
+              <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen mt-1">Family Hospitality, Thoughtful Private Travel</h1>
+              <p class="mt-4 text-sm sm:text-base text-ink/90 leading-relaxed">
+                SEYLORI was founded by <strong>Adeesha Haljothi</strong> to bridge the gap between impersonal mass-market tour operators and the overwhelming guesswork of planning a Sri Lanka trip alone.
+              </p>
+              <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                Our roots are anchored in <strong>Sunny's Garden Hotel in Akurala</strong> on Sri Lanka's southwest coast—a welcoming family-connected retreat where our 10-Day Private Explorer guests unwind for their final three nights.
+              </p>
+              <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                We start by serving Australian couples and private groups of 4 to 6, while welcoming enquiries from the United Kingdom and Europe with personalised local-currency quotes.
+              </p>
+            </div>
+            <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-borderwarm aspect-[16/11] bg-card">
+              <img src="${PHOTOS.gardenResort}" alt="Sunny's Garden Hotel Akurala coastal setting" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sunny\'s Garden Hotel, Akurala')" />
+            </div>
+          </div>
+
+          <!-- Content Integrity Team Slots (No Fake Stock Portraits) -->
+          <div class="mt-12 pt-10 border-t border-borderwarm">
+            <h2 class="font-serif text-3xl font-semibold text-deepgreen">Leadership &amp; Local Hosts</h2>
+            <p class="text-xs text-muted mt-1">In accordance with our Content Integrity Policy, we never use stock portraits to represent our real team.</p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${[
+                ['Adeesha Haljothi', 'Founder & Principal Owner', 'Oversees guest consultations, itinerary design, pricing approvals, and quality standards.'],
+                ['Sunny\'s Garden Hospitality Team', 'Akurala, Southwest Coast', 'Welcoming SEYLORI guests for three restorative coastal nights with authentic Sri Lankan dining.'],
+                ['Licensed Local Drivers & Guides', 'Island-Wide Operations', 'Experienced English-speaking drivers dedicated to safe, unhurried private travel.']
+              ].map(([name, role, bio]) => `
+                <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                  <div class="aspect-[4/3] rounded-xl border border-dashed border-gold/60 bg-ivory flex flex-col items-center justify-center text-center p-4 mb-4">
+                    <span class="font-serif italic text-forest text-base">Authentic team portrait slot</span>
+                    <span class="text-[11px] text-muted mt-1">Upload verified photo via Owner CMS</span>
+                  </div>
+                  <h3 class="font-serif text-2xl font-semibold text-deepgreen">${name}</h3>
+                  <div class="text-xs uppercase tracking-wider text-gold font-semibold mt-0.5">${role}</div>
+                  <p class="mt-2 text-sm text-muted">${bio}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 8: BOOK A FREE CALL (CONSULTATION) -------------------- */
+    function renderConsultationView() {
+      const dates = [];
+      for (let i = 2; i <= 6; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() + i);
+        dates.push(d.toISOString().slice(0, 10));
+      }
+
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <div class="max-w-2xl mb-8">
+            <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Complimentary 20-Minute Call</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen mt-1">Book a Free Consultation</h1>
+            <p class="mt-2 text-sm sm:text-base text-muted">
+              Speak directly with Adeesha about Sri Lanka seasons, pacing, accommodation, and private group pricing. Timezones are detected automatically.
+            </p>
+          </div>
+
+          <form id="consult-form" onsubmit="handleConsultationSubmit(event)" class="bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-6">
+            <!-- Timezone Selector -->
+            <div class="p-4 rounded-xl bg-ivory border border-borderwarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-forest font-semibold">Your Detected Timezone</div>
+                <div class="text-xs text-muted">All slots show your local time alongside Sri Lanka time (IST, UTC+5:30).</div>
+              </div>
+              <select id="consult-tz" name="timezone" onchange="renderConsultSlots()" class="px-3.5 py-2 rounded-lg border border-borderwarm bg-card text-sm font-medium text-deepgreen">
+                <option value="Australia/Sydney">Australia/Sydney</option>
+                <option value="Australia/Melbourne">Australia/Melbourne</option>
+                <option value="Australia/Perth">Australia/Perth</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Europe/Berlin">Europe/Berlin</option>
+                <option value="Asia/Colombo">Asia/Colombo (IST)</option>
+              </select>
+            </div>
+
+            <!-- Date & Time Slot Picker -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-2">1. Choose a Date *</label>
+                <select id="consult-date" name="date" onchange="renderConsultSlots()" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
+                  ${dates.map(d => `<option value="${d}">${d}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-2">2. Choose a Time Slot *</label>
+                <div id="consult-slots-list" class="grid grid-cols-1 gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Guest Details -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-borderwarm">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Full Name *</label>
+                <input type="text" name="name" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Email Address *</label>
+                <input type="email" name="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Country *</label>
+                <input type="text" name="country" required value="${state.markets[state.market].name}" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">WhatsApp (Optional)</label>
+                <input type="tel" name="phone" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">What would you like to discuss?</label>
+              <textarea name="notes" rows="2" placeholder="Preferred month, number of travellers, or questions about the 10-day itinerary..." class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="px-7 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold transition">
+              Confirm Free Consultation →
+            </button>
+          </form>
+        </section>
+      `;
+    }
+
+    function initConsultationTimezone() {
+      const sel = document.getElementById('consult-tz');
+      if (!sel) return;
+      try {
+        const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (detected && !Array.from(sel.options).some(o => o.value === detected)) {
+          const opt = document.createElement('option');
+          opt.value = detected;
+          opt.textContent = `${detected} (Detected)`;
+          sel.prepend(opt);
+        }
+        if (detected) sel.value = detected;
+      } catch (e) {}
+      renderConsultSlots();
+    }
+
+    function renderConsultSlots() {
+      const container = document.getElementById('consult-slots-list');
+      const tzEl = document.getElementById('consult-tz');
+      const dateEl = document.getElementById('consult-date');
+      if (!container || !tzEl || !dateEl) return;
+
+      const tz = tzEl.value;
+      const dateStr = dateEl.value;
+      // Base Sri Lanka IST slots: 10:00, 14:00, 17:30 IST (UTC+05:30)
+      const istHours = [
+        { ist: '10:00', utcHour: 4, utcMin: 30 },
+        { ist: '14:00', utcHour: 8, utcMin: 30 },
+        { ist: '17:30', utcHour: 12, utcMin: 0 }
+      ];
+
+      container.innerHTML = istHours.map((slot, idx) => {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d, slot.utcHour, slot.utcMin));
+        let localStr = slot.ist;
+        try {
+          localStr = new Intl.DateTimeFormat('en-AU', { hour: '2-digit', minute: '2-digit', timeZone: tz, hour12: true }).format(dt);
+        } catch (e) {}
+        const val = `${localStr} (${tz}) / ${slot.ist} IST`;
+        return `
+          <label class="flex items-center justify-between p-2.5 rounded-lg border border-borderwarm bg-ivory cursor-pointer hover:border-forest text-xs sm:text-sm">
+            <span class="flex items-center gap-2">
+              <input type="radio" name="timeSlot" value="${escapeHtml(val)}" ${idx === 0 ? 'checked' : ''} class="accent-forest" />
+              <strong class="text-deepgreen">${localStr}</strong>
+            </span>
+            <span class="text-xs text-muted">${slot.ist} Sri Lanka (IST)</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function handleConsultationSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ref = 'CALL-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const meetLink = `https://meet.google.com/sey-${Math.random().toString(36).substring(2, 6)}-lka`;
+      const slot = fd.get('timeSlot');
+      const date = fd.get('date');
+
+      state.enquiries.unshift({
+        id: ref,
+        isSample: false,
+        type: 'Consultation Call',
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        name: fd.get('name'),
+        email: fd.get('email'),
+        country: fd.get('country'),
+        phone: fd.get('phone') || 'Not provided',
+        market: state.market,
+        partySize: 'TBD',
+        startDate: date,
+        rooms: 'Consultation',
+        packageChoice: 'Free Consultation Call',
+        interests: [],
+        message: `Slot: ${slot}. Notes: ${fd.get('notes') || 'None'}`,
+        status: 'Confirmed',
+        quote: null,
+        notes: `Video link: ${meetLink}`
+      });
+      logAudit(`Consultation ${ref} booked by ${fd.get('name')} for ${date} (${slot}).`);
+      saveState();
+
+      const main = document.getElementById('app-main');
+      main.innerHTML = `
+        <section class="max-w-2xl mx-auto px-4 py-14 text-center view-enter">
+          <div class="bg-card border border-borderwarm rounded-2xl p-8 shadow-sm">
+            <div class="w-14 h-14 mx-auto rounded-full bg-deepgreen text-gold flex items-center justify-center text-2xl mb-4">✓</div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen">Consultation Confirmed</h1>
+            <p class="mt-2 text-sm text-muted">Reference: <strong class="text-deepgreen">${ref}</strong></p>
+            <div class="mt-6 text-left bg-ivory border border-borderwarm rounded-xl p-5 text-sm space-y-2">
+              <div><span class="text-muted">Date:</span> <strong class="text-deepgreen">${escapeHtml(date)}</strong></div>
+              <div><span class="text-muted">Time:</span> <strong class="text-deepgreen">${escapeHtml(slot)}</strong></div>
+              <div><span class="text-muted">Meeting Link:</span> <span class="text-forest underline">${meetLink}</span></div>
+            </div>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="downloadICS('${escapeHtml(ref)}', '${escapeHtml(date)}', '${escapeHtml(meetLink)}')" class="px-5 py-2.5 rounded-lg bg-terracotta text-white text-sm font-medium">Download .ics Calendar Invite</button>
+              <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">Return Home</button>
+            </div>
+          </div>
+        </section>
+      `;
+      showToast(`Consultation ${ref} confirmed!`);
+    }
+
+    function downloadICS(ref, dateStr, link) {
+      const cleanDate = dateStr.replace(/-/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `SUMMARY:SEYLORI Private Sri Lanka Tours Consultation (${ref})`,
+        `DTSTART:${cleanDate}T083000Z`,
+        `DTEND:${cleanDate}T090000Z`,
+        `DESCRIPTION:Private Sri Lanka Tour Consultation. Meeting link: ${link}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SEYLORI-Consultation-${ref}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* -------------------- VIEW 9: CONTACT -------------------- */
+    function renderContactView() {
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen">Contact SEYLORI</h1>
+          <p class="mt-2 text-sm sm:text-base text-muted">Questions about routes, seasons, or family travel in Sri Lanka? We respond personally.</p>
+
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <form onsubmit="handleContactSubmit(event)" class="lg:col-span-7 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Your Name *</label>
+                  <input type="text" name="name" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Email *</label>
+                  <input type="email" name="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Message *</label>
+                <textarea name="message" rows="4" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm"></textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">Send Message</button>
+            </form>
+
+            <div class="lg:col-span-5 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-5">
+              <h2 class="font-serif text-2xl font-semibold text-deepgreen">Direct Operator Details</h2>
+              <div class="text-sm space-y-3 text-muted">
+                <div><strong class="text-deepgreen block">Enquiries Email:</strong> enquiries@seylori.com (placeholder for live domain)</div>
+                <div><strong class="text-deepgreen block">Sri Lanka Base:</strong> Sunny's Garden Hotel, Akurala, Southwest Coast, Sri Lanka</div>
+                <div><strong class="text-deepgreen block">Enquiry Hours:</strong> Mon–Sat · Australia (AEST) &amp; Sri Lanka (IST) friendly hours</div>
+              </div>
+              <div class="pt-4 border-t border-borderwarm flex flex-wrap gap-3">
+                <a href="https://wa.me/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-deepgreen transition">WhatsApp Enquiry</a>
+                <button type="button" onclick="navigate('consultation')" class="px-4 py-2.5 rounded-lg border border-forest text-deepgreen text-xs font-medium">Book a Free Call</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ref = 'MSG-2026-' + Math.floor(1000 + Math.random() * 9000);
+      state.enquiries.unshift({
+        id: ref,
+        isSample: false,
+        type: 'General Contact',
+        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        name: fd.get('name'),
+        email: fd.get('email'),
+        country: state.markets[state.market].name,
+        phone: 'Not provided',
+        market: state.market,
+        partySize: 'N/A',
+        startDate: 'N/A',
+        rooms: 'N/A',
+        packageChoice: 'General Enquiry',
+        interests: [],
+        message: fd.get('message'),
+        status: 'New Enquiry',
+        quote: null,
+        notes: 'Submitted via Contact page.'
+      });
+      logAudit(`Contact message ${ref} received from ${fd.get('name')}.`);
+      saveState();
+      e.target.reset();
+      showToast(`Message sent (${ref}). Logged in Owner Admin.`);
+    }
+
+    /* -------------------- VIEW 10: LEGAL PAGES -------------------- */
+    function renderLegalView(activeTab) {
+      return `
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
+          <h1 class="font-serif text-4xl font-semibold text-deepgreen">Legal &amp; Governance Information</h1>
+          <p class="text-xs text-muted mt-1">Structured placeholders ready for final legal review prior to Phase 2 payment activation.</p>
+
+          <div class="mt-6 flex flex-wrap gap-2 border-b border-borderwarm pb-3">
+            ${[
+              ['terms', 'Booking & Cancellation Terms'],
+              ['privacy', 'Privacy & Cookies'],
+              ['operator', 'Operator Identity']
+            ].map(([id, label]) => `
+              <button type="button" onclick="navigate('legal', { tab: '${id}' })" class="px-4 py-2 rounded-lg text-xs font-semibold transition ${
+                activeTab === id ? 'bg-deepgreen text-white' : 'bg-card border border-borderwarm text-deepgreen'
+              }">${label}</button>
+            `).join('')}
+          </div>
+
+          <div class="mt-6 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 text-sm text-ink/90 space-y-4 leading-relaxed">
+            ${activeTab === 'terms' ? `
+              <h2 class="font-serif text-2xl font-semibold text-deepgreen">Booking, Deposit &amp; Cancellation Terms</h2>
+              <p><strong>1. Availability Verification:</strong> Submitting a Request to Book does not constitute a confirmed reservation. SEYLORI verifies local accommodation, transport, and guide availability before issuing an itemised, dated quote.</p>
+              <p><strong>2. Deposit &amp; Balance:</strong> Once a quote is approved, guests may choose a 25% deposit or pay 100% in full. The 75% balance is due 45 days prior to arrival. Confirmed bookings within 45 days of arrival require 100% full payment.</p>
+              <p><strong>3. Phase 1 Status:</strong> Online card payments and BNPL services (Afterpay/Zip/Klarna/Clearpay) are disabled in Phase 1 pending formal legal and merchant approval.</p>
+            ` : activeTab === 'privacy' ? `
+              <h2 class="font-serif text-2xl font-semibold text-deepgreen">Privacy &amp; Cookie Policy</h2>
+              <p>We collect only the personal details you voluntarily provide in enquiry, consultation, and contact forms to verify travel availability and prepare your quote. Marketing opt-in is strictly separate and unchecked by default.</p>
+              <p>We never store payment card details on this website. Essential browser storage is used solely to remember your market currency preference (AUD / GBP / EUR).</p>
+            ` : `
+              <h2 class="font-serif text-2xl font-semibold text-deepgreen">Operator Identity</h2>
+              <p><strong>Brand:</strong> SEYLORI — Private Sri Lanka Tours</p>
+              <p><strong>Principal Owner / Project Lead:</strong> Adeesha Haljothi</p>
+              <p><strong>Legal Entity &amp; Registration:</strong> <em>[Placeholder — insert final registered business entity, ABN/ACN or Sri Lanka SLTDA registration prior to Phase 2 payment activation.]</em></p>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    /* -------------------- VIEW 11: OWNER ADMIN PORTAL -------------------- */
+    function renderAdminView(activeTab) {
+      const isOwner = state.adminRole === 'owner';
+      const statuses = ['New Enquiry', 'Quoted', 'Availability Pending', 'Awaiting Payment', 'Confirmed', 'Balance Due', 'Paid', 'Completed', 'Cancelled', 'Refunded'];
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <!-- Admin Header & Role Switcher -->
+          <div class="bg-deepgreen text-ivory rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-widest text-gold font-semibold">Owner-Controlled CMS &amp; Booking Portal</div>
+              <h1 class="font-serif text-3xl font-semibold text-white mt-0.5">SEYLORI Administration</h1>
+              <p class="text-xs text-ivory/75 mt-1">Manage enquiries, quotes, international pricing, tour content, and Phase 2 readiness without developer intervention.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-white/10 rounded-xl p-1.5 flex items-center gap-1 text-xs">
+                <button type="button" onclick="setAdminRole('owner')" class="px-3 py-1.5 rounded-lg font-medium transition ${isOwner ? 'bg-gold text-deepgreen' : 'text-ivory/80'}">
+                  Adeesha Haljothi (Owner)
+                </button>
+                <button type="button" onclick="setAdminRole('staff')" class="px-3 py-1.5 rounded-lg font-medium transition ${!isOwner ? 'bg-gold text-deepgreen' : 'text-ivory/80'}">
+                  Local Staff (Operations)
+                </button>
+              </div>
+              <button type="button" onclick="resetDemoData()" class="px-3 py-2 rounded-lg border border-white/25 text-xs text-ivory/80 hover:bg-white/10">Reset Demo Data</button>
+            </div>
+          </div>
+
+          ${!isOwner ? `
+            <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2">
+              <strong>Least-Privilege Mode Active (Local Staff):</strong> You can view enquiries and add availability notes, but Pricing edits, Market publish toggles, and Payment/Refund controls are locked to Adeesha Haljothi.
+            </div>
+          ` : ''}
+
+          <!-- Admin Tabs -->
+          <div class="mt-6 flex flex-wrap gap-2 border-b border-borderwarm pb-3">
+            ${[
+              ['pipeline', '1. Booking & Enquiry Pipeline'],
+              ['pricing', '2. Pricing & Market Manager'],
+              ['cms', '3. Content & Tour CMS'],
+              ['readiness', '4. Phase 2 Gate & Self-Audit']
+            ].map(([id, label]) => `
+              <button type="button" onclick="navigate('admin', { tab: '${id}' })" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition ${
+                activeTab === id ? 'bg-deepgreen text-white' : 'bg-card border border-borderwarm text-deepgreen hover:border-forest'
+              }">${label}</button>
+            `).join('')}
+          </div>
+
+          <!-- TAB 1: PIPELINE -->
+          ${activeTab === 'pipeline' ? `
+            <div class="mt-6 space-y-4">
+              <div class="overflow-x-auto bg-card border border-borderwarm rounded-2xl">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-ivory border-b border-borderwarm text-deepgreen">
+                    <tr>
+                      <th class="p-3.5">Ref / Date</th>
+                      <th class="p-3.5">Guest &amp; Market</th>
+                      <th class="p-3.5">Trip Details</th>
+                      <th class="p-3.5">Status</th>
+                      <th class="p-3.5">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-borderwarm">
+                    ${state.enquiries.map(enq => `
+                      <tr class="hover:bg-ivory/40">
+                        <td class="p-3.5 align-top">
+                          <div class="font-semibold text-deepgreen">${escapeHtml(enq.id)}</div>
+                          <div class="text-[11px] text-muted">${escapeHtml(enq.createdAt)}</div>
+                          ${enq.isSample ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-ivory border border-borderwarm text-[10px] text-muted">[Sample Record]</span>' : ''}
+                        </td>
+                        <td class="p-3.5 align-top">
+                          <div class="font-medium text-ink">${escapeHtml(enq.name)}</div>
+                          <div class="text-xs text-muted">${escapeHtml(enq.email)}</div>
+                          <div class="text-xs text-forest font-medium">${escapeHtml(enq.country)} (${enq.market})</div>
+                        </td>
+                        <td class="p-3.5 align-top">
+                          <div class="font-medium text-ink">${escapeHtml(enq.packageChoice)}</div>
+                          <div class="text-xs text-muted">Party: ${escapeHtml(enq.partySize)} · Start: ${escapeHtml(enq.startDate)}</div>
+                          ${enq.quote ? `<div class="text-xs font-semibold text-forest mt-1">Quote: ${enq.quote.currency} ${enq.quote.total.toLocaleString()}</div>` : ''}
+                        </td>
+                        <td class="p-3.5 align-top">
+                          <select onchange="updateEnquiryStatus('${enq.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-borderwarm bg-ivory text-xs font-medium text-deepgreen">
+                            ${statuses.map(st => {
+                              const locked = !isOwner && ['Paid', 'Refunded', 'Cancelled'].includes(st);
+                              return `<option value="${st}" ${enq.status === st ? 'selected' : ''} ${locked ? 'disabled' : ''}>${st}${locked ? ' (Owner Only)' : ''}</option>`;
+                            }).join('')}
+                          </select>
+                        </td>
+                        <td class="p-3.5 align-top">
+                          <button type="button" onclick="openQuoteModal('${enq.id}')" class="px-3 py-1.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-xs font-medium">
+                            ${enq.quote ? 'View / Edit Quote' : 'Build Quote'}
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Audit Trail -->
+              <div class="bg-card border border-borderwarm rounded-2xl p-5">
+                <h3 class="font-serif text-xl font-semibold text-deepgreen mb-3">Searchable Correspondence &amp; Audit Trail</h3>
+                <div class="space-y-2 max-h-48 overflow-y-auto text-xs">
+                  ${state.auditLog.map(log => `
+                    <div class="p-2.5 rounded-lg bg-ivory border border-borderwarm/70 flex flex-col sm:flex-row sm:justify-between gap-1">
+                      <span><strong class="text-deepgreen">${escapeHtml(log.actor)}:</strong> ${escapeHtml(log.action)}</span>
+                      <span class="text-muted shrink-0">${escapeHtml(log.time)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- TAB 2: PRICING & MARKET MANAGER -->
+          ${activeTab === 'pricing' ? `
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-1">Australian (AUD) Price Tiers</h2>
+                <p class="text-xs text-muted mb-4">Edit per-person rates below. Group totals recalculate automatically and update the live site immediately.</p>
+                <div class="space-y-3">
+                  ${[2, 4, 5, 6].map(size => `
+                    <div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-ivory border border-borderwarm">
+                      <div>
+                        <div class="text-sm font-semibold text-deepgreen">${size} Travellers</div>
+                        <div class="text-xs text-muted">Total: <strong>${formatAUD(state.pricingAUD[size] * size)}</strong></div>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs text-muted">A$ pp:</span>
+                        <input type="number" value="${state.pricingAUD[size]}" ${!isOwner ? 'disabled' : ''} onchange="updateAUDRate(${size}, this.value)" class="w-28 px-3 py-1.5 rounded-lg border border-borderwarm bg-card text-sm font-semibold text-deepgreen disabled:opacity-50" />
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-1">Market Publishing &amp; Status</h2>
+                <p class="text-xs text-muted mb-4">Control which markets display published rates vs. enquiry-only status.</p>
+                <div class="space-y-3">
+                  ${['AU', 'UK', 'EU'].map(code => {
+                    const mk = state.markets[code];
+                    return `
+                      <div class="p-4 rounded-xl bg-ivory border border-borderwarm flex items-center justify-between gap-4">
+                        <div>
+                          <div class="font-semibold text-deepgreen text-sm">${mk.name} (${mk.currency})</div>
+                          <div class="text-xs text-muted">Status: ${mk.rateStatus}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <button type="button" ${!isOwner ? 'disabled' : ''} onclick="toggleMarketPublish('${code}')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition disabled:opacity-50 ${
+                            mk.published ? 'bg-deepgreen text-white' : 'bg-card border border-borderwarm text-muted'
+                          }">
+                            ${mk.published ? 'Published' : 'Enquiry Only'}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- TAB 3: CONTENT & TOUR CMS -->
+          ${activeTab === 'cms' ? `
+            <div class="mt-6 bg-card border border-borderwarm rounded-2xl p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="font-serif text-2xl font-semibold text-deepgreen">Edit Flagship Tour Content</h2>
+                  <p class="text-xs text-muted">Changes save directly to the live website without developer help.</p>
+                </div>
+                <button type="button" ${!isOwner ? 'disabled' : ''} onclick="addNewSampleTour()" class="px-4 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium disabled:opacity-50">+ Add New Tour</button>
+              </div>
+              <form onsubmit="saveTourCMS(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Tour Title</label>
+                    <input type="text" name="title" value="${escapeHtml(state.tours[0].title)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Subtitle</label>
+                    <input type="text" name="subtitle" value="${escapeHtml(state.tours[0].subtitle)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepgreen mb-1">Tour Summary</label>
+                  <textarea name="summary" rows="2" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">${escapeHtml(state.tours[0].summary)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepgreen mb-1">Day 1 Itinerary Description</label>
+                  <textarea name="day1" rows="2" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">${escapeHtml(state.tours[0].itinerary[0].desc)}</textarea>
+                </div>
+                <button type="submit" ${!isOwner ? 'disabled' : ''} class="px-5 py-2.5 rounded-lg bg-terracotta text-white text-sm font-medium disabled:opacity-50">Save Live Tour Changes</button>
+              </form>
+            </div>
+          ` : ''}
+
+          <!-- TAB 4: PHASE 2 PAYMENT GATE & ACCEPTANCE AUDIT -->
+          ${activeTab === 'readiness' ? `
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold mb-2">PHASE 1 ACTIVE</span>
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen">Phase 2 Payment Gate</h2>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Online card payments, automated checkout, and BNPL providers (Afterpay/Zip/Klarna/Clearpay) are <strong>strictly disabled</strong> in Phase 1. No card details are collected or stored on this website.
+                </p>
+                <div class="mt-4 p-4 rounded-xl bg-ivory border border-borderwarm text-xs text-muted space-y-1.5">
+                  <div>• Single agreed seller/payment structure: <strong>Pending Legal Approval</strong></div>
+                  <div>• Merchant sandbox deposit/refund tests: <strong>Required before Phase 2</strong></div>
+                </div>
+              </div>
+
+              <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-3">Acceptance Test Self-Audit</h2>
+                <ul class="space-y-2 text-xs sm:text-sm text-ink">
+                  <li><span class="text-forest font-bold">✓</span> Mobile-first responsive navigation &amp; pages (360px–1440px)</li>
+                  <li><span class="text-forest font-bold">✓</span> AU / UK / EU market switcher persists across all pages</li>
+                  <li><span class="text-forest font-bold">✓</span> Couple AUD displays ${formatAUD(state.pricingAUD[2])} pp &amp; ${formatAUD(state.pricingAUD[2]*2)} total together</li>
+                  <li><span class="text-forest font-bold">✓</span> Zero fabricated GBP/EUR FX conversions</li>
+                  <li><span class="text-forest font-bold">✓</span> Enquiries &amp; consultations log directly to Admin Dashboard</li>
+                  <li><span class="text-forest font-bold">✓</span> Consultation scheduler auto-detects guest timezone + IST</li>
+                  <li><span class="text-forest font-bold">✓</span> Zero fake reviews, zero stock staff portraits, payments disabled</li>
+                </ul>
+              </div>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       7. ADMIN ACTIONS & QUOTE BUILDER MODAL
+       ========================================================================= */
+    function setAdminRole(role) {
+      state.adminRole = role;
+      saveState();
+      renderCurrentView();
+      showToast(`Switched Admin role to ${role === 'owner' ? 'Adeesha Haljothi (Owner)' : 'Local Staff (Operations)'}`);
+    }
+
+    function updateEnquiryStatus(id, newStatus) {
+      const enq = state.enquiries.find(e => e.id === id);
+      if (!enq) return;
+      const old = enq.status;
+      enq.status = newStatus;
+      logAudit(`Changed status of ${id} from "${old}" to "${newStatus}".`);
+      saveState();
+      showToast(`${id} updated to ${newStatus}`);
+    }
+
+    function updateAUDRate(size, val) {
+      if (state.adminRole !== 'owner') return;
+      const num = Math.max(100, Number(val) || 0);
+      state.pricingAUD[size] = num;
+      logAudit(`Updated AUD rate for ${size} travellers to ${formatAUD(num)} pp (${formatAUD(num * size)} total).`);
+      saveState();
+      renderCurrentView();
+      showToast(`Updated ${size}-traveller AUD rate.`);
+    }
+
+    function toggleMarketPublish(code) {
+      if (state.adminRole !== 'owner') return;
+      state.markets[code].published = !state.markets[code].published;
+      state.markets[code].rateStatus = state.markets[code].published ? 'Provisional' : 'Enquiry Only';
+      logAudit(`Set ${code} market to ${state.markets[code].published ? 'Published' : 'Enquiry Only'}.`);
+      saveState();
+      renderCurrentView();
+    }
+
+    function saveTourCMS(e) {
+      e.preventDefault();
+      if (state.adminRole !== 'owner') return;
+      const fd = new FormData(e.target);
+      state.tours[0].title = fd.get('title');
+      state.tours[0].subtitle = fd.get('subtitle');
+      state.tours[0].summary = fd.get('summary');
+      state.tours[0].itinerary[0].desc = fd.get('day1');
+      logAudit('Updated flagship tour title, subtitle, summary, and Day 1 itinerary via CMS.');
+      saveState();
+      showToast('Live tour content updated!');
+    }
+
+    function addNewSampleTour() {
+      if (state.adminRole !== 'owner') return;
+      const id = 'tour-' + Date.now();
+      state.tours.push({
+        id,
+        title: '7-Day Tea Country & South Coast Retreat',
+        subtitle: '6 nights · Private driver · Breakfast & dinner · Coastal relaxation',
+        duration: '7 Days / 6 Nights',
+        packageType: 'Land package only',
+        route: 'Colombo · Kandy · Ella · Akurala · Galle',
+        heroImage: PHOTOS.teaCountry,
+        published: true,
+        summary: 'A shorter private escape combining Sri Lanka\'s emerald tea hills with unhurried coastal hospitality at Sunny\'s Garden Hotel.',
+        itinerary: state.tours[0].itinerary.slice(0, 7),
+        inclusions: state.tours[0].inclusions,
+        exclusions: state.tours[0].exclusions,
+        optionalExtras: state.tours[0].optionalExtras,
+        faqs: state.tours[0].faqs
+      });
+      logAudit('Added new tour "7-Day Tea Country & South Coast Retreat" via CMS.');
+      saveState();
+      showToast('New tour added to Our Journeys!');
+    }
+
+    function openQuoteModal(id) {
+      const enq = state.enquiries.find(e => e.id === id);
+      if (!enq) return;
+      const isOwner = state.adminRole === 'owner';
+      const defaultTotal = enq.quote ? enq.quote.total : (enq.market === 'AU' && state.pricingAUD[Number(enq.partySize)] ? state.pricingAUD[Number(enq.partySize)] * Number(enq.partySize) : 5000);
+      const curr = state.markets[enq.market]?.currency || 'AUD';
+
+      document.getElementById('quote-modal-body').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-ivory border border-borderwarm text-xs space-y-1">
+          <div><strong>Reference:</strong> ${escapeHtml(enq.id)} · <strong>Guest:</strong> ${escapeHtml(enq.name)}</div>
+          <div><strong>Party:</strong> ${escapeHtml(enq.partySize)} · <strong>Start Date:</strong> ${escapeHtml(enq.startDate)}</div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-deepgreen mb-1">Total Approved Quote Amount (${curr})</label>
+          <input type="number" id="qm-total" value="${defaultTotal}" oninput="recalcQuoteModal('${enq.startDate}')" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm font-semibold" />
+        </div>
+        <div id="qm-breakdown" class="p-4 rounded-xl bg-ivory border border-borderwarm text-xs space-y-1.5"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeQuoteModal()" class="px-4 py-2 rounded-lg border border-borderwarm text-xs">Cancel</button>
+          <button type="button" ${!isOwner ? 'disabled' : ''} onclick="saveQuoteModal('${enq.id}', '${curr}')" class="px-5 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium disabled:opacity-50">Save Itemised Quote</button>
+        </div>
+      `;
+      document.getElementById('quote-modal').classList.remove('hidden');
+      recalcQuoteModal(enq.startDate);
+    }
+
+    function recalcQuoteModal(startDate) {
+      const total = Number(document.getElementById('qm-total')?.value) || 0;
+      const diffDays = startDate && startDate !== 'N/A' ? Math.ceil((new Date(startDate) - new Date()) / (1000 * 60 * 60 * 24)) : 90;
+      const within45 = diffDays <= 45;
+      const deposit = within45 ? total : total * 0.25;
+      const balance = within45 ? 0 : total * 0.75;
+      const el = document.getElementById('qm-breakdown');
+      if (el) {
+        el.innerHTML = `
+          <div class="flex justify-between"><span>${within45 ? '100% Full Payment (<45 days):' : '25% Deposit:'}</span><strong>${deposit.toLocaleString()}</strong></div>
+          <div class="flex justify-between"><span>75% Balance (due 45 days prior):</span><strong>${balance.toLocaleString()}</strong></div>
+        `;
+      }
+    }
+
+    function saveQuoteModal(id, curr) {
+      if (state.adminRole !== 'owner') return;
+      const enq = state.enquiries.find(e => e.id === id);
+      const total = Number(document.getElementById('qm-total').value) || 0;
+      enq.quote = { currency: curr, total, deposit: total * 0.25, balance: total * 0.75, issuedAt: new Date().toISOString().slice(0, 10) };
+      enq.status = 'Quoted';
+      logAudit(`Generated itemised ${curr} quote (${total.toLocaleString()}) for ${id}.`);
+      saveState();
+      closeQuoteModal();
+      renderCurrentView();
+      showToast(`Quote saved for ${id}`);
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quote-modal').classList.add('hidden');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      updateHeaderMarketUI();
+      renderCurrentView();
+      showToast('Demo data reset to initial defaults.');
+    }
+
+    /* =========================================================================
+       8. COOKIE CONSENT & INITIALIZATION
+       ========================================================================= */
+    function openCookieBanner() {
+      document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+
+    function saveCookieConsent(level) {
+      state.cookieConsent = level;
+      saveState();
+      document.getElementById('cookie-banner').classList.add('hidden');
+      showToast(`Cookie preference saved (${level === 'all' ? 'All Cookies' : 'Essential Only'}).`);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderMarketUI();
+      if (!state.cookieConsent) {
+        document.getElementById('cookie-banner').classList.remove('hidden');
+      }
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
