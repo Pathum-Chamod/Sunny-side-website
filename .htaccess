@@ -1,0 +1,23 @@
+Options -Indexes
+
+# Block direct HTTP access to SQL files, hidden files, and git metadata
+<FilesMatch "\.(sql|md|example\.php|gitignore)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block hidden directories/files (e.g. .git) and database folder
+  RewriteRule ^(\.git|database)(/|$) - [F,L]
+
+  # Force HTTPS on live domain (uncomment after SSL is active in Spaceship)
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

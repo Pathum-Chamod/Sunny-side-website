@@ -1,24 +1,45 @@
 # SEYLORI — Private Sri Lanka Tours
 
-Interactive frontend prototype for **SEYLORI — Private Sri Lanka Tours** (`index.html`).
+Custom **PHP 8 + MySQL** web application for **SEYLORI — Private Sri Lanka Tours**, ready to deploy on **Spaceship Web Hosting (cPanel)**.
 
-## Included Pages & Features
+## Repository Structure
 
-- **Public Pages (Single-File SPA)**: Home, Our Journeys, 10-Day Private Sri Lanka Explorer Tour Detail, Pricing & Packages, Request to Book / Customise Your Trip, Why Seylori, About Us (Sunny's Garden Hotel, Akurala), Book a Free Consultation (auto-detected timezone + Sri Lanka IST + `.ics` calendar download), Contact, and Legal (Terms, Privacy, Operator Identity).
-- **Market & Currency Switcher**: Persists `AU · AUD`, `UK · GBP`, and `EU · EUR` selections across views (`localStorage`), displaying provisional AUD tiers (`2`, `4`, `5`, `6` travellers) and quote-only flows for UK/EU and custom groups (`1`, `3`, `7+`).
-- **Owner Admin Portal** (linked in the footer):
-  - Role switcher between **Adeesha Haljothi (Owner)** and **Local Staff (Operations)**
-  - 10-status Booking & Enquiry Pipeline + audit log
-  - Itemised Quote Builder (with 45-day full-payment vs. 25% deposit calculation)
-  - Live AUD pricing & market publish controls
-  - Tour CMS editor and Phase 2 Payment Gate checklist (online payments disabled for Phase 1)
+- `index.html` — Responsive frontend SPA + protected Owner Admin Portal (`#admin`)
+- `api/index.php` — PHP 8 REST API router (public bootstrap, enquiries, consultation availability & atomic booking, session auth, and server-enforced RBAC admin endpoints)
+- `api/bootstrap.php` — PDO MySQL connection, secure PHP sessions, Turnstile/math spam check, and audit logger
+- `api/mailer.php` — Zero-dependency SMTP client (supports Spacemail SSL/STARTTLS + `.ics` calendar invite attachments)
+- `api/install.php` — One-time setup screen to create Adeesha Haljothi's Owner login (locks automatically once an Owner exists)
+- `api/config.example.php` — Configuration template (copy to `api/config.php` on the server; `api/config.php` is gitignored)
+- `database/schema.sql` — MySQL/MariaDB tables (`users`, `pricing_markets`, `seasonal_rates`, `tours`, `enquiries`, `consultations`, `audit_logs`, `site_settings`) and default seed data
+- `.htaccess`, `api/.htaccess`, `robots.txt`, `sitemap.xml` — Security rules and SEO basics
 
-## Preview Locally
+---
 
-Open `index.html` directly in Chrome, Edge, or Safari, or serve the folder locally:
+## Deploying to Spaceship Web Hosting (cPanel)
 
-```bash
-python3 -m http.server 8000
-```
+### 1. Create the MySQL Database
+1. Log in to **Spaceship → Hosting Manager → cPanel → Manage My Databases** (or **MySQL Database Wizard**).
+2. Create a database (e.g., `seylori_db`), create a database user with a strong password, and grant **All Privileges**.
+3. Open **phpMyAdmin**, select your database, go to **Import**, and import `database/schema.sql`.
 
-Then visit `http://localhost:8000`.
+### 2. Upload Files & Configure `api/config.php`
+1. Upload the repository contents into `public_html/` (via cPanel **File Manager**, SFTP, or cPanel **Git™ Version Control**).
+2. Copy `api/config.example.php` to `api/config.php` inside `public_html/api/`.
+3. Edit `api/config.php` with:
+   - Your MySQL database name, username, and password
+   - Your live domain URL (`https://yourdomain.com`) and verified business email
+   - Your **Spacemail** SMTP credentials (`mail.spacemail.com`, port `465`, `ssl`, `enabled => true`)
+   - Optional Cloudflare Turnstile keys (`site_key` / `secret_key`)
+
+### 3. Create Admin Accounts (One-Time Setup)
+1. Visit `https://yourdomain.com/api/install.php` in your browser.
+2. Create **Adeesha Haljothi's Owner account** (and optionally a **Local Staff** account).
+3. As soon as the Owner account is created, `install.php` permanently locks itself. For extra hygiene, you can also delete `api/install.php`.
+4. Sign in at `https://yourdomain.com/#admin`.
+
+### 4. Security & Pre-Launch Checklist
+- Ensure **Free SSL (HTTPS)** is active in Spaceship, then uncomment the HTTPS redirect in `.htaccess`.
+- Replace placeholder Unsplash URLs and add authentic Sri Lanka, Sunny's Garden Hotel (Akurala), and team photos via **Admin → Tour & Media CMS** and **Admin → Contacts, Staff & Phase 2 Gate**.
+- Confirm with Adeesha whether provisional AUD rates should stay published or be toggled to `Enquiry Only` in **Admin → Pricing & Market Manager**.
+- Keep Phase 2 online payments disabled until legal and merchant approval is complete.
+- Configure automated daily backups in cPanel → **Backup**.

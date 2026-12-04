@@ -1,0 +1,8 @@
+# Secrets & local runtime files (never commit real credentials)
+api/config.php
+.env
+.DS_Store
+
+# Uploaded media (managed on server)
+uploads/*
+!uploads/.gitkeep

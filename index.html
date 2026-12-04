@@ -68,12 +68,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Editorial Serif Headings */
     h1, h2, h3, .font-editorial {
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Wordmark styling */
     .wordmark-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       letter-spacing: 0.22em;
@@ -88,7 +86,6 @@
       color: var(--forest);
     }
 
-    /* Active nav link underline */
     .nav-link {
       position: relative;
       padding-bottom: 4px;
@@ -113,7 +110,6 @@
       font-weight: 600;
     }
 
-    /* View fade-in transition */
     .view-enter {
       animation: fadeSlideIn 0.28s ease-out forwards;
     }
@@ -122,29 +118,16 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Custom subtle scrollbars */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #E4DACB;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C8B69C;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B29762;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #E4DACB; }
+    ::-webkit-scrollbar-thumb { background: #C8B69C; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B29762; }
 
-    /* Focus rings for accessibility */
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 2px;
     }
 
-    /* Fallback image container */
     .img-fallback {
       background: linear-gradient(135deg, #EDE5D8 0%, #DFD4C3 100%);
       display: flex;
@@ -164,7 +147,6 @@
   <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-borderwarm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
-        <!-- Wordmark -->
         <a href="#home" onclick="navigate('home'); return false;" class="flex flex-col items-center group shrink-0" aria-label="SEYLORI Private Sri Lanka Tours Home">
           <span class="wordmark-title text-2xl sm:text-[1.75rem] leading-none">SEYLORI</span>
           <span class="flex items-center gap-1.5 mt-1">
@@ -174,9 +156,7 @@
           </span>
         </a>
 
-        <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink" aria-label="Primary Navigation">
-          <!-- Our Journeys Dropdown -->
           <div class="relative group" id="journeys-dropdown-wrap">
             <button type="button" onclick="toggleDesktopDropdown()" aria-expanded="false" id="nav-journeys" class="nav-link flex items-center gap-1 text-ink hover:text-deepgreen py-1">
               <span>Our Journeys</span>
@@ -187,12 +167,12 @@
                 <div class="font-medium">All Journeys</div>
                 <div class="text-xs text-muted">Explore private Sri Lanka tours</div>
               </a>
-              <a href="#tour-detail" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-ink hover:bg-ivory hover:text-deepgreen transition">
+              <a href="#tour-detail/explorer-10" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-ink hover:bg-ivory hover:text-deepgreen transition">
                 <div class="font-medium">10-Day Private Explorer</div>
                 <div class="text-xs text-muted">9 nights · Sigiriya to South Coast</div>
               </a>
               <div class="my-1 border-t border-borderwarm"></div>
-              <a href="#request" onclick="navigate('request', { mode: 'custom' }); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-deepgreen font-medium hover:bg-ivory transition">
+              <a href="#request/custom" onclick="navigate('request', { mode: 'custom' }); closeDesktopDropdown(); return false;" class="block px-4 py-2.5 text-sm text-deepgreen font-medium hover:bg-ivory transition">
                 Customise Your Trip →
               </a>
             </div>
@@ -204,9 +184,7 @@
           <a href="#contact" id="nav-contact" onclick="navigate('contact'); return false;" class="nav-link">Contact</a>
         </nav>
 
-        <!-- Right Controls: Market Pill + Book a Free Call + Mobile Hamburger -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Compact Market Switcher Pill -->
           <div class="relative">
             <button type="button" onclick="cycleMarket()" title="Click to switch market currency view" aria-label="Switch Market Currency" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-borderwarm bg-card hover:border-forest text-xs font-semibold text-deepgreen transition">
               <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
@@ -214,12 +192,10 @@
             </button>
           </div>
 
-          <!-- Desktop CTA -->
           <button type="button" onclick="navigate('consultation')" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition">
             Book a Free Call
           </button>
 
-          <!-- Mobile Hamburger -->
           <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-borderwarm bg-card text-deepgreen hover:border-forest">
             <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -228,7 +204,6 @@
       </div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
     <div id="mobile-drawer" class="hidden lg:hidden bg-card border-t border-borderwarm shadow-lg">
       <div class="px-4 pt-3 pb-5 space-y-1">
         <div class="pb-3 mb-2 border-b border-borderwarm">
@@ -241,8 +216,8 @@
         </div>
         <a href="#home" onclick="navigate('home'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Home</a>
         <a href="#journeys" onclick="navigate('journeys'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Our Journeys</a>
-        <a href="#tour-detail" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); closeMobileMenu(); return false;" class="block py-2 px-6 rounded-lg text-sm text-muted hover:bg-ivory">↳ 10-Day Private Sri Lanka Explorer</a>
-        <a href="#request" onclick="navigate('request', { mode: 'custom' }); closeMobileMenu(); return false;" class="block py-2 px-6 rounded-lg text-sm text-muted hover:bg-ivory">↳ Customise Your Trip</a>
+        <a href="#tour-detail/explorer-10" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); closeMobileMenu(); return false;" class="block py-2 px-6 rounded-lg text-sm text-muted hover:bg-ivory">↳ 10-Day Private Sri Lanka Explorer</a>
+        <a href="#request/custom" onclick="navigate('request', { mode: 'custom' }); closeMobileMenu(); return false;" class="block py-2 px-6 rounded-lg text-sm text-muted hover:bg-ivory">↳ Customise Your Trip</a>
         <a href="#pricing" onclick="navigate('pricing'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Pricing &amp; Packages</a>
         <a href="#why" onclick="navigate('why'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">Why Seylori</a>
         <a href="#about" onclick="navigate('about'); closeMobileMenu(); return false;" class="block py-2.5 px-3 rounded-lg text-sm font-medium text-ink hover:bg-ivory">About Us</a>
@@ -256,15 +231,12 @@
   </header>
 
   <!-- ==================== MAIN DYNAMIC CONTENT ==================== -->
-  <main id="app-main" class="flex-1 w-full">
-    <!-- Rendered dynamically by JS router -->
-  </main>
+  <main id="app-main" class="flex-1 w-full"></main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="bg-deepgreen text-ivory/90 mt-16 border-t border-forest">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
-        <!-- Brand Column -->
         <div>
           <div class="font-serif text-2xl tracking-[0.22em] font-semibold text-white">SEYLORI</div>
           <div class="text-[0.65rem] tracking-[0.16em] uppercase text-gold mt-1">Private Sri Lanka Tours</div>
@@ -273,18 +245,16 @@
           </p>
         </div>
 
-        <!-- Explore Column -->
         <div>
           <h3 class="font-serif text-lg text-white font-semibold mb-3">Explore</h3>
           <ul class="space-y-2 text-sm text-ivory/80">
             <li><a href="#journeys" onclick="navigate('journeys'); return false;" class="hover:text-gold transition">Our Journeys</a></li>
-            <li><a href="#tour-detail" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); return false;" class="hover:text-gold transition">10-Day Private Explorer</a></li>
+            <li><a href="#tour-detail/explorer-10" onclick="navigate('tour-detail', { tourId: 'explorer-10' }); return false;" class="hover:text-gold transition">10-Day Private Explorer</a></li>
             <li><a href="#pricing" onclick="navigate('pricing'); return false;" class="hover:text-gold transition">Prices &amp; Packages</a></li>
-            <li><a href="#request" onclick="navigate('request', { mode: 'custom' }); return false;" class="hover:text-gold transition">Customise Your Trip</a></li>
+            <li><a href="#request/custom" onclick="navigate('request', { mode: 'custom' }); return false;" class="hover:text-gold transition">Customise Your Trip</a></li>
           </ul>
         </div>
 
-        <!-- Company Column -->
         <div>
           <h3 class="font-serif text-lg text-white font-semibold mb-3">SEYLORI</h3>
           <ul class="space-y-2 text-sm text-ivory/80">
@@ -295,13 +265,12 @@
           </ul>
         </div>
 
-        <!-- Legal & Owner Portal Column -->
         <div>
           <h3 class="font-serif text-lg text-white font-semibold mb-3">Information</h3>
           <ul class="space-y-2 text-sm text-ivory/80">
-            <li><a href="#legal" onclick="navigate('legal', { tab: 'terms' }); return false;" class="hover:text-gold transition">Booking &amp; Cancellation Terms</a></li>
-            <li><a href="#legal" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="hover:text-gold transition">Privacy &amp; Cookie Policy</a></li>
-            <li><a href="#legal" onclick="navigate('legal', { tab: 'operator' }); return false;" class="hover:text-gold transition">Operator Identity</a></li>
+            <li><a href="#legal/terms" onclick="navigate('legal', { tab: 'terms' }); return false;" class="hover:text-gold transition">Booking &amp; Cancellation Terms</a></li>
+            <li><a href="#legal/privacy" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="hover:text-gold transition">Privacy &amp; Cookie Policy</a></li>
+            <li><a href="#legal/operator" onclick="navigate('legal', { tab: 'operator' }); return false;" class="hover:text-gold transition">Operator Identity</a></li>
             <li class="pt-2">
               <a href="#admin" onclick="navigate('admin'); return false;" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-gold/50 text-gold hover:bg-gold hover:text-deepgreen font-medium transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
@@ -327,8 +296,8 @@
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
       <div class="text-sm text-ink max-w-3xl">
         <span class="font-semibold text-deepgreen">Privacy &amp; Cookie Notice:</span>
-        We use essential browser storage to remember your selected market currency (AUD / GBP / EUR) and enquiry preferences. Optional analytics cookies are only enabled with your consent.
-        <a href="#legal" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline text-forest ml-1">Read Privacy Policy</a>
+        We use essential browser storage to remember your selected market currency (AUD / GBP / EUR) and authenticated admin session. Optional analytics cookies are only enabled with your consent.
+        <a href="#legal/privacy" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline text-forest ml-1">Read Privacy Policy</a>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
         <button type="button" onclick="saveCookieConsent('essential')" class="px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-xs font-medium text-ink hover:border-forest transition">Essential Only</button>
@@ -351,8 +320,10 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     /* =========================================================================
-       1. AUTHENTIC SRI LANKA PHOTOGRAPHY & GRACEFUL FALLBACK HANDLER
+       1. API CLIENT & FALLBACK DEFAULTS
        ========================================================================= */
+    const API_BASE = 'api/index.php?route=';
+
     const PHOTOS = {
       sigiriya: 'https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=1200&q=80',
       ellaTrain: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80',
@@ -362,35 +333,15 @@
       gardenResort: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80'
     };
 
-    function imgFallback(el, label) {
-      const parent = el.parentElement;
-      if (!parent) return;
-      const div = document.createElement('div');
-      div.className = (el.className || 'w-full h-full') + ' img-fallback';
-      div.innerHTML = `<span>${label || 'Sri Lanka Destination View'}</span>`;
-      parent.replaceChild(div, el);
-    }
+    const PREFS_KEY = 'seylori_visitor_prefs_v1';
 
-    /* =========================================================================
-       2. DEFAULT CMS & APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
-       ========================================================================= */
-    const STORAGE_KEY = 'seylori_app_state_v1';
-
-    const DEFAULT_STATE = {
-      market: 'AU', // 'AU' | 'UK' | 'EU'
-      cookieConsent: null,
-      adminRole: 'owner', // 'owner' | 'staff'
+    const DEFAULT_PUBLIC_DATA = {
       markets: {
-        AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', published: true, rateStatus: 'Provisional' },
-        UK: { code: 'UK', name: 'United Kingdom', currency: 'GBP', symbol: '£', published: false, rateStatus: 'Enquiry Only' },
-        EU: { code: 'EU', name: 'Europe', currency: 'EUR', symbol: '€', published: false, rateStatus: 'Enquiry Only' }
+        AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', published: true, rateStatus: 'Provisional', tiers: { 2: 2399, 4: 2199, 5: 2099, 6: 1999 }, seasonalNotes: '' },
+        UK: { code: 'UK', name: 'United Kingdom', currency: 'GBP', symbol: '£', published: false, rateStatus: 'Enquiry Only', tiers: { 2: null, 4: null, 5: null, 6: null }, seasonalNotes: '' },
+        EU: { code: 'EU', name: 'Europe', currency: 'EUR', symbol: '€', published: false, rateStatus: 'Enquiry Only', tiers: { 2: null, 4: null, 5: null, 6: null }, seasonalNotes: '' }
       },
-      pricingAUD: {
-        2: 2399,
-        4: 2199,
-        5: 2099,
-        6: 1999
-      },
+      seasonalRates: [],
       tours: [
         {
           id: 'explorer-10',
@@ -440,92 +391,145 @@
             { q: 'Is this a private tour or a shared group bus?', a: 'Every SEYLORI journey is 100% private for your couple, family, or group of friends—with your own dedicated vehicle and English-speaking driver.' },
             { q: 'How does the booking and payment process work?', a: 'You submit a date enquiry first. We verify local hotel, vehicle, and guide availability before issuing an itemised quote. No card details are taken during Phase 1 enquiry.' },
             { q: 'What is the deposit and balance schedule?', a: 'Once your quote is approved, you may choose a 25% deposit or pay 100% in full. The 75% balance is due 45 days before arrival (bookings within 45 days require full payment).' }
-          ]
+          ],
+          seoTitle: '10-Day Private Sri Lanka Explorer | SEYLORI Private Tours',
+          seoDescription: '9 nights across Sigiriya, Kandy, Ella, Yala, Akurala & Galle with private driver, breakfast & dinner.'
         }
       ],
-      enquiries: [
-        {
-          id: 'SEY-2026-1001',
-          isSample: true,
-          type: 'Tour Enquiry',
-          createdAt: '2026-11-18 09:40',
-          name: 'Claire & David Mitchell',
-          email: 'claire.mitchell@example.com.au',
-          country: 'Australia',
-          phone: '+61 412 000 184',
-          market: 'AU',
-          partySize: '2',
-          startDate: '2027-02-14',
-          rooms: '1 Double / King Room',
-          packageChoice: '10-Day Private Sri Lanka Explorer',
-          interests: ['Culture & Heritage', 'Tea Country & Scenic Rail', 'Coastal Relaxation'],
-          message: 'Celebrating our 15th anniversary. Would love a relaxed pace and a quiet room at Sunny\'s Garden.',
-          status: 'Quoted',
-          quote: { currency: 'AUD', total: 4798, deposit: 1199.5, balance: 3598.5, issuedAt: '2026-11-19' },
-          notes: 'Availability checked with Sigiriya & Sunny\'s Garden. Provisional AUD quote sent.'
-        },
-        {
-          id: 'SEY-2026-1002',
-          isSample: true,
-          type: 'Consultation Call',
-          createdAt: '2026-11-24 16:15',
-          name: 'Oliver Bennett',
-          email: 'oliver.bennett@example.co.uk',
-          country: 'United Kingdom',
-          phone: '+44 7700 900412',
-          market: 'UK',
-          partySize: '4',
-          startDate: '2027-03-10',
-          rooms: '2 Double Rooms',
-          packageChoice: '10-Day Private Sri Lanka Explorer',
-          interests: ['Wildlife Safari', 'Local Food'],
-          message: 'Consultation booked for 10:00 Europe/London (15:30 Asia/Colombo). Interested in GBP quote for 4 adults.',
-          status: 'Availability Pending',
-          quote: null,
-          notes: 'Waiting to confirm March Yala lodge rates before issuing personalised GBP quote.'
-        }
-      ],
-      auditLog: [
-        { time: '2026-11-24 16:15', actor: 'System', action: 'Sample consultation SEY-2026-1002 logged for Oliver Bennett (UK).' },
-        { time: '2026-11-19 11:05', actor: 'Adeesha Haljothi (Owner)', action: 'Issued provisional AUD quote (A$4,798) for SEY-2026-1001.' },
-        { time: '2026-11-18 09:40', actor: 'System', action: 'Sample enquiry SEY-2026-1001 received from Claire & David Mitchell (AU).' }
-      ]
+      settings: {
+        contact_email: 'enquiries@seylori.com',
+        whatsapp_url: 'https://wa.me/',
+        instagram_url: '',
+        facebook_url: '',
+        team_photo_owner: '',
+        team_photo_hotel: '',
+        team_photo_drivers: ''
+      }
     };
 
-    let state = loadState();
+    const prefs = loadPrefs();
+    let app = {
+      backendOnline: false,
+      backendNotice: '',
+      market: prefs.market || 'AU',
+      cookieConsent: prefs.cookieConsent || null,
+      turnstileSiteKey: '',
+      user: null,
+      markets: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.markets)),
+      seasonalRates: [],
+      tours: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.tours)),
+      settings: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.settings)),
+      adminData: {
+        enquiries: [],
+        auditLogs: [],
+        tours: [],
+        users: [],
+        loaded: false,
+        selectedTourId: 'explorer-10',
+        statusFilter: 'ALL',
+        searchQuery: ''
+      },
+      bookedSlotsByDate: {}
+    };
+
     let currentRoute = { page: 'home', params: {} };
 
-    function loadState() {
+    function loadPrefs() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') || {};
       } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return {};
       }
     }
 
-    function saveState() {
+    function savePrefs() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Could not persist state to localStorage', e);
-      }
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          market: app.market,
+          cookieConsent: app.cookieConsent
+        }));
+      } catch (e) {}
     }
 
-    function logAudit(action) {
-      const actor = state.adminRole === 'owner' ? 'Adeesha Haljothi (Owner)' : 'Local Staff (Operations)';
-      const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
-      state.auditLog.unshift({ time: now, actor, action });
-      saveState();
+    async function apiFetch(route, options = {}) {
+      const url = API_BASE + encodeURIComponent(route).replace(/%2F/g, '/').replace(/%3F/g, '&').replace(/%3D/g, '=');
+      const fetchOpts = Object.assign({ credentials: 'same-origin' }, options);
+      if (fetchOpts.body && !(fetchOpts.body instanceof FormData)) {
+        fetchOpts.headers = Object.assign({ 'Content-Type': 'application/json' }, fetchOpts.headers || {});
+        if (typeof fetchOpts.body !== 'string') fetchOpts.body = JSON.stringify(fetchOpts.body);
+      }
+      const res = await fetch(url, fetchOpts);
+      const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response' }));
+      if (!res.ok || !data.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    async function bootstrapApp() {
+      try {
+        const data = await apiFetch('bootstrap');
+        app.backendOnline = true;
+        app.backendNotice = '';
+        if (data.markets) app.markets = data.markets;
+        if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
+        if (Array.isArray(data.tours) && data.tours.length) app.tours = data.tours;
+        if (data.settings) app.settings = Object.assign(app.settings, data.settings);
+        app.turnstileSiteKey = data.turnstileSiteKey || '';
+        app.user = data.user || null;
+        if (app.user && currentRoute.page === 'admin') {
+          await loadAdminDashboard();
+        }
+      } catch (err) {
+        app.backendOnline = false;
+        app.backendNotice = err.message || 'Running in offline preview mode (PHP/MySQL API unreachable).';
+      }
+      updateHeaderMarketUI();
+      renderCurrentView();
+    }
+
+    async function loadAdminDashboard() {
+      if (!app.user) return;
+      try {
+        const data = await apiFetch('admin/dashboard');
+        app.adminData.enquiries = data.enquiries || [];
+        app.adminData.auditLogs = data.auditLogs || [];
+        app.adminData.tours = data.tours || [];
+        app.adminData.users = data.users || [];
+        app.adminData.loaded = true;
+        if (data.markets) app.markets = data.markets;
+        if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
+        if (data.settings) app.settings = Object.assign(app.settings, data.settings);
+        if (!app.adminData.tours.some(t => t.id === app.adminData.selectedTourId) && app.adminData.tours.length) {
+          app.adminData.selectedTourId = app.adminData.tours[0].id;
+        }
+      } catch (err) {
+        if (err.status === 401) {
+          app.user = null;
+          app.adminData.loaded = false;
+        } else {
+          showToast(err.message, 'error');
+        }
+      }
     }
 
     /* =========================================================================
-       3. HELPERS: FORMATTING, TOASTS, MARKET SWITCHING
+       2. HELPERS: FORMATTING, TOASTS, MARKET, SEO META
        ========================================================================= */
-    function formatAUD(num) {
-      return 'A$' + Number(num).toLocaleString('en-AU', { maximumFractionDigits: 0 });
+    function imgFallback(el, label) {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const div = document.createElement('div');
+      div.className = (el.className || 'w-full h-full') + ' img-fallback';
+      div.innerHTML = `<span>${escapeHtml(label || 'Sri Lanka Destination View')}</span>`;
+      parent.replaceChild(div, el);
+    }
+
+    function formatCurrency(code, num) {
+      const m = app.markets[code] || { symbol: code + ' ' };
+      return (m.symbol || '') + Number(num).toLocaleString('en-AU', { maximumFractionDigits: 0 });
     }
 
     function showToast(message, type = 'success') {
@@ -541,7 +545,7 @@
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.3s ease';
         setTimeout(() => el.remove(), 300);
-      }, 3600);
+      }, 3800);
     }
 
     function escapeHtml(str) {
@@ -556,27 +560,27 @@
 
     function setMarket(code) {
       if (!['AU', 'UK', 'EU'].includes(code)) return;
-      state.market = code;
-      saveState();
+      app.market = code;
+      savePrefs();
       updateHeaderMarketUI();
       renderCurrentView();
-      const label = state.markets[code].name + ' (' + state.markets[code].currency + ')';
+      const label = app.markets[code].name + ' (' + app.markets[code].currency + ')';
       showToast(`Market view set to ${label}`);
     }
 
     function cycleMarket() {
       const order = ['AU', 'UK', 'EU'];
-      const next = order[(order.indexOf(state.market) + 1) % order.length];
+      const next = order[(order.indexOf(app.market) + 1) % order.length];
       setMarket(next);
     }
 
     function updateHeaderMarketUI() {
-      const m = state.markets[state.market];
+      const m = app.markets[app.market];
       const pill = document.getElementById('header-market-pill');
       if (pill) pill.textContent = `${m.code} · ${m.currency}`;
 
       document.querySelectorAll('.mobile-mkt-btn').forEach(btn => {
-        const active = btn.getAttribute('data-mkt') === state.market;
+        const active = btn.getAttribute('data-mkt') === app.market;
         btn.className = `mobile-mkt-btn py-2 px-2 rounded-lg border text-xs font-semibold text-center transition ${
           active ? 'bg-deepgreen text-white border-deepgreen' : 'bg-ivory text-ink border-borderwarm'
         }`;
@@ -584,14 +588,71 @@
     }
 
     /* =========================================================================
-       4. NAVIGATION & DROPDOWN / MOBILE MENU CONTROLS
+       3. HASH ROUTING & NAVIGATION
        ========================================================================= */
-    function navigate(page, params = {}) {
+    function buildHash(page, params = {}) {
+      if (page === 'tour-detail' && params.tourId) return `#tour-detail/${params.tourId}`;
+      if (page === 'request' && params.mode === 'custom') return `#request/custom`;
+      if (page === 'legal' && params.tab) return `#legal/${params.tab}`;
+      if (page === 'admin' && params.tab) return `#admin/${params.tab}`;
+      return `#${page}`;
+    }
+
+    function parseHash() {
+      const raw = (window.location.hash || '#home').replace(/^#/, '');
+      const parts = raw.split('/').filter(Boolean);
+      const page = parts[0] || 'home';
+      const arg = parts[1] || '';
+      if (page === 'tour-detail') return { page, params: { tourId: arg || 'explorer-10' } };
+      if (page === 'request') return { page, params: arg === 'custom' ? { mode: 'custom' } : {} };
+      if (page === 'legal') return { page, params: { tab: arg || 'terms' } };
+      if (page === 'admin') return { page, params: { tab: arg || 'pipeline' } };
+      return { page, params: {} };
+    }
+
+    async function navigate(page, params = {}, updateHash = true) {
       currentRoute = { page, params };
+      if (updateHash) {
+        const targetHash = buildHash(page, params);
+        if (window.location.hash !== targetHash) {
+          history.pushState(null, '', targetHash);
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       updateActiveNav(page);
+      updatePageSEO(page, params);
+
+      if (page === 'admin' && app.user && !app.adminData.loaded) {
+        await loadAdminDashboard();
+      }
       renderCurrentView();
     }
+
+    function updatePageSEO(page, params) {
+      const titles = {
+        home: 'SEYLORI — Private Sri Lanka Tours | Discover Sri Lanka, Your Way',
+        journeys: 'Our Journeys | SEYLORI Private Sri Lanka Tours',
+        pricing: 'Pricing & Packages (AUD / GBP / EUR) | SEYLORI',
+        request: 'Request to Book & Customise Your Trip | SEYLORI',
+        why: 'Why Travel With SEYLORI | Private Sri Lanka Tours',
+        about: 'About Us & Sunny\'s Garden Hotel, Akurala | SEYLORI',
+        consultation: 'Book a Free Consultation | SEYLORI Private Sri Lanka Tours',
+        contact: 'Contact SEYLORI | Private Sri Lanka Tours',
+        legal: 'Legal, Terms & Privacy | SEYLORI',
+        admin: 'Owner Admin Portal | SEYLORI'
+      };
+      if (page === 'tour-detail') {
+        const t = app.tours.find(x => x.id === params.tourId) || app.tours[0];
+        document.title = (t && t.seoTitle) ? t.seoTitle : `${t ? t.title : 'Tour'} | SEYLORI`;
+      } else {
+        document.title = titles[page] || titles.home;
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      const parsed = parseHash();
+      navigate(parsed.page, parsed.params, false);
+    });
 
     function updateActiveNav(page) {
       document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
@@ -647,7 +708,7 @@
     }
 
     /* =========================================================================
-       5. SHARED UI COMPONENTS (TRUST STRIP, PRICING HELPERS)
+       4. SHARED UI COMPONENTS & MARKET PRICING HELPERS
        ========================================================================= */
     function renderTrustStrip() {
       return `
@@ -671,14 +732,14 @@
     }
 
     function getMarketPriceSummary() {
-      const m = state.markets[state.market];
-      if (state.market === 'AU' && m.published) {
-        const pp2 = state.pricingAUD[2];
-        const total2 = pp2 * 2;
+      const m = app.markets[app.market];
+      const t2 = m && m.tiers ? m.tiers[2] : null;
+      if (m && m.published && t2) {
+        const total2 = t2 * 2;
         return {
-          headline: `From ${formatAUD(pp2)} pp*`,
-          subline: `${formatAUD(total2)} total for 2 travellers (${m.rateStatus} AUD)`,
-          cta: 'Request an AUD Quote →'
+          headline: `From ${formatCurrency(m.code, t2)} pp*`,
+          subline: `${formatCurrency(m.code, total2)} total for 2 travellers (${m.rateStatus} ${m.currency})`,
+          cta: `Request a ${m.currency} Quote →`
         };
       }
       return {
@@ -689,7 +750,7 @@
     }
 
     /* =========================================================================
-       6. VIEW RENDERERS
+       5. VIEW RENDERERS
        ========================================================================= */
     function renderCurrentView() {
       const main = document.getElementById('app-main');
@@ -718,11 +779,10 @@
 
     /* -------------------- VIEW 1: HOME -------------------- */
     function renderHomeView() {
-      const tour = state.tours[0];
+      const tour = app.tours[0];
       const priceInfo = getMarketPriceSummary();
 
       return `
-        <!-- Hero Section -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-5">
@@ -749,7 +809,6 @@
               </div>
             </div>
 
-            <!-- 3-Photo Editorial Showcase -->
             <div class="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
               <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card">
                 <img src="${PHOTOS.sigiriya}" alt="Sigiriya Lion Rock in Sri Lanka" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
@@ -763,11 +822,9 @@
             </div>
           </div>
 
-          <!-- 3-Pillar Trust Strip -->
           ${renderTrustStrip()}
         </section>
 
-        <!-- Featured Tour Section -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
@@ -781,7 +838,7 @@
 
           <div class="bg-card border border-borderwarm rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-5 min-h-[240px] bg-ivory">
-              <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
+              <img src="${escapeHtml(tour.heroImage)}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
             </div>
             <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
               <div>
@@ -799,15 +856,15 @@
 
               <div class="mt-6 pt-5 border-t border-borderwarm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div class="text-xs uppercase tracking-wider text-muted">${state.markets[state.market].name} (${state.markets[state.market].currency})</div>
+                  <div class="text-xs uppercase tracking-wider text-muted">${app.markets[app.market].name} (${app.markets[app.market].currency})</div>
                   <div class="font-serif text-2xl font-semibold text-deepgreen">${priceInfo.headline}</div>
                   <div class="text-xs text-muted">${priceInfo.subline}</div>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <button type="button" onclick="navigate('tour-detail', { tourId: '${tour.id}' })" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition">
+                  <button type="button" onclick="navigate('tour-detail', { tourId: '${escapeHtml(tour.id)}' })" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium hover:bg-forest hover:text-white transition">
                     View Itinerary
                   </button>
-                  <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                  <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}' })" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
                     Request to Book
                   </button>
                 </div>
@@ -816,7 +873,6 @@
           </div>
         </section>
 
-        <!-- Authentic Family Hospitality Story -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div class="bg-card border border-borderwarm rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-6">
@@ -832,12 +888,11 @@
               </button>
             </div>
             <div class="lg:col-span-6 rounded-xl overflow-hidden border border-borderwarm aspect-[16/10] bg-ivory">
-              <img src="${PHOTOS.gardenResort}" alt="Serene southern Sri Lanka garden retreat" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sunny\'s Garden Hotel, Akurala')" />
+              <img src="${escapeHtml(app.settings.team_photo_hotel || PHOTOS.gardenResort)}" alt="Sunny's Garden Hotel, Akurala" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sunny\'s Garden Hotel, Akurala')" />
             </div>
           </div>
         </section>
 
-        <!-- 8-Step How Booking Works -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div class="text-center max-w-2xl mx-auto mb-8">
             <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Transparent Request-to-Book Process</span>
@@ -863,7 +918,6 @@
           </div>
         </section>
 
-        <!-- Dual CTA Banner -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
           <div class="bg-deepgreen text-ivory rounded-2xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div>
@@ -888,7 +942,7 @@
     /* -------------------- VIEW 2: OUR JOURNEYS -------------------- */
     function renderJourneysView() {
       const priceInfo = getMarketPriceSummary();
-      const publishedTours = state.tours.filter(t => t.published);
+      const publishedTours = app.tours.filter(t => t.published);
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
@@ -899,7 +953,7 @@
               <p class="mt-2 font-serif italic text-lg text-muted">Curated private itineraries—starting with our flagship 10-day island explorer.</p>
             </div>
             <div class="text-xs bg-card border border-borderwarm rounded-lg px-3.5 py-2 text-muted">
-              Active Market: <strong class="text-deepgreen">${state.markets[state.market].name} (${state.markets[state.market].currency})</strong>
+              Active Market: <strong class="text-deepgreen">${app.markets[app.market].name} (${app.markets[app.market].currency})</strong>
             </div>
           </div>
 
@@ -907,7 +961,7 @@
             ${publishedTours.map(tour => `
               <article class="bg-card border border-borderwarm rounded-2xl overflow-hidden shadow-sm flex flex-col">
                 <div class="aspect-[16/10] bg-ivory overflow-hidden">
-                  <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(tour.title)}')" />
+                  <img src="${escapeHtml(tour.heroImage)}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(tour.title)}')" />
                 </div>
                 <div class="p-6 flex-1 flex flex-col justify-between">
                   <div>
@@ -925,7 +979,7 @@
                       <div class="font-serif text-xl font-semibold text-deepgreen">${priceInfo.headline}</div>
                       <div class="text-xs text-muted">${priceInfo.subline}</div>
                     </div>
-                    <button type="button" onclick="navigate('tour-detail', { tourId: '${tour.id}' })" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                    <button type="button" onclick="navigate('tour-detail', { tourId: '${escapeHtml(tour.id)}' })" class="px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
                       View Itinerary →
                     </button>
                   </div>
@@ -933,7 +987,6 @@
               </article>
             `).join('')}
 
-            <!-- Bespoke / Customise Card -->
             <div class="bg-card border border-dashed border-gold rounded-2xl p-8 flex flex-col justify-between">
               <div>
                 <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Tailor-Made Travel</span>
@@ -958,22 +1011,21 @@
 
     /* -------------------- VIEW 3: TOUR DETAIL -------------------- */
     function renderTourDetailView(tourId) {
-      const tour = state.tours.find(t => t.id === tourId) || state.tours[0];
-      const isAU = state.market === 'AU' && state.markets.AU.published;
+      const tour = app.tours.find(t => t.id === tourId) || app.tours[0];
+      const m = app.markets[app.market];
+      const hasPublishedTiers = m && m.published && m.tiers && m.tiers[2];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-          <!-- Breadcrumb -->
           <div class="text-xs text-muted mb-4">
             <a href="#journeys" onclick="navigate('journeys'); return false;" class="hover:text-deepgreen underline">Our Journeys</a>
             <span class="mx-2">/</span>
             <span class="text-deepgreen font-medium">${escapeHtml(tour.title)}</span>
           </div>
 
-          <!-- Hero Card -->
           <div class="bg-card border border-borderwarm rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-6 min-h-[260px] bg-ivory">
-              <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(tour.title)}')" />
+              <img src="${escapeHtml(tour.heroImage)}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(tour.title)}')" />
             </div>
             <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
               <div>
@@ -989,7 +1041,7 @@
                 </div>
               </div>
               <div class="mt-6 flex flex-wrap gap-3">
-                <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}' })" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
                   Request to Book
                 </button>
                 <button type="button" onclick="navigate('consultation')" class="px-6 py-3 rounded-lg border border-forest text-deepgreen hover:bg-forest hover:text-white text-sm font-medium transition">
@@ -999,12 +1051,11 @@
             </div>
           </div>
 
-          <!-- Day-by-Day Itinerary -->
           <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div class="lg:col-span-8">
               <h2 class="font-serif text-3xl font-semibold text-deepgreen mb-4">Day-by-Day Itinerary</h2>
               <div class="space-y-3">
-                ${tour.itinerary.map((item, idx) => `
+                ${(tour.itinerary || []).map((item, idx) => `
                   <details class="group bg-card border border-borderwarm rounded-xl overflow-hidden" ${idx < 2 ? 'open' : ''}>
                     <summary class="cursor-pointer px-5 py-4 flex items-center justify-between gap-4 list-none hover:bg-ivory/60 transition">
                       <div class="flex items-center gap-3">
@@ -1020,18 +1071,17 @@
                 `).join('')}
               </div>
 
-              <!-- Inclusions / Exclusions / Optional Extras -->
               <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="bg-card border border-borderwarm rounded-xl p-6">
                   <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-3">What's Included</h3>
                   <ul class="space-y-2 text-sm text-ink/90">
-                    ${tour.inclusions.map(inc => `<li class="flex items-start gap-2"><span class="text-forest font-bold mt-0.5">✓</span><span>${escapeHtml(inc)}</span></li>`).join('')}
+                    ${(tour.inclusions || []).map(inc => `<li class="flex items-start gap-2"><span class="text-forest font-bold mt-0.5">✓</span><span>${escapeHtml(inc)}</span></li>`).join('')}
                   </ul>
                 </div>
                 <div class="bg-card border border-borderwarm rounded-xl p-6">
                   <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-3">What's Excluded</h3>
                   <ul class="space-y-2 text-sm text-muted">
-                    ${tour.exclusions.map(exc => `<li class="flex items-start gap-2"><span class="text-terracotta font-bold mt-0.5">×</span><span>${escapeHtml(exc)}</span></li>`).join('')}
+                    ${(tour.exclusions || []).map(exc => `<li class="flex items-start gap-2"><span class="text-terracotta font-bold mt-0.5">×</span><span>${escapeHtml(exc)}</span></li>`).join('')}
                   </ul>
                 </div>
               </div>
@@ -1040,15 +1090,14 @@
                 <h3 class="font-serif text-2xl font-semibold text-deepgreen mb-2">Optional Extras (Disclosed Upfront)</h3>
                 <p class="text-xs text-muted mb-3">No compulsory hidden checkout fees. Optional experiences can be added to your itemised quote on request.</p>
                 <div class="flex flex-wrap gap-2">
-                  ${tour.optionalExtras.map(opt => `<span class="px-3 py-1.5 rounded-lg bg-ivory border border-borderwarm text-xs text-ink">${escapeHtml(opt)}</span>`).join('')}
+                  ${(tour.optionalExtras || []).map(opt => `<span class="px-3 py-1.5 rounded-lg bg-ivory border border-borderwarm text-xs text-ink">${escapeHtml(opt)}</span>`).join('')}
                 </div>
               </div>
 
-              <!-- FAQs -->
               <div class="mt-10">
                 <h2 class="font-serif text-3xl font-semibold text-deepgreen mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-3">
-                  ${tour.faqs.map(f => `
+                  ${(tour.faqs || []).map(f => `
                     <details class="bg-card border border-borderwarm rounded-xl p-5">
                       <summary class="cursor-pointer font-medium text-deepgreen text-sm sm:text-base">${escapeHtml(f.q)}</summary>
                       <p class="mt-2.5 text-sm text-muted leading-relaxed">${escapeHtml(f.a)}</p>
@@ -1058,28 +1107,28 @@
               </div>
             </div>
 
-            <!-- Right Sticky Pricing & Standards Sidebar -->
             <aside class="lg:col-span-4 space-y-5">
               <div class="bg-card border border-borderwarm rounded-2xl p-6 sticky top-24">
                 <div class="flex items-center justify-between mb-3">
                   <h3 class="font-serif text-2xl font-semibold text-deepgreen">Group Pricing</h3>
-                  <span class="text-xs px-2.5 py-1 rounded-md bg-deepgreen text-white font-semibold">${state.markets[state.market].code} · ${state.markets[state.market].currency}</span>
+                  <span class="text-xs px-2.5 py-1 rounded-md bg-deepgreen text-white font-semibold">${m.code} · ${m.currency}</span>
                 </div>
 
-                ${isAU ? `
-                  <p class="text-xs text-muted mb-3">Provisional indicative AUD rates (land package only). Currency, per-person rate, group size, and total shown together:</p>
+                ${hasPublishedTiers ? `
+                  <p class="text-xs text-muted mb-3">${escapeHtml(m.rateStatus)} indicative ${m.currency} rates (land package only). Currency, per-person rate, group size, and total shown together:</p>
                   <div class="space-y-2">
                     ${[2, 4, 5, 6].map(size => {
-                      const pp = state.pricingAUD[size];
+                      const pp = m.tiers[size];
+                      if (!pp) return '';
                       const tot = pp * size;
                       return `
-                        <button type="button" onclick="navigate('request', { tourId: '${tour.id}', partySize: '${size}' })" class="w-full text-left p-3 rounded-xl border border-borderwarm bg-ivory hover:border-forest transition flex items-center justify-between">
+                        <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}', partySize: '${size}' })" class="w-full text-left p-3 rounded-xl border border-borderwarm bg-ivory hover:border-forest transition flex items-center justify-between">
                           <div>
                             <div class="text-sm font-semibold text-deepgreen">${size} travellers</div>
-                            <div class="text-xs text-muted">${formatAUD(pp)} per person</div>
+                            <div class="text-xs text-muted">${formatCurrency(m.code, pp)} per person</div>
                           </div>
                           <div class="text-right">
-                            <div class="text-sm font-bold text-forest">${formatAUD(tot)}</div>
+                            <div class="text-sm font-bold text-forest">${formatCurrency(m.code, tot)}</div>
                             <div class="text-[11px] text-muted">total booking</div>
                           </div>
                         </button>
@@ -1088,16 +1137,16 @@
                   </div>
                 ` : `
                   <div class="p-4 rounded-xl bg-ivory border border-borderwarm text-sm text-ink">
-                    <div class="font-semibold text-deepgreen">Personalised ${state.markets[state.market].currency} Quote</div>
+                    <div class="font-semibold text-deepgreen">Personalised ${m.currency} Quote</div>
                     <p class="mt-1 text-xs text-muted leading-relaxed">
-                      ${state.markets[state.market].name} rates are quoted individually in ${state.markets[state.market].currency} until settlement is finalised. No fabricated FX conversions.
+                      ${m.name} rates are quoted individually in ${m.currency} until settlement is finalised. No fabricated FX conversions.
                     </p>
                   </div>
                 `}
 
                 <div class="mt-4 p-3 rounded-xl bg-ivory/70 border border-borderwarm text-xs text-muted">
                   <strong class="text-deepgreen">Solo, 3, or 7+ travellers?</strong>
-                  <a href="#request" onclick="navigate('request', { tourId: '${tour.id}', mode: 'custom' }); return false;" class="underline text-forest ml-1">Request a Custom Quote</a>
+                  <a href="#request/custom" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}', mode: 'custom' }); return false;" class="underline text-forest ml-1">Request a Custom Quote</a>
                 </div>
 
                 <div class="mt-5 pt-4 border-t border-borderwarm space-y-2 text-xs text-muted">
@@ -1107,7 +1156,7 @@
                   <p>• Phase 1 enquiry only — no card details collected online.</p>
                 </div>
 
-                <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="mt-5 w-full py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}' })" class="mt-5 w-full py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
                   Request to Book →
                 </button>
               </div>
@@ -1117,17 +1166,18 @@
       `;
     }
 
-    /* -------------------- VIEW 4: PRICING (EXACT CLIENT MOCKUP MATCH) -------------------- */
+    /* -------------------- VIEW 4: PRICING -------------------- */
     function renderPricingView() {
-      const m = state.markets[state.market];
-      const isAUPublished = state.markets.AU.published;
-      const pp2 = state.pricingAUD[2];
-      const tot2 = pp2 * 2;
-      const tour = state.tours[0];
+      const m = app.markets[app.market];
+      const au = app.markets.AU;
+      const isAUPublished = au && au.published && au.tiers && au.tiers[2];
+      const pp2AU = au && au.tiers ? au.tiers[2] : null;
+      const tot2AU = pp2AU ? pp2AU * 2 : null;
+      const tour = app.tours[0];
+      const showMarketTiers = m && m.published && m.tiers && m.tiers[2];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-12">
-          <!-- Split Header: Left Editorial Title + Right 3 Horizontal Sri Lanka Photos -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-5">
               <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen leading-tight">
@@ -1151,7 +1201,6 @@
             </div>
           </div>
 
-          <!-- Horizontal Market Selector Bar -->
           <div class="mt-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-5">
             <div class="font-serif text-xl sm:text-2xl font-medium text-deepgreen shrink-0 md:pr-4 md:border-r border-borderwarm">
               Choose your market:
@@ -1162,7 +1211,7 @@
                 ['UK', 'UNITED KINGDOM · GBP'],
                 ['EU', 'EUROPE · EUR']
               ].map(([code, label]) => {
-                const active = state.market === code;
+                const active = app.market === code;
                 return `
                   <button type="button" onclick="setMarket('${code}')" aria-pressed="${active}" class="py-3 px-4 rounded-xl border text-xs sm:text-sm tracking-wider font-semibold flex items-center justify-center gap-2 transition ${
                     active
@@ -1177,14 +1226,11 @@
             </div>
           </div>
 
-          <!-- Main Feature Card (Matches Client Mockup) -->
           <div class="mt-8 bg-card border border-borderwarm rounded-2xl p-5 sm:p-7 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <!-- Left: Sigiriya Photo -->
             <div class="lg:col-span-4 rounded-xl overflow-hidden border border-borderwarm min-h-[210px] bg-ivory">
-              <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
+              <img src="${escapeHtml(tour.heroImage)}" alt="${escapeHtml(tour.title)}" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
             </div>
 
-            <!-- Center: Tour Title & Dynamic Market Pricing -->
             <div class="lg:col-span-5 flex flex-col justify-between py-1">
               <div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-deepgreen">${escapeHtml(tour.title)}</h2>
@@ -1192,17 +1238,17 @@
                 <div class="w-12 h-[2px] bg-gold my-4"></div>
               </div>
 
-              ${state.market === 'AU' && isAUPublished ? `
+              ${app.market === 'AU' && isAUPublished ? `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                   <div class="sm:pr-4 sm:border-r border-borderwarm">
-                    <div class="text-xs font-semibold uppercase tracking-wider text-forest">Australia (${state.markets.AU.rateStatus}):</div>
-                    <div class="font-serif text-3xl font-semibold text-deepgreen mt-1">From ${formatAUD(pp2)} pp*</div>
-                    <div class="text-xs text-muted mt-1">${formatAUD(tot2)} total for 2 travellers</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-forest">Australia (${escapeHtml(au.rateStatus)}):</div>
+                    <div class="font-serif text-3xl font-semibold text-deepgreen mt-1">From ${formatCurrency('AU', pp2AU)} pp*</div>
+                    <div class="text-xs text-muted mt-1">${formatCurrency('AU', tot2AU)} total for 2 travellers</div>
                   </div>
                   <div>
                     <div class="text-xs font-semibold uppercase tracking-wider text-muted">UK &amp; Europe:</div>
                     <div class="font-serif text-lg text-deepgreen mt-1">Personalised GBP / EUR quote</div>
-                    <button type="button" onclick="navigate('request', { tourId: '${tour.id}', partySize: '2' })" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                    <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}', partySize: '2' })" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
                       Request an AUD Quote →
                     </button>
                   </div>
@@ -1211,14 +1257,19 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                   <div class="sm:pr-4 sm:border-r border-borderwarm">
                     <div class="text-xs font-semibold uppercase tracking-wider text-muted">Australia:</div>
-                    <div class="font-serif text-2xl font-semibold text-deepgreen mt-1">${isAUPublished ? `From ${formatAUD(pp2)} pp*` : 'Enquiry Only'}</div>
-                    <div class="text-xs text-muted mt-1">${isAUPublished ? `${formatAUD(tot2)} total (2 travellers)` : 'Provisional rates unpublished'}</div>
+                    <div class="font-serif text-2xl font-semibold text-deepgreen mt-1">${isAUPublished ? `From ${formatCurrency('AU', pp2AU)} pp*` : 'Enquiry Only'}</div>
+                    <div class="text-xs text-muted mt-1">${isAUPublished ? `${formatCurrency('AU', tot2AU)} total (2 travellers)` : 'Provisional rates unpublished'}</div>
                   </div>
                   <div>
-                    <div class="text-xs font-semibold uppercase tracking-wider text-forest">${m.name}:</div>
-                    <div class="font-serif text-xl font-semibold text-deepgreen mt-1">Personalised ${m.currency} quote</div>
-                    <p class="text-[11px] text-muted mt-1">Quoted individually in ${m.currency} until settlement is confirmed.</p>
-                    <button type="button" onclick="navigate('request', { tourId: '${tour.id}' })" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-forest">${escapeHtml(m.name)}:</div>
+                    ${showMarketTiers ? `
+                      <div class="font-serif text-2xl font-semibold text-deepgreen mt-1">From ${formatCurrency(m.code, m.tiers[2])} pp*</div>
+                      <div class="text-xs text-muted mt-1">${formatCurrency(m.code, m.tiers[2] * 2)} total (2 travellers · ${escapeHtml(m.rateStatus)})</div>
+                    ` : `
+                      <div class="font-serif text-xl font-semibold text-deepgreen mt-1">Personalised ${m.currency} quote</div>
+                      <p class="text-[11px] text-muted mt-1">Quoted individually in ${m.currency} until settlement is confirmed.</p>
+                    `}
+                    <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}' })" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">
                       Request a ${m.currency} Quote →
                     </button>
                   </div>
@@ -1226,7 +1277,6 @@
               `}
             </div>
 
-            <!-- Right: Flexible Ways to Book -->
             <div class="lg:col-span-3 bg-card border border-borderwarm rounded-xl overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="h-2.5 bg-borderwarm w-full"></div>
@@ -1250,21 +1300,20 @@
             </div>
           </div>
 
-          <!-- 4-Card Group Size Strip -->
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             ${[2, 4, 5, 6].map(size => {
-              const pp = state.pricingAUD[size];
-              const tot = pp * size;
-              const showAUD = state.market === 'AU' && isAUPublished;
+              const pp = m && m.tiers ? m.tiers[size] : null;
+              const tot = pp ? pp * size : null;
+              const showTier = m && m.published && pp;
               return `
-                <button type="button" onclick="navigate('request', { tourId: '${tour.id}', partySize: '${size}' })" class="text-left bg-card border border-borderwarm hover:border-forest rounded-xl p-4 flex items-center gap-3.5 transition group shadow-sm">
+                <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}', partySize: '${size}' })" class="text-left bg-card border border-borderwarm hover:border-forest rounded-xl p-4 flex items-center gap-3.5 transition group shadow-sm">
                   <div class="w-10 h-10 rounded-lg bg-ivory border border-borderwarm flex items-center justify-center text-forest shrink-0 group-hover:bg-deepgreen group-hover:text-white transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                   </div>
                   <div>
                     <div class="font-serif text-lg font-semibold text-deepgreen">${size} travellers</div>
-                    ${showAUD ? `
-                      <div class="text-xs font-semibold text-forest">${formatAUD(pp)} pp · ${formatAUD(tot)} total</div>
+                    ${showTier ? `
+                      <div class="text-xs font-semibold text-forest">${formatCurrency(m.code, pp)} pp · ${formatCurrency(m.code, tot)} total</div>
                     ` : `
                       <div class="font-serif italic text-xs text-muted">Private group pricing available</div>
                     `}
@@ -1274,7 +1323,6 @@
             }).join('')}
           </div>
 
-          <!-- Solo / 3 / 7+ Travellers Custom Quote Callout -->
           <div class="mt-5 bg-ivory border border-gold/50 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <div class="font-serif text-xl font-semibold text-deepgreen">Travelling solo, as a trio (3), or in a group of 7+?</div>
@@ -1285,7 +1333,6 @@
             </button>
           </div>
 
-          <!-- Transparent Cost Breakdown -->
           <div class="mt-10 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8">
             <h2 class="font-serif text-3xl font-semibold text-deepgreen mb-1">Transparent Cost Breakdown</h2>
             <p class="text-sm text-muted mb-6">All costs are disclosed upfront. Zero compulsory hidden checkout fees.</p>
@@ -1293,25 +1340,24 @@
               <div>
                 <h3 class="font-serif text-xl font-semibold text-forest mb-2">Included in Package</h3>
                 <ul class="space-y-1.5 text-ink/90 text-xs sm:text-sm">
-                  ${tour.inclusions.map(i => `<li>✓ ${escapeHtml(i)}</li>`).join('')}
+                  ${(tour.inclusions || []).map(i => `<li>✓ ${escapeHtml(i)}</li>`).join('')}
                 </ul>
               </div>
               <div>
                 <h3 class="font-serif text-xl font-semibold text-terracotta mb-2">Excluded</h3>
                 <ul class="space-y-1.5 text-muted text-xs sm:text-sm">
-                  ${tour.exclusions.map(e => `<li>× ${escapeHtml(e)}</li>`).join('')}
+                  ${(tour.exclusions || []).map(e => `<li>× ${escapeHtml(e)}</li>`).join('')}
                 </ul>
               </div>
               <div>
                 <h3 class="font-serif text-xl font-semibold text-deepgreen mb-2">Optional Extras</h3>
                 <ul class="space-y-1.5 text-muted text-xs sm:text-sm">
-                  ${tour.optionalExtras.map(o => `<li>+ ${escapeHtml(o)}</li>`).join('')}
+                  ${(tour.optionalExtras || []).map(o => `<li>+ ${escapeHtml(o)}</li>`).join('')}
                 </ul>
               </div>
             </div>
           </div>
 
-          <!-- Bottom 3-Column Trust Strip -->
           ${renderTrustStrip()}
         </section>
       `;
@@ -1321,7 +1367,7 @@
     function renderRequestView(params = {}) {
       const preParty = params.partySize || '2';
       const isCustom = params.mode === 'custom';
-      const defaultCountry = state.market === 'AU' ? 'Australia' : state.market === 'UK' ? 'United Kingdom' : 'Europe';
+      const defaultCountry = app.market === 'AU' ? 'Australia' : app.market === 'UK' ? 'United Kingdom' : 'Europe';
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
@@ -1336,9 +1382,7 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Form -->
             <form id="booking-enquiry-form" onsubmit="handleBookingSubmit(event)" class="lg:col-span-8 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-5">
-              <!-- Honeypot Anti-Spam -->
               <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" />
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1395,7 +1439,7 @@
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Package Choice *</label>
                 <select name="packageChoice" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
-                  ${state.tours.map(t => `<option value="${escapeHtml(t.title)}">${escapeHtml(t.title)}</option>`).join('')}
+                  ${app.tours.map(t => `<option value="${escapeHtml(t.title)}">${escapeHtml(t.title)}</option>`).join('')}
                   <option value="Custom Sri Lanka Itinerary" ${isCustom ? 'selected' : ''}>Custom Sri Lanka Itinerary</option>
                 </select>
               </div>
@@ -1417,13 +1461,11 @@
                 <textarea name="message" rows="3" placeholder="Tell us about dietary needs, mobility preferences, celebrations, or extra coastal nights..." class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm"></textarea>
               </div>
 
-              <!-- Simple Human Verification -->
               <div class="p-3.5 rounded-xl bg-ivory border border-borderwarm flex flex-col sm:flex-row sm:items-center gap-3">
                 <label class="text-xs font-semibold text-deepgreen">Spam Protection: What is 4 + 3? *</label>
                 <input type="number" name="spamCheck" required placeholder="Answer" class="w-28 px-3 py-1.5 rounded-lg border border-borderwarm bg-card text-sm" />
               </div>
 
-              <!-- Separate Consents -->
               <div class="space-y-2.5 pt-2">
                 <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
                   <input type="checkbox" name="marketingOptIn" class="mt-0.5 accent-forest" />
@@ -1431,20 +1473,17 @@
                 </label>
                 <label class="flex items-start gap-2.5 text-xs text-ink cursor-pointer">
                   <input type="checkbox" name="termsAccepted" required class="mt-0.5 accent-forest" />
-                  <span>I acknowledge the <a href="#legal" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline text-forest">Privacy Policy</a> and <a href="#legal" onclick="navigate('legal', { tab: 'terms' }); return false;" class="underline text-forest">Booking Terms</a>, and understand this is an availability enquiry only. *</span>
+                  <span>I acknowledge the <a href="#legal/privacy" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline text-forest">Privacy Policy</a> and <a href="#legal/terms" onclick="navigate('legal', { tab: 'terms' }); return false;" class="underline text-forest">Booking Terms</a>, and understand this is an availability enquiry only. *</span>
                 </label>
               </div>
 
-              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold shadow-sm transition">
+              <button type="submit" id="req-submit-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold shadow-sm transition">
                 Submit Private Enquiry →
               </button>
             </form>
 
-            <!-- Live Dynamic Summary Sidebar -->
             <aside class="lg:col-span-4 space-y-4">
-              <div id="request-summary-box" class="bg-card border border-borderwarm rounded-2xl p-6 sticky top-24">
-                <!-- Populated dynamically by updateRequestSummary() -->
-              </div>
+              <div id="request-summary-box" class="bg-card border border-borderwarm rounded-2xl p-6 sticky top-24"></div>
             </aside>
           </div>
         </section>
@@ -1458,19 +1497,18 @@
       const dateEl = document.getElementById('req-start-date');
       const party = partyEl ? partyEl.value : '2';
       const dateVal = dateEl ? dateEl.value : '';
-      const m = state.markets[state.market];
-      const isAUPublished = state.market === 'AU' && m.published;
+      const m = app.markets[app.market];
       const hasFixedTier = ['2', '4', '5', '6'].includes(party);
+      const tierRate = m && m.tiers ? m.tiers[Number(party)] : null;
 
       let priceBlock = '';
-      if (isAUPublished && hasFixedTier) {
-        const pp = state.pricingAUD[Number(party)];
-        const tot = pp * Number(party);
+      if (m && m.published && hasFixedTier && tierRate) {
+        const tot = tierRate * Number(party);
         priceBlock = `
           <div class="p-4 rounded-xl bg-ivory border border-borderwarm">
-            <div class="text-xs uppercase tracking-wider text-forest font-semibold">Indicative AUD Estimate (${m.rateStatus})</div>
-            <div class="font-serif text-3xl font-semibold text-deepgreen mt-1">${formatAUD(tot)}</div>
-            <div class="text-xs text-muted">${formatAUD(pp)} per person × ${party} travellers</div>
+            <div class="text-xs uppercase tracking-wider text-forest font-semibold">Indicative ${m.currency} Estimate (${escapeHtml(m.rateStatus)})</div>
+            <div class="font-serif text-3xl font-semibold text-deepgreen mt-1">${formatCurrency(m.code, tot)}</div>
+            <div class="text-xs text-muted">${formatCurrency(m.code, tierRate)} per person × ${party} travellers</div>
           </div>
         `;
       } else {
@@ -1507,65 +1545,66 @@
       `;
     }
 
-    function handleBookingSubmit(e) {
+    async function handleBookingSubmit(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      if (fd.get('website_hp')) return; // Honeypot triggered
+      if (fd.get('website_hp')) return;
       if (String(fd.get('spamCheck')).trim() !== '7') {
         showToast('Please enter 7 for the spam protection question.', 'error');
         return;
       }
 
-      const ref = 'SEY-2026-' + Math.floor(1000 + Math.random() * 9000);
-      const interests = fd.getAll('interests');
-      const record = {
-        id: ref,
-        isSample: false,
+      const btn = document.getElementById('req-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+
+      const payload = {
         type: 'Tour Enquiry',
-        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        website_hp: fd.get('website_hp'),
+        spamCheck: fd.get('spamCheck'),
         name: fd.get('name'),
         email: fd.get('email'),
         country: fd.get('country'),
-        phone: fd.get('phone') || 'Not provided',
-        market: state.market,
+        phone: fd.get('phone'),
+        market: app.market,
         partySize: fd.get('partySize'),
         startDate: fd.get('startDate'),
         rooms: fd.get('rooms'),
         packageChoice: fd.get('packageChoice'),
-        interests,
-        message: fd.get('message') || '',
-        status: 'New Enquiry',
-        quote: null,
-        notes: 'Submitted via website Request-to-Book form.'
+        interests: fd.getAll('interests'),
+        message: fd.get('message'),
+        marketingOptIn: !!fd.get('marketingOptIn'),
+        termsAccepted: !!fd.get('termsAccepted')
       };
 
-      state.enquiries.unshift(record);
-      logAudit(`New tour enquiry ${ref} received from ${record.name} (${record.market}).`);
-      saveState();
-
-      const main = document.getElementById('app-main');
-      main.innerHTML = `
-        <section class="max-w-2xl mx-auto px-4 py-14 text-center view-enter">
-          <div class="bg-card border border-borderwarm rounded-2xl p-8 sm:p-10 shadow-sm">
-            <div class="w-14 h-14 mx-auto rounded-full bg-deepgreen text-gold flex items-center justify-center text-2xl mb-4">✓</div>
-            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Enquiry Received</span>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen mt-1">Thank you, ${escapeHtml(record.name)}</h1>
-            <p class="mt-2 text-sm text-muted">Your private tour enquiry has been logged with reference <strong class="text-deepgreen">${ref}</strong>.</p>
-            <div class="mt-6 text-left bg-ivory border border-borderwarm rounded-xl p-5 text-sm space-y-2">
-              <div class="flex justify-between"><span class="text-muted">Package:</span><strong class="text-deepgreen">${escapeHtml(record.packageChoice)}</strong></div>
-              <div class="flex justify-between"><span class="text-muted">Party Size:</span><strong class="text-deepgreen">${escapeHtml(record.partySize)} travellers</strong></div>
-              <div class="flex justify-between"><span class="text-muted">Preferred Date:</span><strong class="text-deepgreen">${escapeHtml(record.startDate)}</strong></div>
-              <div class="flex justify-between"><span class="text-muted">Market Currency:</span><strong class="text-deepgreen">${state.markets[record.market].currency}</strong></div>
+      try {
+        const res = await apiFetch('enquiries', { method: 'POST', body: payload });
+        const ref = res.reference;
+        document.getElementById('app-main').innerHTML = `
+          <section class="max-w-2xl mx-auto px-4 py-14 text-center view-enter">
+            <div class="bg-card border border-borderwarm rounded-2xl p-8 sm:p-10 shadow-sm">
+              <div class="w-14 h-14 mx-auto rounded-full bg-deepgreen text-gold flex items-center justify-center text-2xl mb-4">✓</div>
+              <span class="text-xs uppercase tracking-widest text-gold font-semibold">Enquiry Received</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen mt-1">Thank you, ${escapeHtml(payload.name)}</h1>
+              <p class="mt-2 text-sm text-muted">Your private tour enquiry has been saved with reference <strong class="text-deepgreen">${escapeHtml(ref)}</strong>.</p>
+              <div class="mt-6 text-left bg-ivory border border-borderwarm rounded-xl p-5 text-sm space-y-2">
+                <div class="flex justify-between"><span class="text-muted">Package:</span><strong class="text-deepgreen">${escapeHtml(payload.packageChoice)}</strong></div>
+                <div class="flex justify-between"><span class="text-muted">Party Size:</span><strong class="text-deepgreen">${escapeHtml(payload.partySize)} travellers</strong></div>
+                <div class="flex justify-between"><span class="text-muted">Preferred Date:</span><strong class="text-deepgreen">${escapeHtml(payload.startDate)}</strong></div>
+                <div class="flex justify-between"><span class="text-muted">Market Currency:</span><strong class="text-deepgreen">${app.markets[payload.market].currency}</strong></div>
+              </div>
+              <p class="mt-4 text-xs text-muted">Next step: Adeesha's team will verify local hotel and driver availability and reply with an itemised, dated quote. No payment has been taken.</p>
+              <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg bg-deepgreen text-white text-sm font-medium">Return Home</button>
+                <button type="button" onclick="navigate('journeys')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">Explore Journeys</button>
+              </div>
             </div>
-            <p class="mt-4 text-xs text-muted">Next step: Adeesha's team will verify local hotel and driver availability and reply with an itemised, dated quote. No payment has been taken.</p>
-            <div class="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg bg-deepgreen text-white text-sm font-medium">Return Home</button>
-              <button type="button" onclick="navigate('admin')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">View in Owner Admin</button>
-            </div>
-          </div>
-        </section>
-      `;
-      showToast(`Enquiry ${ref} submitted successfully!`);
+          </section>
+        `;
+        showToast(`Enquiry ${ref} submitted successfully!`);
+      } catch (err) {
+        showToast(err.message, 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'Submit Private Enquiry →'; }
+      }
     }
 
     /* -------------------- VIEW 6: WHY SEYLORI -------------------- */
@@ -1600,6 +1639,12 @@
 
     /* -------------------- VIEW 7: ABOUT US -------------------- */
     function renderAboutView() {
+      const teamCards = [
+        ['Adeesha Haljothi', 'Founder & Principal Owner', 'Oversees guest consultations, itinerary design, pricing approvals, and quality standards.', app.settings.team_photo_owner],
+        ['Sunny\'s Garden Hospitality Team', 'Akurala, Southwest Coast', 'Welcoming SEYLORI guests for three restorative coastal nights with authentic Sri Lankan dining.', app.settings.team_photo_hotel],
+        ['Licensed Local Drivers & Guides', 'Island-Wide Operations', 'Experienced English-speaking drivers dedicated to safe, unhurried private travel.', app.settings.team_photo_drivers]
+      ];
+
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -1617,28 +1662,29 @@
               </p>
             </div>
             <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-borderwarm aspect-[16/11] bg-card">
-              <img src="${PHOTOS.gardenResort}" alt="Sunny's Garden Hotel Akurala coastal setting" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sunny\'s Garden Hotel, Akurala')" />
+              <img src="${escapeHtml(app.settings.team_photo_hotel || PHOTOS.gardenResort)}" alt="Sunny's Garden Hotel Akurala coastal setting" class="w-full h-full object-cover" onerror="imgFallback(this, 'Sunny\'s Garden Hotel, Akurala')" />
             </div>
           </div>
 
-          <!-- Content Integrity Team Slots (No Fake Stock Portraits) -->
           <div class="mt-12 pt-10 border-t border-borderwarm">
             <h2 class="font-serif text-3xl font-semibold text-deepgreen">Leadership &amp; Local Hosts</h2>
             <p class="text-xs text-muted mt-1">In accordance with our Content Integrity Policy, we never use stock portraits to represent our real team.</p>
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              ${[
-                ['Adeesha Haljothi', 'Founder & Principal Owner', 'Oversees guest consultations, itinerary design, pricing approvals, and quality standards.'],
-                ['Sunny\'s Garden Hospitality Team', 'Akurala, Southwest Coast', 'Welcoming SEYLORI guests for three restorative coastal nights with authentic Sri Lankan dining.'],
-                ['Licensed Local Drivers & Guides', 'Island-Wide Operations', 'Experienced English-speaking drivers dedicated to safe, unhurried private travel.']
-              ].map(([name, role, bio]) => `
+              ${teamCards.map(([name, role, bio, photoUrl]) => `
                 <div class="bg-card border border-borderwarm rounded-2xl p-6">
-                  <div class="aspect-[4/3] rounded-xl border border-dashed border-gold/60 bg-ivory flex flex-col items-center justify-center text-center p-4 mb-4">
-                    <span class="font-serif italic text-forest text-base">Authentic team portrait slot</span>
-                    <span class="text-[11px] text-muted mt-1">Upload verified photo via Owner CMS</span>
-                  </div>
-                  <h3 class="font-serif text-2xl font-semibold text-deepgreen">${name}</h3>
-                  <div class="text-xs uppercase tracking-wider text-gold font-semibold mt-0.5">${role}</div>
-                  <p class="mt-2 text-sm text-muted">${bio}</p>
+                  ${photoUrl ? `
+                    <div class="aspect-[4/3] rounded-xl overflow-hidden border border-borderwarm bg-ivory mb-4">
+                      <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(name)}" class="w-full h-full object-cover" onerror="imgFallback(this, '${escapeHtml(name)}')" />
+                    </div>
+                  ` : `
+                    <div class="aspect-[4/3] rounded-xl border border-dashed border-gold/60 bg-ivory flex flex-col items-center justify-center text-center p-4 mb-4">
+                      <span class="font-serif italic text-forest text-base">Authentic team portrait slot</span>
+                      <span class="text-[11px] text-muted mt-1">Upload verified photo via Owner Admin</span>
+                    </div>
+                  `}
+                  <h3 class="font-serif text-2xl font-semibold text-deepgreen">${escapeHtml(name)}</h3>
+                  <div class="text-xs uppercase tracking-wider text-gold font-semibold mt-0.5">${escapeHtml(role)}</div>
+                  <p class="mt-2 text-sm text-muted">${escapeHtml(bio)}</p>
                 </div>
               `).join('')}
             </div>
@@ -1650,7 +1696,7 @@
     /* -------------------- VIEW 8: BOOK A FREE CALL (CONSULTATION) -------------------- */
     function renderConsultationView() {
       const dates = [];
-      for (let i = 2; i <= 6; i++) {
+      for (let i = 1; i <= 14; i++) {
         const d = new Date();
         d.setDate(d.getDate() + i);
         dates.push(d.toISOString().slice(0, 10));
@@ -1662,12 +1708,13 @@
             <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Complimentary 20-Minute Call</span>
             <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-deepgreen mt-1">Book a Free Consultation</h1>
             <p class="mt-2 text-sm sm:text-base text-muted">
-              Speak directly with Adeesha about Sri Lanka seasons, pacing, accommodation, and private group pricing. Timezones are detected automatically.
+              Speak directly with Adeesha about Sri Lanka seasons, pacing, accommodation, and private group pricing. Timezones are detected automatically and slots sync live with our database.
             </p>
           </div>
 
           <form id="consult-form" onsubmit="handleConsultationSubmit(event)" class="bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-6">
-            <!-- Timezone Selector -->
+            <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" />
+
             <div class="p-4 rounded-xl bg-ivory border border-borderwarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div class="text-xs uppercase tracking-wider text-forest font-semibold">Your Detected Timezone</div>
@@ -1683,21 +1730,19 @@
               </select>
             </div>
 
-            <!-- Date & Time Slot Picker -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-2">1. Choose a Date *</label>
-                <select id="consult-date" name="date" onchange="renderConsultSlots()" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
+                <select id="consult-date" name="date" onchange="loadAvailabilityAndRenderSlots()" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm">
                   ${dates.map(d => `<option value="${d}">${d}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-2">2. Choose a Time Slot *</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-2">2. Choose an Available Time Slot *</label>
                 <div id="consult-slots-list" class="grid grid-cols-1 gap-2"></div>
               </div>
             </div>
 
-            <!-- Guest Details -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-borderwarm">
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Full Name *</label>
@@ -1709,7 +1754,7 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Country *</label>
-                <input type="text" name="country" required value="${state.markets[state.market].name}" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                <input type="text" name="country" required value="${escapeHtml(app.markets[app.market].name)}" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">WhatsApp (Optional)</label>
@@ -1722,7 +1767,7 @@
               <textarea name="notes" rows="2" placeholder="Preferred month, number of travellers, or questions about the 10-day itinerary..." class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm"></textarea>
             </div>
 
-            <button type="submit" class="px-7 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold transition">
+            <button type="submit" id="consult-submit-btn" class="px-7 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold transition">
               Confirm Free Consultation →
             </button>
           </form>
@@ -1743,6 +1788,19 @@
         }
         if (detected) sel.value = detected;
       } catch (e) {}
+      loadAvailabilityAndRenderSlots();
+    }
+
+    async function loadAvailabilityAndRenderSlots() {
+      const dateEl = document.getElementById('consult-date');
+      if (!dateEl) return;
+      const dateStr = dateEl.value;
+      if (app.backendOnline) {
+        try {
+          const res = await apiFetch(`consultations/availability?date=${encodeURIComponent(dateStr)}`);
+          app.bookedSlotsByDate[dateStr] = res.bookedSlots || [];
+        } catch (e) {}
+      }
       renderConsultSlots();
     }
 
@@ -1754,100 +1812,98 @@
 
       const tz = tzEl.value;
       const dateStr = dateEl.value;
-      // Base Sri Lanka IST slots: 10:00, 14:00, 17:30 IST (UTC+05:30)
+      const booked = app.bookedSlotsByDate[dateStr] || [];
       const istHours = [
         { ist: '10:00', utcHour: 4, utcMin: 30 },
         { ist: '14:00', utcHour: 8, utcMin: 30 },
         { ist: '17:30', utcHour: 12, utcMin: 0 }
       ];
 
-      container.innerHTML = istHours.map((slot, idx) => {
+      let checkedSet = false;
+      container.innerHTML = istHours.map(slot => {
+        const isBooked = booked.includes(slot.ist);
         const [y, m, d] = dateStr.split('-').map(Number);
         const dt = new Date(Date.UTC(y, m - 1, d, slot.utcHour, slot.utcMin));
         let localStr = slot.ist;
         try {
           localStr = new Intl.DateTimeFormat('en-AU', { hour: '2-digit', minute: '2-digit', timeZone: tz, hour12: true }).format(dt);
         } catch (e) {}
-        const val = `${localStr} (${tz}) / ${slot.ist} IST`;
+        const shouldCheck = !isBooked && !checkedSet;
+        if (shouldCheck) checkedSet = true;
+
         return `
-          <label class="flex items-center justify-between p-2.5 rounded-lg border border-borderwarm bg-ivory cursor-pointer hover:border-forest text-xs sm:text-sm">
+          <label class="flex items-center justify-between p-2.5 rounded-lg border ${
+            isBooked ? 'border-borderwarm/50 bg-ivory/40 opacity-60 cursor-not-allowed' : 'border-borderwarm bg-ivory cursor-pointer hover:border-forest'
+          } text-xs sm:text-sm">
             <span class="flex items-center gap-2">
-              <input type="radio" name="timeSlot" value="${escapeHtml(val)}" ${idx === 0 ? 'checked' : ''} class="accent-forest" />
-              <strong class="text-deepgreen">${localStr}</strong>
+              <input type="radio" name="slotIst" value="${slot.ist}" data-local="${escapeHtml(localStr)}" ${isBooked ? 'disabled' : ''} ${shouldCheck ? 'checked' : ''} class="accent-forest" />
+              <strong class="text-deepgreen">${escapeHtml(localStr)}</strong>
             </span>
-            <span class="text-xs text-muted">${slot.ist} Sri Lanka (IST)</span>
+            <span class="text-xs ${isBooked ? 'text-terracotta font-semibold' : 'text-muted'}">${isBooked ? 'Already Booked' : `${slot.ist} Sri Lanka (IST)`}</span>
           </label>
         `;
       }).join('');
     }
 
-    function handleConsultationSubmit(e) {
+    async function handleConsultationSubmit(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const ref = 'CALL-2026-' + Math.floor(1000 + Math.random() * 9000);
-      const meetLink = `https://meet.google.com/sey-${Math.random().toString(36).substring(2, 6)}-lka`;
-      const slot = fd.get('timeSlot');
-      const date = fd.get('date');
+      if (fd.get('website_hp')) return;
+      const chosenRadio = e.target.querySelector('input[name="slotIst"]:checked');
+      if (!chosenRadio) {
+        showToast('All slots on this date are booked. Please choose another date.', 'error');
+        return;
+      }
 
-      state.enquiries.unshift({
-        id: ref,
-        isSample: false,
-        type: 'Consultation Call',
-        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+      const btn = document.getElementById('consult-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Booking...'; }
+
+      const payload = {
+        website_hp: fd.get('website_hp'),
         name: fd.get('name'),
         email: fd.get('email'),
         country: fd.get('country'),
-        phone: fd.get('phone') || 'Not provided',
-        market: state.market,
-        partySize: 'TBD',
-        startDate: date,
-        rooms: 'Consultation',
-        packageChoice: 'Free Consultation Call',
-        interests: [],
-        message: `Slot: ${slot}. Notes: ${fd.get('notes') || 'None'}`,
-        status: 'Confirmed',
-        quote: null,
-        notes: `Video link: ${meetLink}`
-      });
-      logAudit(`Consultation ${ref} booked by ${fd.get('name')} for ${date} (${slot}).`);
-      saveState();
+        phone: fd.get('phone'),
+        market: app.market,
+        date: fd.get('date'),
+        slotIst: chosenRadio.value,
+        timezone: fd.get('timezone'),
+        localTime: chosenRadio.getAttribute('data-local') || chosenRadio.value,
+        notes: fd.get('notes')
+      };
 
-      const main = document.getElementById('app-main');
-      main.innerHTML = `
-        <section class="max-w-2xl mx-auto px-4 py-14 text-center view-enter">
-          <div class="bg-card border border-borderwarm rounded-2xl p-8 shadow-sm">
-            <div class="w-14 h-14 mx-auto rounded-full bg-deepgreen text-gold flex items-center justify-center text-2xl mb-4">✓</div>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen">Consultation Confirmed</h1>
-            <p class="mt-2 text-sm text-muted">Reference: <strong class="text-deepgreen">${ref}</strong></p>
-            <div class="mt-6 text-left bg-ivory border border-borderwarm rounded-xl p-5 text-sm space-y-2">
-              <div><span class="text-muted">Date:</span> <strong class="text-deepgreen">${escapeHtml(date)}</strong></div>
-              <div><span class="text-muted">Time:</span> <strong class="text-deepgreen">${escapeHtml(slot)}</strong></div>
-              <div><span class="text-muted">Meeting Link:</span> <span class="text-forest underline">${meetLink}</span></div>
+      try {
+        const res = await apiFetch('consultations', { method: 'POST', body: payload });
+        app._lastIcsContent = res.icsContent;
+        document.getElementById('app-main').innerHTML = `
+          <section class="max-w-2xl mx-auto px-4 py-14 text-center view-enter">
+            <div class="bg-card border border-borderwarm rounded-2xl p-8 shadow-sm">
+              <div class="w-14 h-14 mx-auto rounded-full bg-deepgreen text-gold flex items-center justify-center text-2xl mb-4">✓</div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-deepgreen">Consultation Confirmed</h1>
+              <p class="mt-2 text-sm text-muted">Reference: <strong class="text-deepgreen">${escapeHtml(res.reference)}</strong></p>
+              <div class="mt-6 text-left bg-ivory border border-borderwarm rounded-xl p-5 text-sm space-y-2">
+                <div><span class="text-muted">Date:</span> <strong class="text-deepgreen">${escapeHtml(res.date)}</strong></div>
+                <div><span class="text-muted">Time:</span> <strong class="text-deepgreen">${escapeHtml(res.localTime)} (${escapeHtml(res.timezone)}) / ${escapeHtml(res.slotIst)} IST</strong></div>
+                <div><span class="text-muted">Meeting Link:</span> <span class="text-forest underline">${escapeHtml(res.meetLink)}</span></div>
+              </div>
+              <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <button type="button" onclick="downloadICS('${escapeHtml(res.reference)}')" class="px-5 py-2.5 rounded-lg bg-terracotta text-white text-sm font-medium">Download .ics Calendar Invite</button>
+                <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">Return Home</button>
+              </div>
             </div>
-            <div class="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onclick="downloadICS('${escapeHtml(ref)}', '${escapeHtml(date)}', '${escapeHtml(meetLink)}')" class="px-5 py-2.5 rounded-lg bg-terracotta text-white text-sm font-medium">Download .ics Calendar Invite</button>
-              <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">Return Home</button>
-            </div>
-          </div>
-        </section>
-      `;
-      showToast(`Consultation ${ref} confirmed!`);
+          </section>
+        `;
+        showToast(`Consultation ${res.reference} confirmed!`);
+      } catch (err) {
+        showToast(err.message, 'error');
+        if (err.status === 409) await loadAvailabilityAndRenderSlots();
+        if (btn) { btn.disabled = false; btn.textContent = 'Confirm Free Consultation →'; }
+      }
     }
 
-    function downloadICS(ref, dateStr, link) {
-      const cleanDate = dateStr.replace(/-/g, '');
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
-        `SUMMARY:SEYLORI Private Sri Lanka Tours Consultation (${ref})`,
-        `DTSTART:${cleanDate}T083000Z`,
-        `DTEND:${cleanDate}T090000Z`,
-        `DESCRIPTION:Private Sri Lanka Tour Consultation. Meeting link: ${link}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar' });
+    function downloadICS(ref) {
+      if (!app._lastIcsContent) return;
+      const blob = new Blob([app._lastIcsContent], { type: 'text/calendar' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1865,6 +1921,7 @@
 
           <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
             <form onsubmit="handleContactSubmit(event)" class="lg:col-span-7 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-4">
+              <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Your Name *</label>
@@ -1879,54 +1936,63 @@
                 <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1.5">Message *</label>
                 <textarea name="message" rows="4" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm"></textarea>
               </div>
+              <div class="p-3 rounded-xl bg-ivory border border-borderwarm flex items-center gap-3">
+                <label class="text-xs font-semibold text-deepgreen">Spam Check: What is 4 + 3? *</label>
+                <input type="number" name="spamCheck" required placeholder="Answer" class="w-24 px-3 py-1.5 rounded-lg border border-borderwarm bg-card text-sm" />
+              </div>
               <button type="submit" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium transition">Send Message</button>
             </form>
 
             <div class="lg:col-span-5 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-5">
               <h2 class="font-serif text-2xl font-semibold text-deepgreen">Direct Operator Details</h2>
               <div class="text-sm space-y-3 text-muted">
-                <div><strong class="text-deepgreen block">Enquiries Email:</strong> enquiries@seylori.com (placeholder for live domain)</div>
+                <div><strong class="text-deepgreen block">Enquiries Email:</strong> ${escapeHtml(app.settings.contact_email || 'enquiries@seylori.com')}</div>
                 <div><strong class="text-deepgreen block">Sri Lanka Base:</strong> Sunny's Garden Hotel, Akurala, Southwest Coast, Sri Lanka</div>
                 <div><strong class="text-deepgreen block">Enquiry Hours:</strong> Mon–Sat · Australia (AEST) &amp; Sri Lanka (IST) friendly hours</div>
               </div>
               <div class="pt-4 border-t border-borderwarm flex flex-wrap gap-3">
-                <a href="https://wa.me/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-deepgreen transition">WhatsApp Enquiry</a>
+                <a href="${escapeHtml(app.settings.whatsapp_url || 'https://wa.me/')}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-deepgreen transition">WhatsApp Enquiry</a>
                 <button type="button" onclick="navigate('consultation')" class="px-4 py-2.5 rounded-lg border border-forest text-deepgreen text-xs font-medium">Book a Free Call</button>
               </div>
+              ${(app.settings.instagram_url || app.settings.facebook_url) ? `
+                <div class="pt-2 flex gap-4 text-xs">
+                  ${app.settings.instagram_url ? `<a href="${escapeHtml(app.settings.instagram_url)}" target="_blank" rel="noopener" class="underline text-forest">Instagram</a>` : ''}
+                  ${app.settings.facebook_url ? `<a href="${escapeHtml(app.settings.facebook_url)}" target="_blank" rel="noopener" class="underline text-forest">Facebook</a>` : ''}
+                </div>
+              ` : ''}
             </div>
           </div>
         </section>
       `;
     }
 
-    function handleContactSubmit(e) {
+    async function handleContactSubmit(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const ref = 'MSG-2026-' + Math.floor(1000 + Math.random() * 9000);
-      state.enquiries.unshift({
-        id: ref,
-        isSample: false,
-        type: 'General Contact',
-        createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-        name: fd.get('name'),
-        email: fd.get('email'),
-        country: state.markets[state.market].name,
-        phone: 'Not provided',
-        market: state.market,
-        partySize: 'N/A',
-        startDate: 'N/A',
-        rooms: 'N/A',
-        packageChoice: 'General Enquiry',
-        interests: [],
-        message: fd.get('message'),
-        status: 'New Enquiry',
-        quote: null,
-        notes: 'Submitted via Contact page.'
-      });
-      logAudit(`Contact message ${ref} received from ${fd.get('name')}.`);
-      saveState();
-      e.target.reset();
-      showToast(`Message sent (${ref}). Logged in Owner Admin.`);
+      if (fd.get('website_hp')) return;
+      if (String(fd.get('spamCheck')).trim() !== '7') {
+        showToast('Please enter 7 for the spam check.', 'error');
+        return;
+      }
+      try {
+        const res = await apiFetch('enquiries', {
+          method: 'POST',
+          body: {
+            type: 'General Contact',
+            website_hp: fd.get('website_hp'),
+            spamCheck: fd.get('spamCheck'),
+            name: fd.get('name'),
+            email: fd.get('email'),
+            country: app.markets[app.market].name,
+            market: app.market,
+            message: fd.get('message')
+          }
+        });
+        e.target.reset();
+        showToast(`Message sent (${res.reference}). Our team has been notified.`);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     }
 
     /* -------------------- VIEW 10: LEGAL PAGES -------------------- */
@@ -1957,7 +2023,7 @@
             ` : activeTab === 'privacy' ? `
               <h2 class="font-serif text-2xl font-semibold text-deepgreen">Privacy &amp; Cookie Policy</h2>
               <p>We collect only the personal details you voluntarily provide in enquiry, consultation, and contact forms to verify travel availability and prepare your quote. Marketing opt-in is strictly separate and unchecked by default.</p>
-              <p>We never store payment card details on this website. Essential browser storage is used solely to remember your market currency preference (AUD / GBP / EUR).</p>
+              <p>We never store payment card details on this website. Essential storage remembers your market currency preference (AUD / GBP / EUR) and secure admin session cookie.</p>
             ` : `
               <h2 class="font-serif text-2xl font-semibold text-deepgreen">Operator Identity</h2>
               <p><strong>Brand:</strong> SEYLORI — Private Sri Lanka Tours</p>
@@ -1969,46 +2035,81 @@
       `;
     }
 
-    /* -------------------- VIEW 11: OWNER ADMIN PORTAL -------------------- */
+    /* -------------------- VIEW 11: OWNER ADMIN PORTAL (SERVER AUTH) -------------------- */
     function renderAdminView(activeTab) {
-      const isOwner = state.adminRole === 'owner';
+      if (!app.user) {
+        return `
+          <section class="max-w-md mx-auto px-4 pt-12 pb-16">
+            <div class="bg-card border border-borderwarm rounded-2xl p-7 shadow-sm">
+              <div class="text-xs uppercase tracking-widest text-gold font-semibold">Protected Portal</div>
+              <h1 class="font-serif text-3xl font-semibold text-deepgreen mt-1">SEYLORI Admin Sign In</h1>
+              <p class="text-xs text-muted mt-1">Sign in with your Owner (Adeesha Haljothi) or Local Staff account.</p>
+
+              ${!app.backendOnline ? `
+                <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs">
+                  <strong>Backend offline:</strong> Connect PHP + MySQL via <code>api/config.php</code> and run <code>api/install.php</code> once to enable Admin login.
+                </div>
+              ` : ''}
+
+              <form onsubmit="handleAdminLogin(event)" class="mt-5 space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1">Email</label>
+                  <input type="email" name="email" required placeholder="adeesha@seylori.com" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1">Password</label>
+                  <input type="password" name="password" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-lg bg-deepgreen hover:bg-forest text-white text-sm font-semibold transition">
+                  Sign In →
+                </button>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      const isOwner = app.user.role === 'owner';
       const statuses = ['New Enquiry', 'Quoted', 'Availability Pending', 'Awaiting Payment', 'Confirmed', 'Balance Due', 'Paid', 'Completed', 'Cancelled', 'Refunded'];
+      const ownerOnlyStatuses = ['Quoted', 'Awaiting Payment', 'Balance Due', 'Paid', 'Cancelled', 'Refunded'];
+
+      const filteredEnquiries = app.adminData.enquiries.filter(enq => {
+        if (app.adminData.statusFilter !== 'ALL' && enq.status !== app.adminData.statusFilter) return false;
+        if (app.adminData.searchQuery) {
+          const q = app.adminData.searchQuery.toLowerCase();
+          return `${enq.id} ${enq.name} ${enq.email} ${enq.country} ${enq.packageChoice}`.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const selectedTour = app.adminData.tours.find(t => t.id === app.adminData.selectedTourId) || app.adminData.tours[0] || app.tours[0];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-          <!-- Admin Header & Role Switcher -->
           <div class="bg-deepgreen text-ivory rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <div class="text-xs uppercase tracking-widest text-gold font-semibold">Owner-Controlled CMS &amp; Booking Portal</div>
               <h1 class="font-serif text-3xl font-semibold text-white mt-0.5">SEYLORI Administration</h1>
-              <p class="text-xs text-ivory/75 mt-1">Manage enquiries, quotes, international pricing, tour content, and Phase 2 readiness without developer intervention.</p>
+              <p class="text-xs text-ivory/80 mt-1">Signed in as <strong>${escapeHtml(app.user.name)}</strong> (${isOwner ? 'Owner — Full Access' : 'Local Staff — Operations Scope'})</p>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              <div class="bg-white/10 rounded-xl p-1.5 flex items-center gap-1 text-xs">
-                <button type="button" onclick="setAdminRole('owner')" class="px-3 py-1.5 rounded-lg font-medium transition ${isOwner ? 'bg-gold text-deepgreen' : 'text-ivory/80'}">
-                  Adeesha Haljothi (Owner)
-                </button>
-                <button type="button" onclick="setAdminRole('staff')" class="px-3 py-1.5 rounded-lg font-medium transition ${!isOwner ? 'bg-gold text-deepgreen' : 'text-ivory/80'}">
-                  Local Staff (Operations)
-                </button>
-              </div>
-              <button type="button" onclick="resetDemoData()" class="px-3 py-2 rounded-lg border border-white/25 text-xs text-ivory/80 hover:bg-white/10">Reset Demo Data</button>
+              <button type="button" onclick="refreshAdminData()" class="px-3.5 py-2 rounded-lg border border-white/25 text-xs text-ivory hover:bg-white/10">↻ Refresh</button>
+              <button type="button" onclick="handleAdminLogout()" class="px-4 py-2 rounded-lg bg-gold text-deepgreen text-xs font-semibold hover:bg-ivory transition">Sign Out</button>
             </div>
           </div>
 
           ${!isOwner ? `
-            <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2">
-              <strong>Least-Privilege Mode Active (Local Staff):</strong> You can view enquiries and add availability notes, but Pricing edits, Market publish toggles, and Payment/Refund controls are locked to Adeesha Haljothi.
+            <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs">
+              <strong>Least-Privilege Mode (Local Staff):</strong> You can view enquiries and update availability notes. Pricing edits, market publishing, tour CMS, staff accounts, and financial/cancellation statuses are restricted to Adeesha Haljothi (Owner).
             </div>
           ` : ''}
 
-          <!-- Admin Tabs -->
           <div class="mt-6 flex flex-wrap gap-2 border-b border-borderwarm pb-3">
             ${[
               ['pipeline', '1. Booking & Enquiry Pipeline'],
               ['pricing', '2. Pricing & Market Manager'],
-              ['cms', '3. Content & Tour CMS'],
-              ['readiness', '4. Phase 2 Gate & Self-Audit']
+              ['cms', '3. Tour & Media CMS'],
+              ['settings', '4. Contacts, Staff & Phase 2 Gate']
             ].map(([id, label]) => `
               <button type="button" onclick="navigate('admin', { tab: '${id}' })" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition ${
                 activeTab === id ? 'bg-deepgreen text-white' : 'bg-card border border-borderwarm text-deepgreen hover:border-forest'
@@ -2016,49 +2117,64 @@
             `).join('')}
           </div>
 
-          <!-- TAB 1: PIPELINE -->
           ${activeTab === 'pipeline' ? `
             <div class="mt-6 space-y-4">
+              <div class="flex flex-col sm:flex-row gap-3 justify-between">
+                <input type="search" value="${escapeHtml(app.adminData.searchQuery)}" oninput="app.adminData.searchQuery = this.value; renderCurrentView();" placeholder="Search ref, guest, email, country..." class="sm:w-80 px-3.5 py-2 rounded-lg border border-borderwarm bg-card text-sm" />
+                <select onchange="app.adminData.statusFilter = this.value; renderCurrentView();" class="px-3.5 py-2 rounded-lg border border-borderwarm bg-card text-sm">
+                  <option value="ALL" ${app.adminData.statusFilter === 'ALL' ? 'selected' : ''}>All Statuses (${app.adminData.enquiries.length})</option>
+                  ${statuses.map(st => `<option value="${st}" ${app.adminData.statusFilter === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>
+
               <div class="overflow-x-auto bg-card border border-borderwarm rounded-2xl">
                 <table class="w-full text-left text-xs sm:text-sm">
                   <thead class="bg-ivory border-b border-borderwarm text-deepgreen">
                     <tr>
                       <th class="p-3.5">Ref / Date</th>
                       <th class="p-3.5">Guest &amp; Market</th>
-                      <th class="p-3.5">Trip Details</th>
-                      <th class="p-3.5">Status</th>
-                      <th class="p-3.5">Actions</th>
+                      <th class="p-3.5">Trip / Consultation Details</th>
+                      <th class="p-3.5">Status &amp; Notes</th>
+                      <th class="p-3.5">Quote</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-borderwarm">
-                    ${state.enquiries.map(enq => `
+                    ${filteredEnquiries.length === 0 ? `
+                      <tr><td colspan="5" class="p-8 text-center text-muted">No enquiries match this filter yet.</td></tr>
+                    ` : filteredEnquiries.map(enq => `
                       <tr class="hover:bg-ivory/40">
                         <td class="p-3.5 align-top">
                           <div class="font-semibold text-deepgreen">${escapeHtml(enq.id)}</div>
+                          <div class="text-[11px] text-muted">${escapeHtml(enq.type)}</div>
                           <div class="text-[11px] text-muted">${escapeHtml(enq.createdAt)}</div>
-                          ${enq.isSample ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-ivory border border-borderwarm text-[10px] text-muted">[Sample Record]</span>' : ''}
                         </td>
                         <td class="p-3.5 align-top">
                           <div class="font-medium text-ink">${escapeHtml(enq.name)}</div>
                           <div class="text-xs text-muted">${escapeHtml(enq.email)}</div>
-                          <div class="text-xs text-forest font-medium">${escapeHtml(enq.country)} (${enq.market})</div>
+                          <div class="text-xs text-muted">${escapeHtml(enq.phone)}</div>
+                          <div class="text-xs text-forest font-medium">${escapeHtml(enq.country)} (${escapeHtml(enq.market)})</div>
                         </td>
-                        <td class="p-3.5 align-top">
+                        <td class="p-3.5 align-top max-w-xs">
                           <div class="font-medium text-ink">${escapeHtml(enq.packageChoice)}</div>
-                          <div class="text-xs text-muted">Party: ${escapeHtml(enq.partySize)} · Start: ${escapeHtml(enq.startDate)}</div>
-                          ${enq.quote ? `<div class="text-xs font-semibold text-forest mt-1">Quote: ${enq.quote.currency} ${enq.quote.total.toLocaleString()}</div>` : ''}
+                          <div class="text-xs text-muted">Party: ${escapeHtml(enq.partySize)} · Date: ${escapeHtml(enq.startDate)} · ${escapeHtml(enq.rooms)}</div>
+                          ${enq.message ? `<div class="text-xs text-muted mt-1 line-clamp-2">${escapeHtml(enq.message)}</div>` : ''}
+                          ${enq.quote ? `<div class="text-xs font-semibold text-forest mt-1">${escapeHtml(enq.quote.quoteStatus)}: ${enq.quote.currency} ${enq.quote.total.toLocaleString()}</div>` : ''}
                         </td>
-                        <td class="p-3.5 align-top">
-                          <select onchange="updateEnquiryStatus('${enq.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-borderwarm bg-ivory text-xs font-medium text-deepgreen">
+                        <td class="p-3.5 align-top space-y-2">
+                          <select onchange="adminUpdateEnquiry('${escapeHtml(enq.id)}', this.value, null)" class="w-full px-2.5 py-1.5 rounded-lg border border-borderwarm bg-ivory text-xs font-medium text-deepgreen">
                             ${statuses.map(st => {
-                              const locked = !isOwner && ['Paid', 'Refunded', 'Cancelled'].includes(st);
+                              const locked = !isOwner && ownerOnlyStatuses.includes(st);
                               return `<option value="${st}" ${enq.status === st ? 'selected' : ''} ${locked ? 'disabled' : ''}>${st}${locked ? ' (Owner Only)' : ''}</option>`;
                             }).join('')}
                           </select>
+                          <div class="flex gap-1">
+                            <input type="text" id="notes-${escapeHtml(enq.id)}" value="${escapeHtml(enq.notes || '')}" placeholder="Availability notes..." class="w-full px-2 py-1 rounded border border-borderwarm bg-ivory text-xs" />
+                            <button type="button" onclick="adminUpdateEnquiry('${escapeHtml(enq.id)}', null, document.getElementById('notes-${escapeHtml(enq.id)}').value)" class="px-2 py-1 rounded bg-forest text-white text-[11px]">Save</button>
+                          </div>
                         </td>
                         <td class="p-3.5 align-top">
-                          <button type="button" onclick="openQuoteModal('${enq.id}')" class="px-3 py-1.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-xs font-medium">
-                            ${enq.quote ? 'View / Edit Quote' : 'Build Quote'}
+                          <button type="button" ${!isOwner ? 'disabled' : ''} onclick="openQuoteModal('${escapeHtml(enq.id)}')" class="px-3 py-1.5 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-xs font-medium disabled:opacity-40">
+                            ${enq.quote ? 'Edit Quote' : 'Build Quote'}
                           </button>
                         </td>
                       </tr>
@@ -2067,11 +2183,10 @@
                 </table>
               </div>
 
-              <!-- Audit Trail -->
               <div class="bg-card border border-borderwarm rounded-2xl p-5">
                 <h3 class="font-serif text-xl font-semibold text-deepgreen mb-3">Searchable Correspondence &amp; Audit Trail</h3>
-                <div class="space-y-2 max-h-48 overflow-y-auto text-xs">
-                  ${state.auditLog.map(log => `
+                <div class="space-y-2 max-h-56 overflow-y-auto text-xs">
+                  ${app.adminData.auditLogs.map(log => `
                     <div class="p-2.5 rounded-lg bg-ivory border border-borderwarm/70 flex flex-col sm:flex-row sm:justify-between gap-1">
                       <span><strong class="text-deepgreen">${escapeHtml(log.actor)}:</strong> ${escapeHtml(log.action)}</span>
                       <span class="text-muted shrink-0">${escapeHtml(log.time)}</span>
@@ -2082,115 +2197,249 @@
             </div>
           ` : ''}
 
-          <!-- TAB 2: PRICING & MARKET MANAGER -->
           ${activeTab === 'pricing' ? `
-            <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div class="bg-card border border-borderwarm rounded-2xl p-6">
-                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-1">Australian (AUD) Price Tiers</h2>
-                <p class="text-xs text-muted mb-4">Edit per-person rates below. Group totals recalculate automatically and update the live site immediately.</p>
-                <div class="space-y-3">
-                  ${[2, 4, 5, 6].map(size => `
-                    <div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-ivory border border-borderwarm">
+            <div class="mt-6 space-y-6">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                ${['AU', 'UK', 'EU'].map(code => {
+                  const mk = app.markets[code];
+                  return `
+                    <form onsubmit="adminSaveMarket(event, '${code}')" class="bg-card border border-borderwarm rounded-2xl p-6 space-y-4">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <h2 class="font-serif text-2xl font-semibold text-deepgreen">${escapeHtml(mk.name)} (${mk.currency})</h2>
+                          <div class="text-xs text-muted">Status: <strong>${escapeHtml(mk.rateStatus)}</strong></div>
+                        </div>
+                        <label class="flex items-center gap-1.5 text-xs font-semibold text-deepgreen">
+                          <input type="checkbox" name="published" ${mk.published ? 'checked' : ''} ${!isOwner ? 'disabled' : ''} class="accent-forest" />
+                          Published
+                        </label>
+                      </div>
                       <div>
-                        <div class="text-sm font-semibold text-deepgreen">${size} Travellers</div>
-                        <div class="text-xs text-muted">Total: <strong>${formatAUD(state.pricingAUD[size] * size)}</strong></div>
+                        <label class="block text-xs font-semibold text-deepgreen mb-1">Rate Status Label</label>
+                        <select name="rateStatus" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs">
+                          <option value="Provisional" ${mk.rateStatus === 'Provisional' ? 'selected' : ''}>Provisional</option>
+                          <option value="Confirmed" ${mk.rateStatus === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                          <option value="Enquiry Only" ${mk.rateStatus === 'Enquiry Only' ? 'selected' : ''}>Enquiry Only</option>
+                        </select>
                       </div>
-                      <div class="flex items-center gap-2">
-                        <span class="text-xs text-muted">A$ pp:</span>
-                        <input type="number" value="${state.pricingAUD[size]}" ${!isOwner ? 'disabled' : ''} onchange="updateAUDRate(${size}, this.value)" class="w-28 px-3 py-1.5 rounded-lg border border-borderwarm bg-card text-sm font-semibold text-deepgreen disabled:opacity-50" />
+                      <div class="grid grid-cols-2 gap-2.5">
+                        ${[2, 4, 5, 6].map(sz => `
+                          <div>
+                            <label class="block text-[11px] font-semibold text-muted mb-1">${sz} Travellers (${mk.symbol} pp)</label>
+                            <input type="number" step="1" name="tier_${sz}" value="${mk.tiers[sz] ?? ''}" placeholder="Unpublished" ${!isOwner ? 'disabled' : ''} class="w-full px-2.5 py-1.5 rounded-lg border border-borderwarm bg-ivory text-sm font-semibold" />
+                          </div>
+                        `).join('')}
                       </div>
-                    </div>
-                  `).join('')}
-                </div>
+                      <button type="submit" ${!isOwner ? 'disabled' : ''} class="w-full py-2.5 rounded-lg bg-deepgreen text-white text-xs font-semibold disabled:opacity-40">
+                        Save ${code} Market Rates
+                      </button>
+                    </form>
+                  `;
+                }).join('')}
               </div>
 
               <div class="bg-card border border-borderwarm rounded-2xl p-6">
-                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-1">Market Publishing &amp; Status</h2>
-                <p class="text-xs text-muted mb-4">Control which markets display published rates vs. enquiry-only status.</p>
-                <div class="space-y-3">
-                  ${['AU', 'UK', 'EU'].map(code => {
-                    const mk = state.markets[code];
-                    return `
-                      <div class="p-4 rounded-xl bg-ivory border border-borderwarm flex items-center justify-between gap-4">
-                        <div>
-                          <div class="font-semibold text-deepgreen text-sm">${mk.name} (${mk.currency})</div>
-                          <div class="text-xs text-muted">Status: ${mk.rateStatus}</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                          <button type="button" ${!isOwner ? 'disabled' : ''} onclick="toggleMarketPublish('${code}')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition disabled:opacity-50 ${
-                            mk.published ? 'bg-deepgreen text-white' : 'bg-card border border-borderwarm text-muted'
-                          }">
-                            ${mk.published ? 'Published' : 'Enquiry Only'}
-                          </button>
-                        </div>
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-1">Seasonal Price Windows</h2>
+                <p class="text-xs text-muted mb-4">Define peak/off-peak date windows for reference and quoting.</p>
+                <div class="space-y-2 mb-5">
+                  ${app.seasonalRates.length === 0 ? `<div class="text-xs text-muted">No seasonal windows defined yet.</div>` : app.seasonalRates.map(s => `
+                    <div class="p-3 rounded-xl bg-ivory border border-borderwarm flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div>
+                        <strong class="text-deepgreen">${escapeHtml(s.season_name)}</strong> (${escapeHtml(s.market_code)}) · ${escapeHtml(s.start_date)} → ${escapeHtml(s.end_date)}
+                        · 2p: ${s.tier_2 || '—'} · 4p: ${s.tier_4 || '—'} · 5p: ${s.tier_5 || '—'} · 6p: ${s.tier_6 || '—'}
                       </div>
-                    `;
-                  }).join('')}
+                      ${isOwner ? `<button type="button" onclick="adminDeleteSeason(${s.id})" class="text-red-700 underline">Delete</button>` : ''}
+                    </div>
+                  `).join('')}
                 </div>
+                <form onsubmit="adminAddSeason(event)" class="grid grid-cols-1 sm:grid-cols-7 gap-2 items-end text-xs">
+                  <div><label class="block mb-1 font-semibold">Market</label><select name="marketCode" ${!isOwner ? 'disabled' : ''} class="w-full px-2 py-1.5 rounded border border-borderwarm bg-ivory"><option>AU</option><option>UK</option><option>EU</option></select></div>
+                  <div class="sm:col-span-2"><label class="block mb-1 font-semibold">Season Name</label><input type="text" name="seasonName" required placeholder="Dec-Mar Peak" ${!isOwner ? 'disabled' : ''} class="w-full px-2 py-1.5 rounded border border-borderwarm bg-ivory" /></div>
+                  <div><label class="block mb-1 font-semibold">Start</label><input type="date" name="startDate" required ${!isOwner ? 'disabled' : ''} class="w-full px-2 py-1.5 rounded border border-borderwarm bg-ivory" /></div>
+                  <div><label class="block mb-1 font-semibold">End</label><input type="date" name="endDate" required ${!isOwner ? 'disabled' : ''} class="w-full px-2 py-1.5 rounded border border-borderwarm bg-ivory" /></div>
+                  <div><label class="block mb-1 font-semibold">2p pp</label><input type="number" name="tier2" placeholder="2599" ${!isOwner ? 'disabled' : ''} class="w-full px-2 py-1.5 rounded border border-borderwarm bg-ivory" /></div>
+                  <button type="submit" ${!isOwner ? 'disabled' : ''} class="px-3 py-2 rounded bg-terracotta text-white font-semibold disabled:opacity-40">+ Add</button>
+                </form>
               </div>
             </div>
           ` : ''}
 
-          <!-- TAB 3: CONTENT & TOUR CMS -->
           ${activeTab === 'cms' ? `
             <div class="mt-6 bg-card border border-borderwarm rounded-2xl p-6 space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 class="font-serif text-2xl font-semibold text-deepgreen">Edit Flagship Tour Content</h2>
-                  <p class="text-xs text-muted">Changes save directly to the live website without developer help.</p>
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-borderwarm">
+                <div class="flex items-center gap-3">
+                  <label class="text-xs font-semibold text-deepgreen">Editing Tour:</label>
+                  <select onchange="app.adminData.selectedTourId = this.value; renderCurrentView();" class="px-3 py-1.5 rounded-lg border border-borderwarm bg-ivory text-sm font-medium">
+                    ${app.adminData.tours.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === selectedTour.id ? 'selected' : ''}>${escapeHtml(t.title)} (${t.published ? 'Published' : 'Draft'})</option>`).join('')}
+                  </select>
                 </div>
-                <button type="button" ${!isOwner ? 'disabled' : ''} onclick="addNewSampleTour()" class="px-4 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium disabled:opacity-50">+ Add New Tour</button>
+                <button type="button" ${!isOwner ? 'disabled' : ''} onclick="adminCreateNewTour()" class="px-4 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium disabled:opacity-40">+ Create New Tour</button>
               </div>
-              <form onsubmit="saveTourCMS(event)" class="space-y-4">
+
+              <form onsubmit="adminSaveTour(event)" class="space-y-4">
+                <input type="hidden" name="id" value="${escapeHtml(selectedTour.id)}" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-xs font-semibold text-deepgreen mb-1">Tour Title</label>
-                    <input type="text" name="title" value="${escapeHtml(state.tours[0].title)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Tour Title *</label>
+                    <input type="text" name="title" required value="${escapeHtml(selectedTour.title)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
                   </div>
                   <div>
                     <label class="block text-xs font-semibold text-deepgreen mb-1">Subtitle</label>
-                    <input type="text" name="subtitle" value="${escapeHtml(state.tours[0].subtitle)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                    <input type="text" name="subtitle" value="${escapeHtml(selectedTour.subtitle)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Duration</label>
+                    <input type="text" name="duration" value="${escapeHtml(selectedTour.duration)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Route</label>
+                    <input type="text" name="route" value="${escapeHtml(selectedTour.route)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
                   </div>
                 </div>
-                <div>
-                  <label class="block text-xs font-semibold text-deepgreen mb-1">Tour Summary</label>
-                  <textarea name="summary" rows="2" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">${escapeHtml(state.tours[0].summary)}</textarea>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                  <div class="sm:col-span-8">
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Hero Image URL (or upload below)</label>
+                    <input type="text" id="cms-hero-url" name="heroImage" value="${escapeHtml(selectedTour.heroImage)}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Upload Photo</label>
+                    <input type="file" accept="image/jpeg,image/png,image/webp" ${!isOwner ? 'disabled' : ''} onchange="adminUploadPhoto(this, 'cms-hero-url')" class="text-xs w-full" />
+                  </div>
+                  <div class="sm:col-span-2 pb-2">
+                    <label class="flex items-center gap-2 text-xs font-semibold text-deepgreen">
+                      <input type="checkbox" name="published" ${selectedTour.published ? 'checked' : ''} ${!isOwner ? 'disabled' : ''} class="accent-forest" />
+                      Published
+                    </label>
+                  </div>
                 </div>
+
                 <div>
-                  <label class="block text-xs font-semibold text-deepgreen mb-1">Day 1 Itinerary Description</label>
-                  <textarea name="day1" rows="2" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">${escapeHtml(state.tours[0].itinerary[0].desc)}</textarea>
+                  <label class="block text-xs font-semibold text-deepgreen mb-1">Summary</label>
+                  <textarea name="summary" rows="2" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">${escapeHtml(selectedTour.summary)}</textarea>
                 </div>
-                <button type="submit" ${!isOwner ? 'disabled' : ''} class="px-5 py-2.5 rounded-lg bg-terracotta text-white text-sm font-medium disabled:opacity-50">Save Live Tour Changes</button>
+
+                <div>
+                  <h3 class="font-serif text-xl font-semibold text-deepgreen mb-2">Itinerary Days</h3>
+                  <div class="space-y-2.5">
+                    ${(selectedTour.itinerary || []).map((day, i) => `
+                      <div class="p-3 rounded-xl bg-ivory border border-borderwarm space-y-2">
+                        <div class="flex items-center gap-2">
+                          <span class="px-2 py-0.5 rounded bg-deepgreen text-white text-xs font-semibold">Day ${day.day}</span>
+                          <input type="text" name="day_title_${i}" value="${escapeHtml(day.title)}" ${!isOwner ? 'disabled' : ''} class="flex-1 px-2.5 py-1 rounded border border-borderwarm bg-card text-sm font-medium" />
+                        </div>
+                        <textarea name="day_desc_${i}" rows="2" ${!isOwner ? 'disabled' : ''} class="w-full px-2.5 py-1.5 rounded border border-borderwarm bg-card text-xs">${escapeHtml(day.desc)}</textarea>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Inclusions (1 per line)</label>
+                    <textarea name="inclusions" rows="5" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs">${escapeHtml((selectedTour.inclusions || []).join('\n'))}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Exclusions (1 per line)</label>
+                    <textarea name="exclusions" rows="5" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs">${escapeHtml((selectedTour.exclusions || []).join('\n'))}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Optional Extras (1 per line)</label>
+                    <textarea name="optionalExtras" rows="5" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs">${escapeHtml((selectedTour.optionalExtras || []).join('\n'))}</textarea>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">SEO Title</label>
+                    <input type="text" name="seoTitle" value="${escapeHtml(selectedTour.seoTitle || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">SEO Meta Description</label>
+                    <input type="text" name="seoDescription" value="${escapeHtml(selectedTour.seoDescription || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-xs" />
+                  </div>
+                </div>
+
+                <button type="submit" ${!isOwner ? 'disabled' : ''} class="px-6 py-2.5 rounded-lg bg-terracotta text-white text-sm font-semibold disabled:opacity-40">Save Tour Changes</button>
               </form>
             </div>
           ` : ''}
 
-          <!-- TAB 4: PHASE 2 PAYMENT GATE & ACCEPTANCE AUDIT -->
-          ${activeTab === 'readiness' ? `
+          ${activeTab === 'settings' ? `
             <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div class="bg-card border border-borderwarm rounded-2xl p-6">
-                <span class="inline-block px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold mb-2">PHASE 1 ACTIVE</span>
-                <h2 class="font-serif text-2xl font-semibold text-deepgreen">Phase 2 Payment Gate</h2>
-                <p class="mt-2 text-sm text-muted leading-relaxed">
-                  Online card payments, automated checkout, and BNPL providers (Afterpay/Zip/Klarna/Clearpay) are <strong>strictly disabled</strong> in Phase 1. No card details are collected or stored on this website.
-                </p>
-                <div class="mt-4 p-4 rounded-xl bg-ivory border border-borderwarm text-xs text-muted space-y-1.5">
-                  <div>• Single agreed seller/payment structure: <strong>Pending Legal Approval</strong></div>
-                  <div>• Merchant sandbox deposit/refund tests: <strong>Required before Phase 2</strong></div>
+              <form onsubmit="adminSaveSettings(event)" class="bg-card border border-borderwarm rounded-2xl p-6 space-y-4">
+                <h2 class="font-serif text-2xl font-semibold text-deepgreen">Verified Contact &amp; Authentic Photos</h2>
+                <div>
+                  <label class="block text-xs font-semibold text-deepgreen mb-1">Business Enquiries Email</label>
+                  <input type="email" name="contact_email" value="${escapeHtml(app.settings.contact_email || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
                 </div>
-              </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepgreen mb-1">WhatsApp Link (https://wa.me/...)</label>
+                  <input type="url" name="whatsapp_url" value="${escapeHtml(app.settings.whatsapp_url || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Instagram URL</label>
+                    <input type="url" name="instagram_url" value="${escapeHtml(app.settings.instagram_url || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepgreen mb-1">Facebook URL</label>
+                    <input type="url" name="facebook_url" value="${escapeHtml(app.settings.facebook_url || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs" />
+                  </div>
+                </div>
+                ${[
+                  ['team_photo_owner', 'Adeesha Portrait URL'],
+                  ['team_photo_hotel', 'Sunny\'s Garden Hotel Photo URL'],
+                  ['team_photo_drivers', 'Local Drivers Team Photo URL']
+                ].map(([key, label]) => `
+                  <div class="grid grid-cols-12 gap-2 items-end">
+                    <div class="col-span-8">
+                      <label class="block text-xs font-semibold text-deepgreen mb-1">${label}</label>
+                      <input type="text" id="set-${key}" name="${key}" value="${escapeHtml(app.settings[key] || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-1.5 rounded-lg border border-borderwarm bg-ivory text-xs" />
+                    </div>
+                    <div class="col-span-4">
+                      <input type="file" accept="image/jpeg,image/png,image/webp" ${!isOwner ? 'disabled' : ''} onchange="adminUploadPhoto(this, 'set-${key}')" class="text-[11px] w-full" />
+                    </div>
+                  </div>
+                `).join('')}
+                <button type="submit" ${!isOwner ? 'disabled' : ''} class="px-5 py-2.5 rounded-lg bg-deepgreen text-white text-xs font-semibold disabled:opacity-40">Save Contact &amp; Media Settings</button>
+              </form>
 
-              <div class="bg-card border border-borderwarm rounded-2xl p-6">
-                <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-3">Acceptance Test Self-Audit</h2>
-                <ul class="space-y-2 text-xs sm:text-sm text-ink">
-                  <li><span class="text-forest font-bold">✓</span> Mobile-first responsive navigation &amp; pages (360px–1440px)</li>
-                  <li><span class="text-forest font-bold">✓</span> AU / UK / EU market switcher persists across all pages</li>
-                  <li><span class="text-forest font-bold">✓</span> Couple AUD displays ${formatAUD(state.pricingAUD[2])} pp &amp; ${formatAUD(state.pricingAUD[2]*2)} total together</li>
-                  <li><span class="text-forest font-bold">✓</span> Zero fabricated GBP/EUR FX conversions</li>
-                  <li><span class="text-forest font-bold">✓</span> Enquiries &amp; consultations log directly to Admin Dashboard</li>
-                  <li><span class="text-forest font-bold">✓</span> Consultation scheduler auto-detects guest timezone + IST</li>
-                  <li><span class="text-forest font-bold">✓</span> Zero fake reviews, zero stock staff portraits, payments disabled</li>
-                </ul>
+              <div class="space-y-6">
+                <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                  <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-2">Staff &amp; Owner Accounts</h2>
+                  ${!isOwner ? `<p class="text-xs text-muted">Only Adeesha Haljothi (Owner) can view or manage staff accounts.</p>` : `
+                    <div class="space-y-2 mb-4">
+                      ${app.adminData.users.map(u => `
+                        <div class="p-3 rounded-xl bg-ivory border border-borderwarm flex items-center justify-between text-xs">
+                          <div>
+                            <strong class="text-deepgreen">${escapeHtml(u.name)}</strong> (${escapeHtml(u.role)})
+                            <div class="text-muted">${escapeHtml(u.email)}</div>
+                          </div>
+                          ${u.id !== app.user.id ? `
+                            <button type="button" onclick="adminToggleUser(${u.id})" class="px-2.5 py-1 rounded border border-borderwarm ${u.is_active ? 'bg-card text-deepgreen' : 'bg-red-100 text-red-800'}">
+                              ${u.is_active ? 'Active' : 'Disabled'}
+                            </button>
+                          ` : '<span class="text-gold font-semibold">You</span>'}
+                        </div>
+                      `).join('')}
+                    </div>
+                    <form onsubmit="adminCreateUser(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <input type="text" name="name" required placeholder="Staff Full Name" class="px-3 py-2 rounded border border-borderwarm bg-ivory" />
+                      <input type="email" name="email" required placeholder="staff@seylori.com" class="px-3 py-2 rounded border border-borderwarm bg-ivory" />
+                      <input type="password" name="password" required minlength="8" placeholder="Password (8+ chars)" class="px-3 py-2 rounded border border-borderwarm bg-ivory" />
+                      <button type="submit" class="px-3 py-2 rounded bg-terracotta text-white font-semibold">+ Add Local Staff</button>
+                    </form>
+                  `}
+                </div>
+
+                <div class="bg-card border border-borderwarm rounded-2xl p-6">
+                  <span class="inline-block px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold mb-2">PHASE 1 ACTIVE</span>
+                  <h2 class="font-serif text-2xl font-semibold text-deepgreen">Phase 2 Payment Gate</h2>
+                  <p class="mt-2 text-xs text-muted leading-relaxed">
+                    Online card payments, automated checkout, and BNPL providers (Afterpay/Zip/Klarna/Clearpay) remain disabled until Adeesha's legal seller entity and merchant account are approved and sandbox-tested.
+                  </p>
+                </div>
               </div>
             </div>
           ` : ''}
@@ -2199,101 +2448,293 @@
     }
 
     /* =========================================================================
-       7. ADMIN ACTIONS & QUOTE BUILDER MODAL
+       6. ADMIN ACTIONS & QUOTE BUILDER MODAL
        ========================================================================= */
-    function setAdminRole(role) {
-      state.adminRole = role;
-      saveState();
-      renderCurrentView();
-      showToast(`Switched Admin role to ${role === 'owner' ? 'Adeesha Haljothi (Owner)' : 'Local Staff (Operations)'}`);
-    }
-
-    function updateEnquiryStatus(id, newStatus) {
-      const enq = state.enquiries.find(e => e.id === id);
-      if (!enq) return;
-      const old = enq.status;
-      enq.status = newStatus;
-      logAudit(`Changed status of ${id} from "${old}" to "${newStatus}".`);
-      saveState();
-      showToast(`${id} updated to ${newStatus}`);
-    }
-
-    function updateAUDRate(size, val) {
-      if (state.adminRole !== 'owner') return;
-      const num = Math.max(100, Number(val) || 0);
-      state.pricingAUD[size] = num;
-      logAudit(`Updated AUD rate for ${size} travellers to ${formatAUD(num)} pp (${formatAUD(num * size)} total).`);
-      saveState();
-      renderCurrentView();
-      showToast(`Updated ${size}-traveller AUD rate.`);
-    }
-
-    function toggleMarketPublish(code) {
-      if (state.adminRole !== 'owner') return;
-      state.markets[code].published = !state.markets[code].published;
-      state.markets[code].rateStatus = state.markets[code].published ? 'Provisional' : 'Enquiry Only';
-      logAudit(`Set ${code} market to ${state.markets[code].published ? 'Published' : 'Enquiry Only'}.`);
-      saveState();
-      renderCurrentView();
-    }
-
-    function saveTourCMS(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      if (state.adminRole !== 'owner') return;
       const fd = new FormData(e.target);
-      state.tours[0].title = fd.get('title');
-      state.tours[0].subtitle = fd.get('subtitle');
-      state.tours[0].summary = fd.get('summary');
-      state.tours[0].itinerary[0].desc = fd.get('day1');
-      logAudit('Updated flagship tour title, subtitle, summary, and Day 1 itinerary via CMS.');
-      saveState();
-      showToast('Live tour content updated!');
+      const btn = document.getElementById('login-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
+      try {
+        const res = await apiFetch('auth/login', {
+          method: 'POST',
+          body: { email: fd.get('email'), password: fd.get('password') }
+        });
+        app.user = res.user;
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast(`Welcome back, ${res.user.name}`);
+      } catch (err) {
+        showToast(err.message, 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign In →'; }
+      }
     }
 
-    function addNewSampleTour() {
-      if (state.adminRole !== 'owner') return;
+    async function handleAdminLogout() {
+      try { await apiFetch('auth/logout', { method: 'POST', body: {} }); } catch (e) {}
+      app.user = null;
+      app.adminData.loaded = false;
+      renderCurrentView();
+      showToast('Signed out.');
+    }
+
+    async function refreshAdminData() {
+      await loadAdminDashboard();
+      renderCurrentView();
+      showToast('Admin data refreshed.');
+    }
+
+    async function adminUpdateEnquiry(id, status, notes) {
+      try {
+        await apiFetch('admin/enquiries/update', {
+          method: 'POST',
+          body: { id, status, notes }
+        });
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast(`Updated ${id}`);
+      } catch (err) {
+        showToast(err.message, 'error');
+        await loadAdminDashboard();
+        renderCurrentView();
+      }
+    }
+
+    async function adminSaveMarket(e, code) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const res = await apiFetch('admin/pricing/save', {
+          method: 'POST',
+          body: {
+            market: {
+              code,
+              published: !!fd.get('published'),
+              rateStatus: fd.get('rateStatus'),
+              tiers: {
+                2: fd.get('tier_2'),
+                4: fd.get('tier_4'),
+                5: fd.get('tier_5'),
+                6: fd.get('tier_6')
+              }
+            }
+          }
+        });
+        app.markets = res.markets;
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast(`Saved ${code} market pricing.`);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminAddSeason(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const res = await apiFetch('admin/pricing/save', {
+          method: 'POST',
+          body: {
+            addSeasonal: {
+              marketCode: fd.get('marketCode'),
+              seasonName: fd.get('seasonName'),
+              startDate: fd.get('startDate'),
+              endDate: fd.get('endDate'),
+              tier2: fd.get('tier2'),
+              tier4: '',
+              tier5: '',
+              tier6: ''
+            }
+          }
+        });
+        app.seasonalRates = res.seasonalRates;
+        renderCurrentView();
+        showToast('Seasonal pricing window added.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminDeleteSeason(id) {
+      try {
+        const res = await apiFetch('admin/pricing/save', { method: 'POST', body: { deleteSeasonalId: id } });
+        app.seasonalRates = res.seasonalRates;
+        renderCurrentView();
+        showToast('Seasonal window deleted.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminSaveTour(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = fd.get('id');
+      const existing = app.adminData.tours.find(t => t.id === id) || app.tours[0];
+      const itinerary = (existing.itinerary || []).map((d, i) => ({
+        day: d.day,
+        title: fd.get(`day_title_${i}`) ?? d.title,
+        desc: fd.get(`day_desc_${i}`) ?? d.desc
+      }));
+      const splitLines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+      try {
+        const res = await apiFetch('admin/tours/save', {
+          method: 'POST',
+          body: {
+            tour: {
+              id,
+              title: fd.get('title'),
+              subtitle: fd.get('subtitle'),
+              duration: fd.get('duration'),
+              packageType: existing.packageType || 'Land package only',
+              route: fd.get('route'),
+              heroImage: fd.get('heroImage'),
+              published: !!fd.get('published'),
+              summary: fd.get('summary'),
+              itinerary,
+              inclusions: splitLines(fd.get('inclusions')),
+              exclusions: splitLines(fd.get('exclusions')),
+              optionalExtras: splitLines(fd.get('optionalExtras')),
+              faqs: existing.faqs || [],
+              seoTitle: fd.get('seoTitle'),
+              seoDescription: fd.get('seoDescription')
+            }
+          }
+        });
+        app.adminData.tours = res.tours;
+        app.tours = res.tours.filter(t => t.published);
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast('Tour changes saved to database!');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminCreateNewTour() {
       const id = 'tour-' + Date.now();
-      state.tours.push({
-        id,
-        title: '7-Day Tea Country & South Coast Retreat',
-        subtitle: '6 nights · Private driver · Breakfast & dinner · Coastal relaxation',
-        duration: '7 Days / 6 Nights',
-        packageType: 'Land package only',
-        route: 'Colombo · Kandy · Ella · Akurala · Galle',
-        heroImage: PHOTOS.teaCountry,
-        published: true,
-        summary: 'A shorter private escape combining Sri Lanka\'s emerald tea hills with unhurried coastal hospitality at Sunny\'s Garden Hotel.',
-        itinerary: state.tours[0].itinerary.slice(0, 7),
-        inclusions: state.tours[0].inclusions,
-        exclusions: state.tours[0].exclusions,
-        optionalExtras: state.tours[0].optionalExtras,
-        faqs: state.tours[0].faqs
-      });
-      logAudit('Added new tour "7-Day Tea Country & South Coast Retreat" via CMS.');
-      saveState();
-      showToast('New tour added to Our Journeys!');
+      const base = app.adminData.tours[0] || app.tours[0];
+      try {
+        const res = await apiFetch('admin/tours/save', {
+          method: 'POST',
+          body: {
+            tour: Object.assign({}, base, {
+              id,
+              title: '7-Day Tea Country & South Coast Retreat',
+              subtitle: '6 nights · Private driver · Breakfast & dinner',
+              duration: '7 Days / 6 Nights',
+              published: false
+            })
+          }
+        });
+        app.adminData.tours = res.tours;
+        app.adminData.selectedTourId = id;
+        renderCurrentView();
+        showToast('Draft tour created! Edit and tick Published when ready.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminUploadPhoto(input, targetInputId) {
+      if (!input.files || !input.files[0]) return;
+      const fd = new FormData();
+      fd.append('file', input.files[0]);
+      try {
+        const res = await apiFetch('admin/upload', { method: 'POST', body: fd });
+        const target = document.getElementById(targetInputId);
+        if (target) target.value = res.url;
+        showToast('Photo uploaded! Click Save to publish.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminSaveSettings(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const settings = {};
+      for (const [k, v] of fd.entries()) settings[k] = v;
+      try {
+        const res = await apiFetch('admin/settings/save', { method: 'POST', body: { settings } });
+        app.settings = Object.assign(app.settings, res.settings);
+        showToast('Contact & photo settings saved.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminCreateUser(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      try {
+        const res = await apiFetch('admin/users/save', {
+          method: 'POST',
+          body: { action: 'create', name: fd.get('name'), email: fd.get('email'), password: fd.get('password'), role: 'staff' }
+        });
+        app.adminData.users = res.users;
+        renderCurrentView();
+        showToast('Local Staff account created.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function adminToggleUser(userId) {
+      try {
+        const res = await apiFetch('admin/users/save', { method: 'POST', body: { action: 'toggle', userId } });
+        app.adminData.users = res.users;
+        renderCurrentView();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     }
 
     function openQuoteModal(id) {
-      const enq = state.enquiries.find(e => e.id === id);
+      const enq = app.adminData.enquiries.find(e => e.id === id);
       if (!enq) return;
-      const isOwner = state.adminRole === 'owner';
-      const defaultTotal = enq.quote ? enq.quote.total : (enq.market === 'AU' && state.pricingAUD[Number(enq.partySize)] ? state.pricingAUD[Number(enq.partySize)] * Number(enq.partySize) : 5000);
-      const curr = state.markets[enq.market]?.currency || 'AUD';
+      const mk = app.markets[enq.market] || app.markets.AU;
+      const tier = mk && mk.tiers ? mk.tiers[Number(enq.partySize)] : null;
+      const defaultTotal = enq.quote ? enq.quote.total : (tier ? tier * Number(enq.partySize) : 5000);
+      const curr = (enq.quote && enq.quote.currency) || mk.currency || 'AUD';
+      const qStatus = (enq.quote && enq.quote.quoteStatus) || 'Provisional';
 
       document.getElementById('quote-modal-body').innerHTML = `
         <div class="p-3.5 rounded-xl bg-ivory border border-borderwarm text-xs space-y-1">
           <div><strong>Reference:</strong> ${escapeHtml(enq.id)} · <strong>Guest:</strong> ${escapeHtml(enq.name)}</div>
           <div><strong>Party:</strong> ${escapeHtml(enq.partySize)} · <strong>Start Date:</strong> ${escapeHtml(enq.startDate)}</div>
         </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-deepgreen mb-1">Currency</label>
+            <select id="qm-curr" class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">
+              <option value="AUD" ${curr === 'AUD' ? 'selected' : ''}>AUD</option>
+              <option value="GBP" ${curr === 'GBP' ? 'selected' : ''}>GBP</option>
+              <option value="EUR" ${curr === 'EUR' ? 'selected' : ''}>EUR</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-deepgreen mb-1">Quote Status</label>
+            <select id="qm-status" class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-sm">
+              <option value="Provisional" ${qStatus === 'Provisional' ? 'selected' : ''}>Provisional</option>
+              <option value="Confirmed" ${qStatus === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+            </select>
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-semibold text-deepgreen mb-1">Total Approved Quote Amount (${curr})</label>
-          <input type="number" id="qm-total" value="${defaultTotal}" oninput="recalcQuoteModal('${enq.startDate}')" ${!isOwner ? 'disabled' : ''} class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm font-semibold" />
+          <label class="block text-xs font-semibold text-deepgreen mb-1">Total Approved Quote Amount</label>
+          <input type="number" id="qm-total" value="${defaultTotal}" oninput="recalcQuoteModal('${escapeHtml(enq.startDate)}')" class="w-full px-3.5 py-2 rounded-lg border border-borderwarm bg-ivory text-sm font-semibold" />
         </div>
         <div id="qm-breakdown" class="p-4 rounded-xl bg-ivory border border-borderwarm text-xs space-y-1.5"></div>
+        <label class="flex items-center gap-2 text-xs text-deepgreen cursor-pointer">
+          <input type="checkbox" id="qm-send-email" class="accent-forest" />
+          <span>Email this itemised quote directly to ${escapeHtml(enq.email)}</span>
+        </label>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeQuoteModal()" class="px-4 py-2 rounded-lg border border-borderwarm text-xs">Cancel</button>
-          <button type="button" ${!isOwner ? 'disabled' : ''} onclick="saveQuoteModal('${enq.id}', '${curr}')" class="px-5 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium disabled:opacity-50">Save Itemised Quote</button>
+          <button type="button" onclick="saveQuoteModal('${escapeHtml(enq.id)}')" class="px-5 py-2 rounded-lg bg-deepgreen text-white text-xs font-medium">Save Itemised Quote</button>
         </div>
       `;
       document.getElementById('quote-modal').classList.remove('hidden');
@@ -2315,52 +2756,53 @@
       }
     }
 
-    function saveQuoteModal(id, curr) {
-      if (state.adminRole !== 'owner') return;
-      const enq = state.enquiries.find(e => e.id === id);
+    async function saveQuoteModal(id) {
       const total = Number(document.getElementById('qm-total').value) || 0;
-      enq.quote = { currency: curr, total, deposit: total * 0.25, balance: total * 0.75, issuedAt: new Date().toISOString().slice(0, 10) };
-      enq.status = 'Quoted';
-      logAudit(`Generated itemised ${curr} quote (${total.toLocaleString()}) for ${id}.`);
-      saveState();
-      closeQuoteModal();
-      renderCurrentView();
-      showToast(`Quote saved for ${id}`);
+      const currency = document.getElementById('qm-curr').value;
+      const quoteStatus = document.getElementById('qm-status').value;
+      const sendEmail = !!document.getElementById('qm-send-email').checked;
+      try {
+        await apiFetch('admin/quotes/save', {
+          method: 'POST',
+          body: { id, currency, total, quoteStatus, sendEmail }
+        });
+        closeQuoteModal();
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast(`Quote saved for ${id}`);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     }
 
     function closeQuoteModal() {
       document.getElementById('quote-modal').classList.add('hidden');
     }
 
-    function resetDemoData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
-      updateHeaderMarketUI();
-      renderCurrentView();
-      showToast('Demo data reset to initial defaults.');
-    }
-
     /* =========================================================================
-       8. COOKIE CONSENT & INITIALIZATION
+       7. COOKIE CONSENT & INITIALIZATION
        ========================================================================= */
     function openCookieBanner() {
       document.getElementById('cookie-banner').classList.remove('hidden');
     }
 
     function saveCookieConsent(level) {
-      state.cookieConsent = level;
-      saveState();
+      app.cookieConsent = level;
+      savePrefs();
       document.getElementById('cookie-banner').classList.add('hidden');
       showToast(`Cookie preference saved (${level === 'all' ? 'All Cookies' : 'Essential Only'}).`);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const initial = parseHash();
+      currentRoute = initial;
+      updateActiveNav(initial.page);
+      updatePageSEO(initial.page, initial.params);
       updateHeaderMarketUI();
-      if (!state.cookieConsent) {
+      if (!app.cookieConsent) {
         document.getElementById('cookie-banner').classList.remove('hidden');
       }
-      renderCurrentView();
+      bootstrapApp();
     });
   </script>
 </body>
