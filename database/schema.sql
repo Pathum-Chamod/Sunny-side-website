@@ -163,7 +163,7 @@ INSERT IGNORE INTO `tours` (
   '10 Days / 9 Nights',
   'Land package only',
   'Colombo · Sigiriya · Kandy · Ella · Yala · Akurala · Galle',
-  'https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=1200&q=80',
+  'assets/images/sigiriya.jpg',
   1,
   'A thoughtfully paced private journey from the Cultural Triangle and emerald tea hills to Yala wildlife and three restorative coastal nights at Sunny''s Garden Hotel in Akurala.',
   '[
@@ -212,8 +212,8 @@ INSERT IGNORE INTO `tours` (
 
 -- Seed default site contact & team photo slots (editable in Admin CMS)
 INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`) VALUES
-('contact_email', 'enquiries@seylori.com'),
-('whatsapp_url', 'https://wa.me/'),
+('contact_email', 'info@seyloritours.com'),
+('whatsapp_url', 'https://wa.me/94773098574'),
 ('instagram_url', ''),
 ('facebook_url', ''),
 ('team_photo_owner', ''),

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /database/
 
-Sitemap: https://seylori.com/sitemap.xml
+Sitemap: https://seyloritours.com/sitemap.xml
