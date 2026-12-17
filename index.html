@@ -325,12 +325,12 @@
     const API_BASE = 'api/index.php?route=';
 
     const PHOTOS = {
-      sigiriya: 'https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=1200&q=80',
-      ellaTrain: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80',
-      galleFort: 'https://images.unsplash.com/photo-1588598198321-9735fd52df55?auto=format&fit=crop&w=1200&q=80',
-      teaCountry: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80',
-      yalaElephant: 'https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=1200&q=80',
-      gardenResort: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80'
+      sigiriya: 'assets/images/sigiriya.jpg',
+      ellaTrain: 'assets/images/ella-train.jpg',
+      galleFort: 'assets/images/galle-fort.jpg',
+      teaCountry: 'assets/images/tea-country.jpg',
+      yalaElephant: 'assets/images/yala-elephant.jpg',
+      gardenResort: 'assets/images/garden-retreat.jpg'
     };
 
     const PREFS_KEY = 'seylori_visitor_prefs_v1';
@@ -397,8 +397,8 @@
         }
       ],
       settings: {
-        contact_email: 'enquiries@seylori.com',
-        whatsapp_url: 'https://wa.me/',
+        contact_email: 'info@seyloritours.com',
+        whatsapp_url: 'https://wa.me/94773098574',
         instagram_url: '',
         facebook_url: '',
         team_photo_owner: '',
@@ -641,12 +641,28 @@
         legal: 'Legal, Terms & Privacy | SEYLORI',
         admin: 'Owner Admin Portal | SEYLORI'
       };
+      const descriptions = {
+        home: 'SEYLORI Private Sri Lanka Tours. Tailored private Sri Lanka holidays for travellers from Australia, the UK and Europe.',
+        journeys: 'Explore our curated private Sri Lanka journeys with dedicated English-speaking drivers and personal local support.',
+        pricing: 'Transparent private Sri Lanka tour pricing in AUD, GBP and EUR with flexible 25% deposit and 45-day balance terms.',
+        request: 'Request dates or customise your private Sri Lanka itinerary with local availability verified before payment.',
+        why: 'Dedicated private drivers, genuine local knowledge, hand-chosen stays, and transparent pricing.',
+        about: 'Founded by Adeesha Haljothi with family hospitality roots at Sunny\'s Garden Hotel in Akurala, Sri Lanka.',
+        consultation: 'Book a complimentary 20-minute Sri Lanka travel consultation with automatic timezone detection.',
+        contact: 'Contact SEYLORI Private Sri Lanka Tours via email, WhatsApp, or consultation call.',
+        legal: 'SEYLORI booking terms, cancellation policy, privacy notice, and operator identity.',
+        admin: 'SEYLORI Owner Admin Portal.'
+      };
+      let desc = descriptions[page] || descriptions.home;
       if (page === 'tour-detail') {
         const t = app.tours.find(x => x.id === params.tourId) || app.tours[0];
         document.title = (t && t.seoTitle) ? t.seoTitle : `${t ? t.title : 'Tour'} | SEYLORI`;
+        if (t && t.seoDescription) desc = t.seoDescription;
       } else {
         document.title = titles[page] || titles.home;
       }
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', desc);
     }
 
     window.addEventListener('hashchange', () => {
@@ -1946,12 +1962,12 @@
             <div class="lg:col-span-5 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8 space-y-5">
               <h2 class="font-serif text-2xl font-semibold text-deepgreen">Direct Operator Details</h2>
               <div class="text-sm space-y-3 text-muted">
-                <div><strong class="text-deepgreen block">Enquiries Email:</strong> ${escapeHtml(app.settings.contact_email || 'enquiries@seylori.com')}</div>
+                <div><strong class="text-deepgreen block">Enquiries Email:</strong> ${escapeHtml(app.settings.contact_email || 'info@seyloritours.com')}</div>
                 <div><strong class="text-deepgreen block">Sri Lanka Base:</strong> Sunny's Garden Hotel, Akurala, Southwest Coast, Sri Lanka</div>
                 <div><strong class="text-deepgreen block">Enquiry Hours:</strong> Mon–Sat · Australia (AEST) &amp; Sri Lanka (IST) friendly hours</div>
               </div>
               <div class="pt-4 border-t border-borderwarm flex flex-wrap gap-3">
-                <a href="${escapeHtml(app.settings.whatsapp_url || 'https://wa.me/')}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-deepgreen transition">WhatsApp Enquiry</a>
+                <a href="${escapeHtml(app.settings.whatsapp_url || 'https://wa.me/94773098574')}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-forest text-white text-xs font-medium hover:bg-deepgreen transition">WhatsApp Enquiry</a>
                 <button type="button" onclick="navigate('consultation')" class="px-4 py-2.5 rounded-lg border border-forest text-deepgreen text-xs font-medium">Book a Free Call</button>
               </div>
               ${(app.settings.instagram_url || app.settings.facebook_url) ? `
@@ -2349,6 +2365,21 @@
                   </div>
                 </div>
 
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-serif text-xl font-semibold text-deepgreen">Frequently Asked Questions</h3>
+                    <button type="button" ${!isOwner ? 'disabled' : ''} onclick="adminAddFaqRow('${escapeHtml(selectedTour.id)}')" class="px-3 py-1 rounded border border-forest text-xs font-medium text-deepgreen disabled:opacity-40">+ Add FAQ</button>
+                  </div>
+                  <div class="space-y-2">
+                    ${(selectedTour.faqs || []).map((f, i) => `
+                      <div class="p-3 rounded-xl bg-ivory border border-borderwarm space-y-1.5">
+                        <input type="text" name="faq_q_${i}" value="${escapeHtml(f.q)}" placeholder="Question (leave blank to remove)" ${!isOwner ? 'disabled' : ''} class="w-full px-2.5 py-1 rounded border border-borderwarm bg-card text-xs font-semibold" />
+                        <textarea name="faq_a_${i}" rows="2" placeholder="Answer..." ${!isOwner ? 'disabled' : ''} class="w-full px-2.5 py-1 rounded border border-borderwarm bg-card text-xs">${escapeHtml(f.a)}</textarea>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label class="block text-xs font-semibold text-deepgreen mb-1">SEO Title</label>
@@ -2578,6 +2609,10 @@
         desc: fd.get(`day_desc_${i}`) ?? d.desc
       }));
       const splitLines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const faqs = (existing.faqs || []).map((f, i) => ({
+        q: String(fd.get(`faq_q_${i}`) ?? f.q).trim(),
+        a: String(fd.get(`faq_a_${i}`) ?? f.a).trim()
+      })).filter(f => f.q && f.a);
 
       try {
         const res = await apiFetch('admin/tours/save', {
@@ -2597,7 +2632,7 @@
               inclusions: splitLines(fd.get('inclusions')),
               exclusions: splitLines(fd.get('exclusions')),
               optionalExtras: splitLines(fd.get('optionalExtras')),
-              faqs: existing.faqs || [],
+              faqs,
               seoTitle: fd.get('seoTitle'),
               seoDescription: fd.get('seoDescription')
             }
@@ -2611,6 +2646,14 @@
       } catch (err) {
         showToast(err.message, 'error');
       }
+    }
+
+    function adminAddFaqRow(tourId) {
+      const t = app.adminData.tours.find(x => x.id === tourId);
+      if (!t) return;
+      t.faqs = t.faqs || [];
+      t.faqs.push({ q: 'New question?', a: 'Answer here...' });
+      renderCurrentView();
     }
 
     async function adminCreateNewTour() {
