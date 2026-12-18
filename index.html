@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -90,6 +89,16 @@
       color: var(--forest);
     }
 
+    .home-hero-overlay {
+      background: linear-gradient(90deg, rgba(4, 29, 17, 0.94) 0%, rgba(4, 29, 17, 0.75) 38%, rgba(4, 29, 17, 0.14) 100%);
+    }
+
+    @media (max-width: 639px) {
+      .home-hero-overlay {
+        background: linear-gradient(90deg, rgba(4, 29, 17, 0.91), rgba(4, 29, 17, 0.5)), linear-gradient(0deg, rgba(4, 29, 17, 0.45), transparent);
+      }
+    }
+
     .nav-link {
       position: relative;
       padding-bottom: 4px;
@@ -152,8 +161,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
         <a href="#home" onclick="navigate('home'); return false;" class="flex flex-col items-center group shrink-0" aria-label="SEYLORI Private Sri Lanka Tours Home">
-          <img id="brand-logo" alt="SEYLORI Private Sri Lanka Tours" class="hidden h-11 sm:h-12 w-auto max-w-[220px] object-contain" />
-          <span id="brand-wordmark" class="flex flex-col items-center">
+          <img id="brand-logo" src="assets/images/seylori-logo.png" alt="SEYLORI Travel and Tours" class="h-16 sm:h-[4.5rem] w-auto max-w-[180px] object-contain mix-blend-multiply" onerror="this.classList.add('hidden');document.getElementById('brand-wordmark').classList.remove('hidden')" />
+          <span id="brand-wordmark" class="hidden flex flex-col items-center">
             <span class="wordmark-title text-2xl sm:text-[1.75rem] leading-none">SEYLORI</span>
             <span class="flex items-center gap-1.5 mt-1">
               <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
@@ -471,15 +480,9 @@
         logo.classList.add('hidden');
         wordmark.classList.remove('hidden');
       };
-      if (app.settings.brand_logo) {
-        logo.src = app.settings.brand_logo;
-        logo.classList.remove('hidden');
-        wordmark.classList.add('hidden');
-      } else {
-        logo.removeAttribute('src');
-        logo.classList.add('hidden');
-        wordmark.classList.remove('hidden');
-      }
+      logo.src = app.settings.brand_logo || 'assets/images/seylori-logo.png';
+      logo.classList.remove('hidden');
+      wordmark.classList.add('hidden');
 
       document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(link => {
         if (!link.dataset.defaultHref) {
@@ -858,43 +861,34 @@
       const priceInfo = getMarketPriceSummary();
 
       return `
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-5">
-              <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-forest font-semibold mb-3">
-                <span class="w-6 h-[1px] bg-gold"></span>
-                Discover Sri Lanka, Your Way
-              </div>
-              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] font-semibold text-deepgreen">
-                Sri Lanka, Your Way.
-              </h1>
-              <p class="mt-4 font-serif italic text-xl text-forest/90 leading-snug">
-                Private, unhurried Sri Lanka journeys crafted for travellers from Australia, the UK and Europe.
-              </p>
-              <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
-                Explore ancient rock fortresses, misty Ceylon tea hills, Yala wildlife, and the serene southwest coast—with your own dedicated English-speaking driver, hand-chosen stays, and personal local support from enquiry to airport drop-off.
-              </p>
-              <div class="mt-7 flex flex-wrap items-center gap-3">
-                <button type="button" onclick="navigate('journeys')" class="px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-medium shadow-sm transition">
-                  Explore Our Tours
-                </button>
-                <button type="button" onclick="navigate('consultation')" class="px-6 py-3 rounded-lg border border-forest text-deepgreen hover:bg-forest hover:text-white text-sm font-medium transition">
-                  Book a Free Consultation
-                </button>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
-              <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card">
-                <img src="${PHOTOS.sigiriya}" alt="Sigiriya Lion Rock in Sri Lanka" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Sigiriya Lion Rock')" />
-              </div>
-              <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card translate-y-3 sm:translate-y-4">
-                <img src="${PHOTOS.ellaTrain}" alt="Blue train crossing Nine Arch Bridge in Ella" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Ella Nine Arch Bridge')" />
-              </div>
-              <div class="rounded-xl overflow-hidden border border-borderwarm shadow-sm aspect-[4/5] sm:aspect-[3/4] bg-card">
-                <img src="${PHOTOS.galleFort}" alt="Galle Fort Lighthouse and southern coast" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="imgFallback(this, 'Galle Fort Coast')" />
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-12" aria-labelledby="home-hero-title">
+          <div class="relative min-h-[540px] sm:min-h-[580px] overflow-hidden rounded-2xl bg-deepgreen shadow-lg">
+            <img src="${PHOTOS.sigiriya}" alt="" aria-hidden="true" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[60%_center]" />
+            <div class="home-hero-overlay absolute inset-0" aria-hidden="true"></div>
+            <div class="relative z-10 flex min-h-[540px] sm:min-h-[580px] items-center px-6 sm:px-12 lg:px-16 pt-12 pb-28">
+              <div class="max-w-xl text-white">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold text-[#f4d988]">Private Sri Lanka Tours</p>
+                <h1 id="home-hero-title" class="mt-4 font-serif text-6xl sm:text-7xl lg:text-[6rem] leading-[0.88] font-semibold">
+                  Discover<br />Sri Lanka
+                </h1>
+                <p class="mt-5 font-serif text-2xl sm:text-3xl leading-tight">Your Journey, Your Way.</p>
+                <p class="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-white">
+                  Private, unhurried journeys with local knowledge, a dedicated driver and personal support from enquiry to airport drop-off.
+                </p>
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="navigate('journeys')" class="px-6 py-3 rounded-full bg-[#f7c74b] hover:bg-[#ffda74] text-[#173c2b] text-sm font-semibold shadow-sm transition">
+                    Explore Our Tours <span aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" onclick="navigate('consultation')" class="px-6 py-3 rounded-full border border-white text-white hover:bg-white hover:text-deepgreen text-sm font-semibold transition">
+                    Book a Free Consultation
+                  </button>
+                </div>
               </div>
             </div>
+            <svg class="absolute bottom-0 left-0 w-full h-14 sm:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 62 C260 130 455 0 700 25 C975 53 1120 150 1440 23 L1440 100 L0 100 Z" fill="#EDE5D8" />
+              <path d="M0 62 C260 130 455 0 700 25 C975 53 1120 150 1440 23" fill="none" stroke="#E8B83D" stroke-width="8" />
+            </svg>
           </div>
 
           ${renderTrustStrip()}
