@@ -1,5 +1,8 @@
 Options -Indexes
 
+AddType image/svg+xml .svg
+AddType image/x-icon .ico
+
 # Block direct HTTP access to SQL files, hidden files, and git metadata
 <FilesMatch "\.(sql|md|example\.php|gitignore)$">
   <IfModule mod_authz_core.c>

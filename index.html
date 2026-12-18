@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
   <title>SEYLORI — Private Sri Lanka Tours | Discover Sri Lanka, Your Way</title>
   <meta name="description" content="SEYLORI Private Sri Lanka Tours. Tailored private Sri Lanka holidays for travellers from Australia, the UK and Europe. 10-Day Private Sri Lanka Explorer, personal local support, and transparent pricing." />
 
@@ -148,11 +152,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-3">
         <a href="#home" onclick="navigate('home'); return false;" class="flex flex-col items-center group shrink-0" aria-label="SEYLORI Private Sri Lanka Tours Home">
-          <span class="wordmark-title text-2xl sm:text-[1.75rem] leading-none">SEYLORI</span>
-          <span class="flex items-center gap-1.5 mt-1">
-            <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
-            <span class="wordmark-sub uppercase font-medium">Private Sri Lanka Tours</span>
-            <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
+          <img id="brand-logo" alt="SEYLORI Private Sri Lanka Tours" class="hidden h-11 sm:h-12 w-auto max-w-[220px] object-contain" />
+          <span id="brand-wordmark" class="flex flex-col items-center">
+            <span class="wordmark-title text-2xl sm:text-[1.75rem] leading-none">SEYLORI</span>
+            <span class="flex items-center gap-1.5 mt-1">
+              <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
+              <span class="wordmark-sub uppercase font-medium">Private Sri Lanka Tours</span>
+              <span class="w-3 sm:w-4 h-[1px] bg-gold"></span>
+            </span>
           </span>
         </a>
 
@@ -401,6 +408,8 @@
         whatsapp_url: 'https://wa.me/94773098574',
         instagram_url: '',
         facebook_url: '',
+        brand_logo: '',
+        brand_favicon: '',
         team_photo_owner: '',
         team_photo_hotel: '',
         team_photo_drivers: ''
@@ -455,6 +464,37 @@
       } catch (e) {}
     }
 
+    function applyBrandAssets() {
+      const logo = document.getElementById('brand-logo');
+      const wordmark = document.getElementById('brand-wordmark');
+      logo.onerror = () => {
+        logo.classList.add('hidden');
+        wordmark.classList.remove('hidden');
+      };
+      if (app.settings.brand_logo) {
+        logo.src = app.settings.brand_logo;
+        logo.classList.remove('hidden');
+        wordmark.classList.add('hidden');
+      } else {
+        logo.removeAttribute('src');
+        logo.classList.add('hidden');
+        wordmark.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(link => {
+        if (!link.dataset.defaultHref) {
+          link.dataset.defaultHref = link.getAttribute('href');
+          link.dataset.defaultType = link.getAttribute('type') || '';
+          link.dataset.defaultSizes = link.getAttribute('sizes') || '';
+        }
+        link.setAttribute('href', app.settings.brand_favicon || link.dataset.defaultHref);
+        const type = app.settings.brand_favicon ? 'image/png' : link.dataset.defaultType;
+        const sizes = app.settings.brand_favicon ? '' : link.dataset.defaultSizes;
+        if (type) link.setAttribute('type', type); else link.removeAttribute('type');
+        if (sizes) link.setAttribute('sizes', sizes); else link.removeAttribute('sizes');
+      });
+    }
+
     async function apiFetch(route, options = {}) {
       const url = API_BASE + encodeURIComponent(route).replace(/%2F/g, '/').replace(/%3F/g, '&').replace(/%3D/g, '=');
       const fetchOpts = Object.assign({ credentials: 'same-origin' }, options);
@@ -486,6 +526,7 @@
         if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
         if (Array.isArray(data.tours) && data.tours.length) app.tours = data.tours;
         if (data.settings) app.settings = Object.assign(app.settings, data.settings);
+        applyBrandAssets();
         app.bankTransfer = Array.isArray(data.bankTransfer) ? data.bankTransfer : [];
         app.turnstileSiteKey = data.turnstileSiteKey || '';
         app.user = data.user || null;
@@ -514,6 +555,7 @@
         if (data.markets) app.markets = data.markets;
         if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
         if (data.settings) app.settings = Object.assign(app.settings, data.settings);
+        applyBrandAssets();
         if (!app.adminData.tours.some(t => t.id === app.adminData.selectedTourId) && app.adminData.tours.length) {
           app.adminData.selectedTourId = app.adminData.tours[0].id;
         }
@@ -2557,6 +2599,21 @@
                     <input type="url" name="facebook_url" value="${escapeHtml(app.settings.facebook_url || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs" />
                   </div>
                 </div>
+                <p class="text-xs text-muted">Upload a JPG, PNG or WebP logo and a square PNG favicon. Clear a field and save to restore the default. SVG uploads are not supported.</p>
+                ${[
+                  ['brand_logo', 'Website Logo / Wordmark', 'image/jpeg,image/png,image/webp'],
+                  ['brand_favicon', 'Browser Favicon (PNG)', 'image/png']
+                ].map(([key, label, accept]) => `
+                  <div class="grid grid-cols-12 gap-2 items-end">
+                    <div class="col-span-8">
+                      <label for="set-${key}" class="block text-xs font-semibold text-deepgreen mb-1">${label}</label>
+                      <input type="text" id="set-${key}" name="${key}" value="${escapeHtml(app.settings[key] || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-1.5 rounded-lg border border-borderwarm bg-ivory text-xs" />
+                    </div>
+                    <div class="col-span-4">
+                      <input type="file" aria-label="Upload ${label}" accept="${accept}" ${!isOwner ? 'disabled' : ''} onchange="adminUploadPhoto(this, 'set-${key}')" class="text-[11px] w-full" />
+                    </div>
+                  </div>
+                `).join('')}
                 ${[
                   ['team_photo_owner', 'Adeesha Portrait URL'],
                   ['team_photo_hotel', 'Sunny\'s Garden Hotel Photo URL'],
@@ -2934,6 +2991,8 @@
       try {
         const res = await apiFetch('admin/settings/save', { method: 'POST', body: { settings } });
         app.settings = Object.assign(app.settings, res.settings);
+        applyBrandAssets();
+        renderCurrentView();
         showToast('Contact & photo settings saved.');
       } catch (err) {
         showToast(err.message, 'error');

@@ -73,3 +73,6 @@ Custom **PHP 8 + MySQL** web application for **SEYLORI — Private Sri Lanka Tou
 2. Enter and verify the bank name, account holder, account number or IBAN, currency and any needed routing or transfer instructions. Never enter banking passwords, PINs or credentials.
 3. Select the primary account, the secondary account, or both, and enable the public section. Save to display the selected details on the Pricing page; turn the public section off to hide both without deleting them. Only Owners can view unpublished details or make changes.
 4. Transfers happen outside the website. Staff must verify each payment manually; the website does not collect card details or automatically verify transfers. Independently confirm bank details with guests before requesting payment and obtain legal and business approval for the payment process.
+
+### Logo and favicon
+An Owner can upload a JPG, PNG or WebP logo and a square PNG favicon under **Admin → Contacts, Staff & Phase 2 Gate**. Click **Save Contact & Media Settings** after uploading. Clear a field and save to restore the default. SVG uploads are not accepted; export them as PNG first. Ensure `uploads/.htaccess` is deployed and Apache honors it, including for any SVGs uploaded by an earlier version. Visitors may need to refresh if their browser caches an older icon.

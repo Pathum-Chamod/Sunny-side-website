@@ -1,6 +1,6 @@
 Options -Indexes
 
-<FilesMatch "^(config\.php|config\.example\.php|bootstrap\.php|mailer\.php|auth\.php|recovery-worker\.php)$">
+<FilesMatch "^(config\.php|config\.example\.php|bootstrap\.php|branding\.php|mailer\.php|auth\.php|recovery-worker\.php)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

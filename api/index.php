@@ -263,6 +263,8 @@ function handleBootstrap(PDO $pdo): void
         'whatsapp_url' => $settings['whatsapp_url'] ?? ($CONFIG['site']['whatsapp_url'] ?? 'https://wa.me/'),
         'instagram_url' => $settings['instagram_url'] ?? '',
         'facebook_url' => $settings['facebook_url'] ?? '',
+        'brand_logo' => $settings['brand_logo'] ?? '',
+        'brand_favicon' => $settings['brand_favicon'] ?? '',
         'team_photo_owner' => $settings['team_photo_owner'] ?? '',
         'team_photo_hotel' => $settings['team_photo_hotel'] ?? '',
         'team_photo_drivers' => $settings['team_photo_drivers'] ?? '',
@@ -956,7 +958,16 @@ function handleAdminSaveSettings(PDO $pdo): void
     $user = requireOwner();
     $data = getJsonBody();
     $settings = $data['settings'] ?? [];
-    $allowedKeys = ['contact_email', 'whatsapp_url', 'instagram_url', 'facebook_url', 'team_photo_owner', 'team_photo_hotel', 'team_photo_drivers'];
+    $allowedKeys = ['contact_email', 'whatsapp_url', 'instagram_url', 'facebook_url', 'brand_logo', 'brand_favicon', 'team_photo_owner', 'team_photo_hotel', 'team_photo_drivers'];
+
+    foreach (['brand_logo' => false, 'brand_favicon' => true] as $key => $favicon) {
+        if (array_key_exists($key, $settings) && (!is_string($settings[$key])
+            || !validBrandImage(trim($settings[$key]), $favicon, dirname(__DIR__) . '/uploads'))) {
+            jsonResponse(['ok' => false, 'error' => $favicon
+                ? 'Upload a square PNG favicon, or clear the field to restore the default.'
+                : 'Upload a valid JPG, PNG, or WebP logo, or clear the field to restore the default.'], 400);
+        }
+    }
 
     $stmt = $pdo->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
     foreach ($allowedKeys as $k) {

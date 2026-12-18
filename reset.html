@@ -6,10 +6,28 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
   <title>Reset admin password | SEYLORI</title>
   <script>
     const resetToken = new URLSearchParams(location.hash.slice(1)).get('token') || '';
     history.replaceState(null, '', location.pathname + location.search);
+    fetch('api/index.php?route=bootstrap', { credentials: 'same-origin' })
+      .then(response => {
+        if (!response.ok) throw new Error('Brand settings could not be loaded.');
+        return response.json();
+      })
+      .then(data => {
+        if (!data.settings || !data.settings.brand_favicon) return;
+        document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach(link => {
+          link.href = data.settings.brand_favicon;
+          link.setAttribute('type', 'image/png');
+          link.removeAttribute('sizes');
+        });
+      })
+      .catch(error => console.error('Using default favicon:', error));
   </script>
   <style>
     body { font: 16px system-ui, sans-serif; background: #f5f2e9; color: #153a32; padding: 2rem 1rem; }

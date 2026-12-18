@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/branding.php';
+
 /**
  * SEYLORI — Shared API Bootstrap, Database & Security Helpers
  */
@@ -170,6 +172,12 @@ function getSiteSettings(PDO $pdo): array
     $out = [];
     foreach ($rows as $row) {
         $out[$row['setting_key']] = $row['setting_value'];
+    }
+    foreach (['brand_logo' => false, 'brand_favicon' => true] as $key => $favicon) {
+        if (isset($out[$key]) && !validBrandImage($out[$key], $favicon, dirname(__DIR__) . '/uploads')) {
+            error_log("Invalid {$key} setting; using the default branding.");
+            $out[$key] = '';
+        }
     }
     return $out;
 }

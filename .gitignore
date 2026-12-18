@@ -6,3 +6,4 @@ api/config.php
 # Uploaded media (managed on server)
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess

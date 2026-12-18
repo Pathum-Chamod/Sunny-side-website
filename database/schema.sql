@@ -226,6 +226,8 @@ INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`) VALUES
 ('whatsapp_url', 'https://wa.me/94773098574'),
 ('instagram_url', ''),
 ('facebook_url', ''),
+('brand_logo', ''),
+('brand_favicon', ''),
 ('team_photo_owner', ''),
 ('team_photo_hotel', ''),
 ('team_photo_drivers', ''),
