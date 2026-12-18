@@ -337,7 +337,7 @@
 
     const DEFAULT_PUBLIC_DATA = {
       markets: {
-        AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', published: true, rateStatus: 'Provisional', tiers: { 2: 2399, 4: 2199, 5: 2099, 6: 1999 }, seasonalNotes: '' },
+        AU: { code: 'AU', name: 'Australia', currency: 'AUD', symbol: 'A$', published: false, rateStatus: 'Enquiry Only', tiers: { 2: null, 4: null, 5: null, 6: null }, seasonalNotes: '' },
         UK: { code: 'UK', name: 'United Kingdom', currency: 'GBP', symbol: '£', published: false, rateStatus: 'Enquiry Only', tiers: { 2: null, 4: null, 5: null, 6: null }, seasonalNotes: '' },
         EU: { code: 'EU', name: 'Europe', currency: 'EUR', symbol: '€', published: false, rateStatus: 'Enquiry Only', tiers: { 2: null, 4: null, 5: null, 6: null }, seasonalNotes: '' }
       },
@@ -411,6 +411,8 @@
     let app = {
       backendOnline: false,
       backendNotice: '',
+      csrfToken: '',
+      authView: 'login',
       market: prefs.market || 'AU',
       cookieConsent: prefs.cookieConsent || null,
       turnstileSiteKey: '',
@@ -419,11 +421,13 @@
       seasonalRates: [],
       tours: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.tours)),
       settings: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.settings)),
+      bankTransfer: [],
       adminData: {
         enquiries: [],
         auditLogs: [],
         tours: [],
         users: [],
+        bankTransferSettings: null,
         loaded: false,
         selectedTourId: 'explorer-10',
         statusFilter: 'ALL',
@@ -454,6 +458,10 @@
     async function apiFetch(route, options = {}) {
       const url = API_BASE + encodeURIComponent(route).replace(/%2F/g, '/').replace(/%3F/g, '&').replace(/%3D/g, '=');
       const fetchOpts = Object.assign({ credentials: 'same-origin' }, options);
+      if ((fetchOpts.method || 'GET').toUpperCase() === 'POST') {
+        if (!app.csrfToken) throw new Error('The secure session is not ready. Refresh the page and try again.');
+        fetchOpts.headers = Object.assign({}, fetchOpts.headers || {}, { 'X-CSRF-Token': app.csrfToken });
+      }
       if (fetchOpts.body && !(fetchOpts.body instanceof FormData)) {
         fetchOpts.headers = Object.assign({ 'Content-Type': 'application/json' }, fetchOpts.headers || {});
         if (typeof fetchOpts.body !== 'string') fetchOpts.body = JSON.stringify(fetchOpts.body);
@@ -473,10 +481,12 @@
         const data = await apiFetch('bootstrap');
         app.backendOnline = true;
         app.backendNotice = '';
+        app.csrfToken = data.csrfToken || '';
         if (data.markets) app.markets = data.markets;
         if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
         if (Array.isArray(data.tours) && data.tours.length) app.tours = data.tours;
         if (data.settings) app.settings = Object.assign(app.settings, data.settings);
+        app.bankTransfer = Array.isArray(data.bankTransfer) ? data.bankTransfer : [];
         app.turnstileSiteKey = data.turnstileSiteKey || '';
         app.user = data.user || null;
         if (app.user && currentRoute.page === 'admin') {
@@ -484,6 +494,7 @@
         }
       } catch (err) {
         app.backendOnline = false;
+        app.bankTransfer = [];
         app.backendNotice = err.message || 'Running in offline preview mode (PHP/MySQL API unreachable).';
       }
       updateHeaderMarketUI();
@@ -498,6 +509,7 @@
         app.adminData.auditLogs = data.auditLogs || [];
         app.adminData.tours = data.tours || [];
         app.adminData.users = data.users || [];
+        app.adminData.bankTransferSettings = data.bankTransferSettings || null;
         app.adminData.loaded = true;
         if (data.markets) app.markets = data.markets;
         if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
@@ -509,6 +521,7 @@
         if (err.status === 401) {
           app.user = null;
           app.adminData.loaded = false;
+          app.adminData.bankTransferSettings = null;
         } else {
           showToast(err.message, 'error');
         }
@@ -530,6 +543,10 @@
     function formatCurrency(code, num) {
       const m = app.markets[code] || { symbol: code + ' ' };
       return (m.symbol || '') + Number(num).toLocaleString('en-AU', { maximumFractionDigits: 0 });
+    }
+
+    function ratesArePublic(market) {
+      return market && market.published && market.rateStatus === 'Confirmed';
     }
 
     function showToast(message, type = 'success') {
@@ -750,7 +767,7 @@
     function getMarketPriceSummary() {
       const m = app.markets[app.market];
       const t2 = m && m.tiers ? m.tiers[2] : null;
-      if (m && m.published && t2) {
+      if (ratesArePublic(m) && t2) {
         const total2 = t2 * 2;
         return {
           headline: `From ${formatCurrency(m.code, t2)} pp*`,
@@ -781,7 +798,7 @@
         case 'request': html = renderRequestView(params); break;
         case 'why': html = renderWhyView(); break;
         case 'about': html = renderAboutView(); break;
-        case 'consultation': html = renderConsultationView(); break;
+        case 'consultation': html = renderConsultationRequestView(); break;
         case 'contact': html = renderContactView(); break;
         case 'legal': html = renderLegalView(params.tab || 'terms'); break;
         case 'admin': html = renderAdminView(params.tab || 'pipeline'); break;
@@ -1029,7 +1046,7 @@
     function renderTourDetailView(tourId) {
       const tour = app.tours.find(t => t.id === tourId) || app.tours[0];
       const m = app.markets[app.market];
-      const hasPublishedTiers = m && m.published && m.tiers && m.tiers[2];
+      const hasPublishedTiers = ratesArePublic(m) && m.tiers && m.tiers[2];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
@@ -1186,11 +1203,11 @@
     function renderPricingView() {
       const m = app.markets[app.market];
       const au = app.markets.AU;
-      const isAUPublished = au && au.published && au.tiers && au.tiers[2];
+      const isAUPublished = ratesArePublic(au) && au.tiers && au.tiers[2];
       const pp2AU = au && au.tiers ? au.tiers[2] : null;
       const tot2AU = pp2AU ? pp2AU * 2 : null;
       const tour = app.tours[0];
-      const showMarketTiers = m && m.published && m.tiers && m.tiers[2];
+      const showMarketTiers = ratesArePublic(m) && m.tiers && m.tiers[2];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-12">
@@ -1274,7 +1291,7 @@
                   <div class="sm:pr-4 sm:border-r border-borderwarm">
                     <div class="text-xs font-semibold uppercase tracking-wider text-muted">Australia:</div>
                     <div class="font-serif text-2xl font-semibold text-deepgreen mt-1">${isAUPublished ? `From ${formatCurrency('AU', pp2AU)} pp*` : 'Enquiry Only'}</div>
-                    <div class="text-xs text-muted mt-1">${isAUPublished ? `${formatCurrency('AU', tot2AU)} total (2 travellers)` : 'Provisional rates unpublished'}</div>
+                    <div class="text-xs text-muted mt-1">${isAUPublished ? `${formatCurrency('AU', tot2AU)} total (2 travellers)` : 'Request a personalised quote'}</div>
                   </div>
                   <div>
                     <div class="text-xs font-semibold uppercase tracking-wider text-forest">${escapeHtml(m.name)}:</div>
@@ -1320,7 +1337,7 @@
             ${[2, 4, 5, 6].map(size => {
               const pp = m && m.tiers ? m.tiers[size] : null;
               const tot = pp ? pp * size : null;
-              const showTier = m && m.published && pp;
+              const showTier = ratesArePublic(m) && pp;
               return `
                 <button type="button" onclick="navigate('request', { tourId: '${escapeHtml(tour.id)}', partySize: '${size}' })" class="text-left bg-card border border-borderwarm hover:border-forest rounded-xl p-4 flex items-center gap-3.5 transition group shadow-sm">
                   <div class="w-10 h-10 rounded-lg bg-ivory border border-borderwarm flex items-center justify-center text-forest shrink-0 group-hover:bg-deepgreen group-hover:text-white transition">
@@ -1373,6 +1390,25 @@
               </div>
             </div>
           </div>
+
+          ${app.bankTransfer.length ? `
+            <section class="mt-8 bg-card border border-borderwarm rounded-2xl p-6 sm:p-8" aria-labelledby="bank-transfer-heading">
+              <h2 id="bank-transfer-heading" class="font-serif text-3xl font-semibold text-deepgreen">Bank Transfer Details</h2>
+              <p class="mt-2 text-sm text-muted">Please wait for your confirmed quote and verify these details with the SEYLORI team using a trusted contact before transferring. Transfers are made through your bank, not this website, and must be checked manually.</p>
+              <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${app.bankTransfer.map(account => `
+                  <div class="p-4 rounded-xl border border-borderwarm bg-ivory">
+                    <h3 class="font-serif text-xl font-semibold text-deepgreen">${escapeHtml(account.label)}</h3>
+                    <dl class="mt-3 space-y-2 text-sm">
+                      ${[['Bank', account.bankName], ['Account holder', account.accountName], ['Account number / IBAN', account.accountNumber], ['Routing / BSB / SWIFT', account.routing], ['Currency', account.currency], ['Transfer instructions', account.instructions]].filter(([, value]) => value).map(([label, value]) => `
+                        <div><dt class="text-xs font-semibold text-muted">${label}</dt><dd class="break-words">${escapeHtml(value)}</dd></div>
+                      `).join('')}
+                    </dl>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
 
           ${renderTrustStrip()}
         </section>
@@ -1518,7 +1554,7 @@
       const tierRate = m && m.tiers ? m.tiers[Number(party)] : null;
 
       let priceBlock = '';
-      if (m && m.published && hasFixedTier && tierRate) {
+      if (ratesArePublic(m) && hasFixedTier && tierRate) {
         const tot = tierRate * Number(party);
         priceBlock = `
           <div class="p-4 rounded-xl bg-ivory border border-borderwarm">
@@ -1609,6 +1645,7 @@
                 <div class="flex justify-between"><span class="text-muted">Market Currency:</span><strong class="text-deepgreen">${app.markets[payload.market].currency}</strong></div>
               </div>
               <p class="mt-4 text-xs text-muted">Next step: Adeesha's team will verify local hotel and driver availability and reply with an itemised, dated quote. No payment has been taken.</p>
+              ${!res.emailSent || !res.notificationSent ? '<p class="mt-4 text-sm text-red-800">There was a problem sending an email. Please contact us with your reference so we can follow up.</p>' : ''}
               <div class="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" onclick="navigate('home')" class="px-5 py-2.5 rounded-lg bg-deepgreen text-white text-sm font-medium">Return Home</button>
                 <button type="button" onclick="navigate('journeys')" class="px-5 py-2.5 rounded-lg border border-forest text-deepgreen text-sm font-medium">Explore Journeys</button>
@@ -1710,6 +1747,66 @@
     }
 
     /* -------------------- VIEW 8: BOOK A FREE CALL (CONSULTATION) -------------------- */
+    function renderConsultationRequestView() {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      return `
+        <section class="max-w-2xl mx-auto px-4 pt-12 pb-16">
+          <div class="bg-card border border-borderwarm rounded-2xl p-7 shadow-sm">
+            <h1 class="font-serif text-4xl font-semibold text-deepgreen">Request a Free Consultation</h1>
+            <p class="mt-4 text-sm text-muted">Suggest a time. Our team will check availability and email you a meeting link once confirmed; your request is not a booking.</p>
+            <form onsubmit="submitConsultationRequest(event)" class="mt-6 space-y-4">
+              <input type="text" name="website_hp" tabindex="-1" autocomplete="off" class="hidden" />
+              <label class="block text-sm">Full name <input name="name" required maxlength="150" class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="block text-sm">Email <input type="email" name="email" required maxlength="190" class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="block text-sm">Country <input name="country" required maxlength="100" value="${escapeHtml(app.markets[app.market].name)}" class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="block text-sm">Phone (optional) <input name="phone" type="tel" maxlength="60" class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="block text-sm">Preferred date and time in your timezone <input name="localDateTime" type="datetime-local" required class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="block text-sm">Timezone (IANA name, e.g. Australia/Sydney) <input name="timezone" required value="${escapeHtml(zone)}" maxlength="80" class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="block text-sm">What would you like to discuss? <textarea name="notes" maxlength="4000" rows="3" class="block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory"></textarea></label>
+              <label class="block text-sm">What is 3 + 4? <input name="spamCheck" required inputmode="numeric" class="block w-24 mt-1 p-2 rounded border border-borderwarm bg-ivory" /></label>
+              <label class="flex items-start gap-2 text-sm"><input name="privacyAccepted" type="checkbox" required class="mt-1" /><span>I acknowledge the <a href="#legal/privacy" onclick="navigate('legal', { tab: 'privacy' }); return false;" class="underline">privacy notice</a>.</span></label>
+              <button type="submit" class="px-6 py-3 rounded-lg bg-terracotta text-white text-sm font-semibold">Send consultation request →</button>
+            </form>
+          </div>
+        </section>
+      `;
+    }
+
+    async function submitConsultationRequest(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.privacyAccepted = !!data.privacyAccepted;
+      data.market = app.market;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        const res = await apiFetch('consultations', { method: 'POST', body: data });
+        document.getElementById('app-main').innerHTML = `
+          <section class="max-w-2xl mx-auto px-4 py-14"><div class="bg-card border border-borderwarm rounded-2xl p-7">
+            <h1 class="font-serif text-3xl font-semibold">Consultation request received</h1>
+            <p class="mt-4 text-sm">Reference: <strong>${escapeHtml(res.reference)}</strong>. Your preferred time is not yet confirmed. Our team will contact you.</p>
+            ${!res.emailSent || !res.notificationSent ? '<p class="mt-4 text-sm text-red-800">There was a problem sending an email. Please contact us with your reference so we can follow up.</p>' : ''}
+            <button type="button" onclick="navigate('contact')" class="mt-5 underline">Contact us</button>
+          </div></section>`;
+      } catch (err) {
+        showToast(err.message, 'error');
+        button.disabled = false;
+      }
+    }
+
+    function renderConsultationUnavailableView() {
+      return `
+        <section class="max-w-2xl mx-auto px-4 pt-12 pb-16">
+          <div class="bg-card border border-borderwarm rounded-2xl p-7 shadow-sm">
+            <h1 class="font-serif text-4xl font-semibold text-deepgreen">Arrange a Free Consultation</h1>
+            <p class="mt-4 text-sm text-muted">Online scheduling is temporarily unavailable. Please contact our team with your preferred dates and timezone. We will arrange a time and send you a meeting link.</p>
+            <button type="button" onclick="navigate('contact')" class="mt-6 px-6 py-3 rounded-lg bg-terracotta hover:bg-terracottadark text-white text-sm font-semibold">Contact Us →</button>
+          </div>
+        </section>
+      `;
+    }
+
     function renderConsultationView() {
       const dates = [];
       for (let i = 1; i <= 14; i++) {
@@ -2005,7 +2102,11 @@
           }
         });
         e.target.reset();
-        showToast(`Message sent (${res.reference}). Our team has been notified.`);
+        if (!res.emailSent || !res.notificationSent) {
+          showToast(`Message saved (${res.reference}), but email delivery failed. Please contact us with your reference.`, 'error');
+        } else {
+          showToast(`Message sent (${res.reference}). Our team has been notified.`);
+        }
       } catch (err) {
         showToast(err.message, 'error');
       }
@@ -2035,7 +2136,8 @@
               <h2 class="font-serif text-2xl font-semibold text-deepgreen">Booking, Deposit &amp; Cancellation Terms</h2>
               <p><strong>1. Availability Verification:</strong> Submitting a Request to Book does not constitute a confirmed reservation. SEYLORI verifies local accommodation, transport, and guide availability before issuing an itemised, dated quote.</p>
               <p><strong>2. Deposit &amp; Balance:</strong> Once a quote is approved, guests may choose a 25% deposit or pay 100% in full. The 75% balance is due 45 days prior to arrival. Confirmed bookings within 45 days of arrival require 100% full payment.</p>
-              <p><strong>3. Phase 1 Status:</strong> Online card payments and BNPL services (Afterpay/Zip/Klarna/Clearpay) are disabled in Phase 1 pending formal legal and merchant approval.</p>
+              <p><strong>3. Cancellations &amp; Refunds:</strong> Please <a href="#contact" onclick="navigate('contact'); return false;" class="underline text-forest">contact the SEYLORI manager or owner</a> for details of any cancellation fees and refunds applicable to your booking. Please request these terms in writing before confirming your booking. Your rights under applicable consumer law are not affected.</p>
+              <p><strong>4. Phase 1 Status:</strong> Online card payments and BNPL services (Afterpay/Zip/Klarna/Clearpay) are disabled in Phase 1 pending formal legal and merchant approval.</p>
             ` : activeTab === 'privacy' ? `
               <h2 class="font-serif text-2xl font-semibold text-deepgreen">Privacy &amp; Cookie Policy</h2>
               <p>We collect only the personal details you voluntarily provide in enquiry, consultation, and contact forms to verify travel availability and prepare your quote. Marketing opt-in is strictly separate and unchecked by default.</p>
@@ -2067,19 +2169,43 @@
                 </div>
               ` : ''}
 
+              ${app.authView === 'verify' ? `
+                <p class="mt-4 text-sm">Enter the 8-digit code sent to your admin email. It expires after 10 minutes.</p>
+                <form onsubmit="handleAdminVerify(event)" class="mt-5 space-y-4">
+                  <label class="block text-sm">Email verification code
+                    <input name="code" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" class="block w-full mt-1 px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </label>
+                  <button type="submit" class="w-full py-3 rounded-lg bg-deepgreen text-white text-sm font-semibold">Verify and sign in</button>
+                </form>
+                <button type="button" onclick="setAuthView('login')" class="mt-4 text-sm underline">Back to sign in</button>
+              ` : app.authView === 'forgot' ? `
+                <p class="mt-4 text-sm">Enter your admin email. If the account is eligible, reset instructions will be emailed to you.</p>
+                <form onsubmit="handleAdminForgot(event)" class="mt-5 space-y-4">
+                  <label class="block text-sm">Admin email
+                    <input type="email" name="email" required autocomplete="email" class="block w-full mt-1 px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  </label>
+                  <button type="submit" class="w-full py-3 rounded-lg bg-deepgreen text-white text-sm font-semibold">Send reset instructions</button>
+                </form>
+                <button type="button" onclick="setAuthView('login')" class="mt-4 text-sm underline">Back to sign in</button>
+              ` : app.authView === 'forgot-sent' ? `
+                <p class="mt-5 text-sm" role="status">If the account is eligible, reset instructions will be emailed to you. Please check your inbox and spam folder.</p>
+                <button type="button" onclick="setAuthView('login')" class="mt-4 text-sm underline">Back to sign in</button>
+              ` : `
               <form onsubmit="handleAdminLogin(event)" class="mt-5 space-y-4">
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1">Email</label>
-                  <input type="email" name="email" required placeholder="adeesha@seylori.com" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  <label for="admin-email" class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1">Email</label>
+                  <input id="admin-email" type="email" name="email" required autocomplete="username" placeholder="adeesha@seylori.com" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1">Password</label>
-                  <input type="password" name="password" required class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
+                  <label for="admin-password" class="block text-xs font-semibold uppercase tracking-wider text-deepgreen mb-1">Password</label>
+                  <input id="admin-password" type="password" name="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-lg border border-borderwarm bg-ivory text-sm" />
                 </div>
                 <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-lg bg-deepgreen hover:bg-forest text-white text-sm font-semibold transition">
                   Sign In →
                 </button>
               </form>
+              <button type="button" onclick="setAuthView('forgot')" class="mt-4 text-sm underline">Forgot password?</button>
+              `}
             </div>
           </section>
         `;
@@ -2174,6 +2300,19 @@
                           <div class="font-medium text-ink">${escapeHtml(enq.packageChoice)}</div>
                           <div class="text-xs text-muted">Party: ${escapeHtml(enq.partySize)} · Date: ${escapeHtml(enq.startDate)} · ${escapeHtml(enq.rooms)}</div>
                           ${enq.message ? `<div class="text-xs text-muted mt-1 line-clamp-2">${escapeHtml(enq.message)}</div>` : ''}
+                          ${enq.consultation && !enq.consultationRequest ? `
+                            <div class="mt-2 text-xs text-red-800">Older booking: ${escapeHtml(enq.consultation.date)} ${escapeHtml(enq.consultation.slotIst)} Sri Lanka time. Its original meeting link may not work; contact the guest and send a verified link manually.</div>
+                          ` : ''}
+                          ${enq.consultationRequest ? `
+                            <div class="text-xs text-forest mt-2">Requested: ${escapeHtml(new Date(enq.consultationRequest.requestedAtUtc).toLocaleString('en-GB', { timeZone: enq.consultationRequest.timezone, dateStyle: 'medium', timeStyle: 'short' }))} (${escapeHtml(enq.consultationRequest.timezone)})</div>
+                            <form onsubmit="adminSendMeeting(event, '${escapeHtml(enq.id)}')" class="mt-2 space-y-1">
+                              <label class="text-xs">Meeting link (HTTPS)
+                                <input name="meetingLink" type="url" required maxlength="1000" value="${escapeHtml(enq.consultationRequest.meetingLink)}" class="w-full px-2 py-1 rounded border border-borderwarm bg-ivory text-xs" />
+                              </label>
+                              <button type="submit" class="px-2 py-1 rounded bg-forest text-white text-xs">Save and email confirmation</button>
+                              <div class="text-xs text-muted">${enq.consultationRequest.linkSentAt ? 'Confirmation sent. Sending again emails the guest again.' : 'Confirm the requested time before sending.'}</div>
+                            </form>
+                          ` : ''}
                           ${enq.quote ? `<div class="text-xs font-semibold text-forest mt-1">${escapeHtml(enq.quote.quoteStatus)}: ${enq.quote.currency} ${enq.quote.total.toLocaleString()}</div>` : ''}
                         </td>
                         <td class="p-3.5 align-top space-y-2">
@@ -2437,6 +2576,40 @@
               </form>
 
               <div class="space-y-6">
+                ${isOwner && app.adminData.bankTransferSettings ? `
+                  <form onsubmit="adminSaveBankTransfer(event)" class="bg-card border border-borderwarm rounded-2xl p-6 space-y-4">
+                    <h2 class="font-serif text-2xl font-semibold text-deepgreen">Bank Transfer Details</h2>
+                    <p class="text-xs text-muted">Details you enable here are public on the Pricing page. Verify them carefully. Never enter passwords, PINs or online-banking credentials. This does not process or verify payments.</p>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-deepgreen">
+                      <input type="checkbox" name="transfer_enabled" ${app.adminData.bankTransferSettings.enabled ? 'checked' : ''} class="accent-forest" />
+                      Show bank transfer details publicly
+                    </label>
+                    ${app.adminData.bankTransferSettings.accounts.map((account, index) => `
+                      <fieldset class="border border-borderwarm rounded-xl p-4 space-y-3">
+                        <legend class="px-1 font-semibold text-deepgreen">${index === 0 ? 'Primary account' : 'Secondary account'}</legend>
+                        <label class="flex items-center gap-2 text-sm">
+                          <input type="checkbox" name="account_${index}_enabled" ${account.enabled ? 'checked' : ''} class="accent-forest" />
+                          Show this account when bank transfers are enabled
+                        </label>
+                        ${[
+                          ['bankName', 'Bank name', 120],
+                          ['accountName', 'Account holder', 150],
+                          ['accountNumber', 'Account number / IBAN', 120],
+                          ['routing', 'Routing / BSB / SWIFT (optional)', 180],
+                          ['currency', 'Currency code (e.g. AUD)', 3],
+                          ['instructions', 'Transfer instructions (optional)', 500]
+                        ].map(([field, label, max]) => `
+                          <label class="block text-xs font-semibold text-deepgreen">${label}
+                            <input type="text" name="account_${index}_${field}" maxlength="${max}" value="${escapeHtml(account[field])}" class="block w-full mt-1 px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-sm font-normal" />
+                          </label>
+                        `).join('')}
+                      </fieldset>
+                    `).join('')}
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-deepgreen text-white text-xs font-semibold">Save Bank Transfer Settings</button>
+                  </form>
+                ` : isOwner ? `
+                  <div class="bg-card border border-borderwarm rounded-2xl p-6 text-sm text-red-800">Bank transfer settings could not be loaded. Refresh and try again.</div>
+                ` : ''}
                 <div class="bg-card border border-borderwarm rounded-2xl p-6">
                   <h2 class="font-serif text-2xl font-semibold text-deepgreen mb-2">Staff &amp; Owner Accounts</h2>
                   ${!isOwner ? `<p class="text-xs text-muted">Only Adeesha Haljothi (Owner) can view or manage staff accounts.</p>` : `
@@ -2491,28 +2664,86 @@
           method: 'POST',
           body: { email: fd.get('email'), password: fd.get('password') }
         });
-        app.user = res.user;
-        await loadAdminDashboard();
-        renderCurrentView();
-        showToast(`Welcome back, ${res.user.name}`);
+        if (!res.verificationRequired) throw new Error('Verification could not be started.');
+        setAuthView('verify');
       } catch (err) {
         showToast(err.message, 'error');
         if (btn) { btn.disabled = false; btn.textContent = 'Sign In →'; }
       }
     }
 
-    async function handleAdminLogout() {
-      try { await apiFetch('auth/logout', { method: 'POST', body: {} }); } catch (e) {}
-      app.user = null;
-      app.adminData.loaded = false;
+    function setAuthView(view) {
+      app.authView = view;
       renderCurrentView();
-      showToast('Signed out.');
+    }
+
+    async function handleAdminVerify(e) {
+      e.preventDefault();
+      const button = e.currentTarget.querySelector('button[type="submit"]');
+      const code = new FormData(e.currentTarget).get('code');
+      button.disabled = true;
+      try {
+        const res = await apiFetch('auth/verify', { method: 'POST', body: { code } });
+        app.user = res.user;
+        app.authView = 'login';
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast(`Welcome back, ${res.user.name}`);
+      } catch (err) {
+        showToast(err.message, 'error');
+        button.disabled = false;
+      }
+    }
+
+    async function handleAdminForgot(e) {
+      e.preventDefault();
+      const button = e.currentTarget.querySelector('button[type="submit"]');
+      const email = new FormData(e.currentTarget).get('email');
+      button.disabled = true;
+      try {
+        await apiFetch('auth/forgot', { method: 'POST', body: { email } });
+        setAuthView('forgot-sent');
+      } catch (err) {
+        showToast(err.message, 'error');
+        button.disabled = false;
+      }
+    }
+
+    async function handleAdminLogout() {
+      try {
+        await apiFetch('auth/logout', { method: 'POST', body: {} });
+        app.user = null;
+        app.adminData.loaded = false;
+        app.adminData.bankTransferSettings = null;
+        app.csrfToken = '';
+        await bootstrapApp();
+        showToast('Signed out.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
     }
 
     async function refreshAdminData() {
       await loadAdminDashboard();
       renderCurrentView();
       showToast('Admin data refreshed.');
+    }
+
+    async function adminSendMeeting(e, id) {
+      e.preventDefault();
+      const button = e.currentTarget.querySelector('button');
+      const meetingLink = new FormData(e.currentTarget).get('meetingLink');
+      button.disabled = true;
+      try {
+        await apiFetch('admin/consultations/meeting', { method: 'POST', body: { id, meetingLink } });
+        await loadAdminDashboard();
+        renderCurrentView();
+        showToast('Meeting confirmation sent.');
+      } catch (err) {
+        showToast(err.message, 'error');
+        await loadAdminDashboard();
+        renderCurrentView();
+      }
     }
 
     async function adminUpdateEnquiry(id, status, notes) {
@@ -2709,6 +2940,32 @@
       }
     }
 
+    async function adminSaveBankTransfer(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const fd = new FormData(form);
+      const fields = ['bankName', 'accountName', 'accountNumber', 'routing', 'currency', 'instructions'];
+      const accounts = [0, 1].map(index => {
+        const account = { enabled: fd.has(`account_${index}_enabled`) };
+        fields.forEach(field => { account[field] = fd.get(`account_${index}_${field}`); });
+        return account;
+      });
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        const result = await apiFetch('admin/bank-transfer/save', {
+          method: 'POST', body: { enabled: fd.has('transfer_enabled'), accounts }
+        });
+        app.adminData.bankTransferSettings = result.bankTransferSettings;
+        app.bankTransfer = result.bankTransfer;
+        renderCurrentView();
+        showToast('Bank transfer settings saved.');
+      } catch (err) {
+        showToast(err.message, 'error');
+        button.disabled = false;
+      }
+    }
+
     async function adminCreateUser(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -2805,14 +3062,18 @@
       const quoteStatus = document.getElementById('qm-status').value;
       const sendEmail = !!document.getElementById('qm-send-email').checked;
       try {
-        await apiFetch('admin/quotes/save', {
+        const result = await apiFetch('admin/quotes/save', {
           method: 'POST',
           body: { id, currency, total, quoteStatus, sendEmail }
         });
         closeQuoteModal();
         await loadAdminDashboard();
         renderCurrentView();
-        showToast(`Quote saved for ${id}`);
+        if (sendEmail && !result.emailSent) {
+          showToast(`Quote saved for ${id}, but its email could not be sent. Check SMTP and retry.`, 'error');
+        } else {
+          showToast(`Quote saved for ${id}${sendEmail ? ' and emailed' : ''}.`);
+        }
       } catch (err) {
         showToast(err.message, 'error');
       }

@@ -128,6 +128,16 @@ CREATE TABLE IF NOT EXISTS `consultations` (
   CONSTRAINT `fk_consultations_enquiry` FOREIGN KEY (`enquiry_id`) REFERENCES `enquiries` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `consultation_requests` (
+  `enquiry_id` VARCHAR(32) NOT NULL,
+  `requested_at_utc` DATETIME NOT NULL,
+  `guest_timezone` VARCHAR(80) NOT NULL,
+  `meeting_link` VARCHAR(1000) NOT NULL DEFAULT '',
+  `link_sent_at` DATETIME NULL,
+  PRIMARY KEY (`enquiry_id`),
+  CONSTRAINT `fk_consultation_request_enquiry` FOREIGN KEY (`enquiry_id`) REFERENCES `enquiries` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS `audit_logs` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `actor_user_id` INT UNSIGNED NULL,
@@ -145,9 +155,9 @@ CREATE TABLE IF NOT EXISTS `site_settings` (
   PRIMARY KEY (`setting_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Seed default international markets (AU provisional rates; UK & EU enquiry-only until approved)
+-- Seed planning rates privately; the owner must explicitly approve and publish rates.
 INSERT IGNORE INTO `pricing_markets` (`code`, `name`, `currency`, `symbol`, `published`, `rate_status`, `tier_2`, `tier_4`, `tier_5`, `tier_6`) VALUES
-('AU', 'Australia', 'AUD', 'A$', 1, 'Provisional', 2399.00, 2199.00, 2099.00, 1999.00),
+('AU', 'Australia', 'AUD', 'A$', 0, 'Provisional', 2399.00, 2199.00, 2099.00, 1999.00),
 ('UK', 'United Kingdom', 'GBP', '£', 0, 'Enquiry Only', NULL, NULL, NULL, NULL),
 ('EU', 'Europe', 'EUR', '€', 0, 'Enquiry Only', NULL, NULL, NULL, NULL);
 

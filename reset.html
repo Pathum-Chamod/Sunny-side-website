@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+  <title>Reset admin password | SEYLORI</title>
+  <script>
+    const resetToken = new URLSearchParams(location.hash.slice(1)).get('token') || '';
+    history.replaceState(null, '', location.pathname + location.search);
+  </script>
+  <style>
+    body { font: 16px system-ui, sans-serif; background: #f5f2e9; color: #153a32; padding: 2rem 1rem; }
+    main { max-width: 32rem; margin: auto; padding: 2rem; background: white; border-radius: 1rem; }
+    label { display: block; margin-top: 1rem; }
+    input { box-sizing: border-box; display: block; width: 100%; padding: .7rem; margin-top: .4rem; }
+    button { margin-top: 1.5rem; padding: .8rem 1rem; background: #244b3c; color: white; border: 0; border-radius: .4rem; }
+    a { color: #244b3c; }
+    #message { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Reset admin password</h1>
+    <p>Choose a password with at least 12 characters, including a capital letter (A–Z) and a number (0–9). It must not exceed 72 UTF-8 bytes. The reset link can only be used once.</p>
+    <form id="reset-form">
+      <label>New password <input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+      <label>Confirm password <input type="password" name="confirm" autocomplete="new-password" minlength="12" required></label>
+      <button type="submit">Reset password</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p><a href="./#admin">Back to admin sign in</a></p>
+  </main>
+  <script>
+    const form = document.getElementById('reset-form');
+    const message = document.getElementById('message');
+    if (!/^[0-9a-f]{64}$/.test(resetToken)) {
+      message.textContent = 'This reset link is invalid. Request a new one from the admin sign-in page.';
+      form.hidden = true;
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const password = data.get('password');
+      if (password !== data.get('confirm')) {
+        message.textContent = 'The passwords do not match.';
+        return;
+      }
+      const length = new TextEncoder().encode(password).length;
+      if (Array.from(password).length < 12 || length > 72 || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || password.includes('\0')) {
+        message.textContent = 'Use at least 12 characters, at most 72 UTF-8 bytes, with a capital letter (A–Z) and a number (0–9).';
+        return;
+      }
+      const button = form.querySelector('button');
+      button.disabled = true;
+      message.textContent = '';
+      try {
+        const bootstrap = await fetch('api/index.php?route=bootstrap', { credentials: 'same-origin', cache: 'no-store' });
+        const session = await bootstrap.json();
+        if (!bootstrap.ok || !session.ok || !session.csrfToken) throw new Error('Could not start a secure session. Please try again.');
+        const response = await fetch('api/index.php?route=auth/reset', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': session.csrfToken },
+          body: JSON.stringify({ token: resetToken, password }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Password reset failed.');
+        form.reset();
+        form.hidden = true;
+        message.textContent = 'Password changed. You can now sign in.';
+      } catch (error) {
+        message.textContent = error.message || 'Password reset failed. Please try again.';
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

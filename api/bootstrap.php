@@ -25,6 +25,7 @@ if (session_status() === PHP_SESSION_NONE) {
         || (($_SERVER['SERVER_PORT'] ?? 80) == 443)
         || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 
+    ini_set('session.use_strict_mode', '1');
     session_name($CONFIG['security']['session_name'] ?? 'seylori_session');
     session_set_cookie_params([
         'lifetime' => (int)($CONFIG['security']['session_lifetime'] ?? 28800),
