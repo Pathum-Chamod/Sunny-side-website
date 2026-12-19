@@ -76,3 +76,11 @@ Custom **PHP 8 + MySQL** web application for **SEYLORI — Private Sri Lanka Tou
 
 ### Logo and favicon
 The supplied Seylori artwork is the default logo and favicon. An Owner can upload a JPG, PNG or WebP logo and a square PNG favicon under **Admin → Contacts, Staff & Phase 2 Gate**. Click **Save Contact & Media Settings** after uploading. Clear a field and save to restore the default. SVG uploads are not accepted; export them as PNG first. Ensure `uploads/.htaccess` is deployed and Apache honors it, including for any SVGs uploaded by an earlier version. Visitors may need to refresh if their browser caches an older icon.
+
+### Home page hero image
+The default hero is an AI-generated, photorealistic composite, not a photograph of an actual location. An Owner can upload a JPG, PNG or WebP under **Admin → Contacts, Staff & Phase 2 Gate → Home Page Hero Image** and then click **Save Contact & Media Settings**. Use a wide image, up to 5 MB, with the subject toward the center or right. Clear the field and save to restore the default image. Verify the rights and accuracy of replacement images before publishing.
+
+### Guest review book
+The book on **Why SEYLORI** starts empty. Before uploading, obtain permission from guests and review every page for contact details, signatures, photographs and other personal information; crop or redact as appropriate. Uploaded files are publicly accessible immediately, even before the book is saved. Do not upload unapproved originals. The supplied scans have not been included for this reason.
+
+In **Admin → Contacts, Staff & Phase 2 Gate → Guest Review Book**, the Owner can add up to 100 approved JPG, PNG or WebP images (5 MB each), enter dates exactly as written, reorder pages and save. Leave uncertain dates blank. Convert HEIC files to JPEG before upload. Image processing must preserve the original handwriting and dates; do not generate or invent reviews or dates. Removing a page hides it from the book but does not delete the publicly accessible uploaded file; remove that file from hosting separately if necessary. No database migration is needed for the book.

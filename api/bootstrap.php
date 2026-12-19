@@ -173,9 +173,9 @@ function getSiteSettings(PDO $pdo): array
     foreach ($rows as $row) {
         $out[$row['setting_key']] = $row['setting_value'];
     }
-    foreach (['brand_logo' => false, 'brand_favicon' => true] as $key => $favicon) {
+    foreach (['brand_logo' => false, 'brand_favicon' => true, 'home_hero_image' => false] as $key => $favicon) {
         if (isset($out[$key]) && !validBrandImage($out[$key], $favicon, dirname(__DIR__) . '/uploads')) {
-            error_log("Invalid {$key} setting; using the default branding.");
+            error_log("Invalid {$key} setting; using the default image.");
             $out[$key] = '';
         }
     }

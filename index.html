@@ -90,12 +90,31 @@
     }
 
     .home-hero-overlay {
-      background: linear-gradient(90deg, rgba(4, 29, 17, 0.94) 0%, rgba(4, 29, 17, 0.75) 38%, rgba(4, 29, 17, 0.14) 100%);
+      background: linear-gradient(90deg, rgba(4, 29, 17, 0.88) 0%, rgba(4, 29, 17, 0.55) 34%, rgba(4, 29, 17, 0.02) 85%);
+    }
+
+    .review-book {
+      background: #394c3c;
+      border: 1px solid #1e3026;
+      box-shadow: 0 16px 35px rgba(38, 59, 48, 0.2), inset 0 0 0 7px rgba(178, 151, 98, 0.25);
+    }
+    .review-book-page {
+      background: #f8f2e6;
+      box-shadow: inset 12px 0 20px -18px #5e4d35, 0 4px 14px rgba(0, 0, 0, 0.25);
+      animation: review-page-turn 0.3s ease-out;
+      transform-origin: left center;
+    }
+    @keyframes review-page-turn {
+      from { opacity: 0.5; transform: perspective(1000px) rotateY(-7deg); }
+      to { opacity: 1; transform: perspective(1000px) rotateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .review-book-page { animation: none; }
     }
 
     @media (max-width: 639px) {
       .home-hero-overlay {
-        background: linear-gradient(90deg, rgba(4, 29, 17, 0.91), rgba(4, 29, 17, 0.5)), linear-gradient(0deg, rgba(4, 29, 17, 0.45), transparent);
+        background: linear-gradient(90deg, rgba(4, 29, 17, 0.84), rgba(4, 29, 17, 0.27)), linear-gradient(0deg, rgba(4, 29, 17, 0.35), transparent);
       }
     }
 
@@ -341,6 +360,7 @@
     const API_BASE = 'api/index.php?route=';
 
     const PHOTOS = {
+      homeHero: 'assets/images/home-hero-srilanka.jpg',
       sigiriya: 'assets/images/sigiriya.jpg',
       ellaTrain: 'assets/images/ella-train.jpg',
       galleFort: 'assets/images/galle-fort.jpg',
@@ -419,6 +439,7 @@
         facebook_url: '',
         brand_logo: '',
         brand_favicon: '',
+        home_hero_image: '',
         team_photo_owner: '',
         team_photo_hotel: '',
         team_photo_drivers: ''
@@ -439,6 +460,8 @@
       seasonalRates: [],
       tours: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.tours)),
       settings: JSON.parse(JSON.stringify(DEFAULT_PUBLIC_DATA.settings)),
+      reviewBook: [],
+      reviewBookPage: 0,
       bankTransfer: [],
       adminData: {
         enquiries: [],
@@ -529,6 +552,7 @@
         if (data.seasonalRates) app.seasonalRates = data.seasonalRates;
         if (Array.isArray(data.tours) && data.tours.length) app.tours = data.tours;
         if (data.settings) app.settings = Object.assign(app.settings, data.settings);
+        app.reviewBook = Array.isArray(data.reviewBook) ? data.reviewBook : [];
         applyBrandAssets();
         app.bankTransfer = Array.isArray(data.bankTransfer) ? data.bankTransfer : [];
         app.turnstileSiteKey = data.turnstileSiteKey || '';
@@ -863,7 +887,7 @@
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-12" aria-labelledby="home-hero-title">
           <div class="relative min-h-[540px] sm:min-h-[580px] overflow-hidden rounded-2xl bg-deepgreen shadow-lg">
-            <img src="${PHOTOS.sigiriya}" alt="" aria-hidden="true" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[60%_center]" />
+            <img src="${escapeHtml(app.settings.home_hero_image || PHOTOS.homeHero)}" alt="" aria-hidden="true" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[60%_center]" onerror="this.onerror=null;this.src='${PHOTOS.homeHero}';console.warn('Hero image unavailable; using the default image.')" />
             <div class="home-hero-overlay absolute inset-0" aria-hidden="true"></div>
             <div class="relative z-10 flex min-h-[540px] sm:min-h-[580px] items-center px-6 sm:px-12 lg:px-16 pt-12 pb-28">
               <div class="max-w-xl text-white">
@@ -1722,8 +1746,53 @@
               </div>
             `).join('')}
           </div>
+          ${renderReviewBook()}
         </section>
       `;
+    }
+
+    function renderReviewBook() {
+      const pages = app.reviewBook;
+      const index = Math.min(app.reviewBookPage, Math.max(0, pages.length - 1));
+      const page = pages[index];
+      return `
+        <section class="mt-16 border-t border-borderwarm pt-10" aria-labelledby="review-book-title">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">Our Guest Book</span>
+            <h2 id="review-book-title" tabindex="-1" class="font-serif text-4xl font-semibold text-deepgreen mt-2">Words from our guests</h2>
+            <p class="mt-3 text-sm text-muted">A look through handwritten messages from our hospitality guest book.</p>
+          </div>
+          ${page ? `
+            <div class="review-book rounded-2xl p-4 sm:p-8 max-w-3xl mx-auto mt-8">
+              <div class="review-book-page rounded-sm p-3 sm:p-6">
+                <div class="flex justify-between gap-4 text-xs text-muted mb-3">
+                  <span>Guest book</span><span>${page.date ? escapeHtml(page.date) : ''}</span>
+                </div>
+                <a href="${escapeHtml(page.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open guest book page ${index + 1} at full size">
+                  <img src="${escapeHtml(page.image)}" alt="Handwritten guest book page ${index + 1}${page.date ? ', dated ' + escapeHtml(page.date) : ''}" class="w-full max-h-[75vh] object-contain" onerror="this.alt='This guest book page could not be loaded.';console.warn('Guest book image unavailable.')" />
+                </a>
+                <p class="text-center text-xs text-muted mt-3">Select the page to view the full-size image.</p>
+              </div>
+              <div class="flex items-center justify-between gap-3 mt-5 text-ivory">
+                <button type="button" onclick="turnReviewPage(-1)" ${index === 0 ? 'disabled' : ''} class="px-3 py-2 border border-ivory/50 rounded-lg text-sm disabled:opacity-40">← Previous</button>
+                <span aria-live="polite" class="text-sm">Page ${index + 1} of ${pages.length}</span>
+                <button type="button" onclick="turnReviewPage(1)" ${index === pages.length - 1 ? 'disabled' : ''} class="px-3 py-2 border border-ivory/50 rounded-lg text-sm disabled:opacity-40">Next →</button>
+              </div>
+            </div>
+          ` : `<p class="mt-8 text-center text-sm text-muted">Guest book pages will be shared here when ready.</p>`}
+        </section>
+      `;
+    }
+
+    function turnReviewPage(direction) {
+      const next = app.reviewBookPage + direction;
+      if (next < 0 || next >= app.reviewBook.length) return;
+      app.reviewBookPage = next;
+      const book = document.querySelector('[aria-labelledby="review-book-title"]');
+      book.outerHTML = renderReviewBook();
+      const button = document.querySelector(`[onclick="turnReviewPage(${direction})"]`);
+      if (button && !button.disabled) button.focus();
+      else document.getElementById('review-book-title').focus();
     }
 
     /* -------------------- VIEW 7: ABOUT US -------------------- */
@@ -2593,10 +2662,11 @@
                     <input type="url" name="facebook_url" value="${escapeHtml(app.settings.facebook_url || '')}" ${!isOwner ? 'disabled' : ''} class="w-full px-3 py-2 rounded-lg border border-borderwarm bg-ivory text-xs" />
                   </div>
                 </div>
-                <p class="text-xs text-muted">Upload a JPG, PNG or WebP logo and a square PNG favicon. Clear a field and save to restore the default. SVG uploads are not supported.</p>
+                <p class="text-xs text-muted">Upload a JPG, PNG or WebP logo or home hero image, and a square PNG favicon. Clear a field and save to restore the default. SVG uploads are not supported.</p>
                 ${[
                   ['brand_logo', 'Website Logo / Wordmark', 'image/jpeg,image/png,image/webp'],
-                  ['brand_favicon', 'Browser Favicon (PNG)', 'image/png']
+                  ['brand_favicon', 'Browser Favicon (PNG)', 'image/png'],
+                  ['home_hero_image', 'Home Page Hero Image', 'image/jpeg,image/png,image/webp']
                 ].map(([key, label, accept]) => `
                   <div class="grid grid-cols-12 gap-2 items-end">
                     <div class="col-span-8">
@@ -2627,6 +2697,23 @@
               </form>
 
               <div class="space-y-6">
+                ${isOwner ? `
+                  <form onsubmit="adminSaveReviewBook(event)" class="bg-card border border-borderwarm rounded-2xl p-6 space-y-4">
+                    <h2 class="font-serif text-2xl font-semibold text-deepgreen">Guest Review Book</h2>
+                    <p class="text-xs text-muted">Uploads are publicly accessible immediately, even before saving. First obtain permission and remove private details such as email addresses, phone numbers and photographs. Upload only approved pages.</p>
+                    <p class="text-xs text-muted">Use JPG, PNG or WebP up to 5 MB per page (convert HEIC first). Enter the date exactly as written, or leave it blank if unsure. Reorder pages using the arrows.</p>
+                    <div id="review-book-editor" class="space-y-3">
+                      ${app.reviewBook.map(page => renderReviewEditorRow(page)).join('')}
+                    </div>
+                    <button type="button" onclick="addReviewEditorRow()" class="px-4 py-2 border border-forest rounded-lg text-sm">Add page</button>
+                    <label class="flex items-start gap-2 text-xs">
+                      <input type="checkbox" name="approved" class="mt-0.5" />
+                      <span>I have permission to publish these pages and have checked them for personal information.</span>
+                    </label>
+                    <button type="submit" class="block px-5 py-2.5 rounded-lg bg-deepgreen text-white text-xs font-semibold disabled:opacity-40">Save review book</button>
+                    <p class="text-xs text-muted">Removing a page here hides it from the book but does not delete its public upload from the server.</p>
+                  </form>
+                ` : ''}
                 ${isOwner && app.adminData.bankTransferSettings ? `
                   <form onsubmit="adminSaveBankTransfer(event)" class="bg-card border border-borderwarm rounded-2xl p-6 space-y-4">
                     <h2 class="font-serif text-2xl font-semibold text-deepgreen">Bank Transfer Details</h2>
@@ -2967,11 +3054,100 @@
       if (!input.files || !input.files[0]) return;
       const fd = new FormData();
       fd.append('file', input.files[0]);
+      const form = input.form;
+      const submit = form && form.querySelector('button[type="submit"]');
+      if (form) {
+        const pending = Number(form.dataset.pendingUploads || 0);
+        if (pending === 0 && submit) form.dataset.submitWasDisabled = String(submit.disabled);
+        form.dataset.pendingUploads = String(pending + 1);
+        if (submit) submit.disabled = true;
+      }
+      input.disabled = true;
       try {
         const res = await apiFetch('admin/upload', { method: 'POST', body: fd });
         const target = document.getElementById(targetInputId);
-        if (target) target.value = res.url;
-        showToast('Photo uploaded! Click Save to publish.');
+        if (!target || target.form !== form) throw new Error('The form changed during upload. Please upload the image again.');
+        target.value = res.url;
+        const preview = document.getElementById(targetInputId + '-preview');
+        if (preview) {
+          preview.href = res.url;
+          preview.hidden = false;
+        }
+        showToast('Photo uploaded and publicly accessible. Click Save to use it.');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        input.disabled = false;
+        input.value = '';
+        if (form) {
+          const pending = Number(form.dataset.pendingUploads) - 1;
+          form.dataset.pendingUploads = String(pending);
+          if (pending === 0 && submit) submit.disabled = form.dataset.submitWasDisabled === 'true';
+        }
+      }
+    }
+
+    let reviewEditorSequence = 0;
+
+    function renderReviewEditorRow(page = { image: '', date: '' }) {
+      const id = `review-page-${++reviewEditorSequence}`;
+      return `
+        <fieldset class="review-editor-row p-3 border border-borderwarm rounded-xl space-y-2">
+          <legend class="px-1 text-xs font-semibold text-deepgreen">Book page</legend>
+          <input type="hidden" id="${id}" class="review-image" value="${escapeHtml(page.image)}" />
+          <label class="block text-xs">Approved page image
+            <input type="file" accept="image/jpeg,image/png,image/webp" onchange="adminUploadPhoto(this, '${id}')" class="block w-full mt-1 text-xs" />
+          </label>
+          <a id="${id}-preview" href="${escapeHtml(page.image)}" target="_blank" rel="noopener noreferrer" ${page.image ? '' : 'hidden'} class="text-xs underline text-deepgreen">Open uploaded page</a>
+          <label class="block text-xs">Date as written (optional)
+            <input type="text" class="review-date block w-full mt-1 p-2 rounded border border-borderwarm bg-ivory" maxlength="60" value="${escapeHtml(page.date)}" />
+          </label>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="moveReviewEditorRow(this, -1)" class="border border-borderwarm rounded px-2 py-1">Move up</button>
+            <button type="button" onclick="moveReviewEditorRow(this, 1)" class="border border-borderwarm rounded px-2 py-1">Move down</button>
+            <button type="button" onclick="this.closest('fieldset').remove()" class="border border-borderwarm rounded px-2 py-1">Remove</button>
+          </div>
+        </fieldset>
+      `;
+    }
+
+    function addReviewEditorRow() {
+      const editor = document.getElementById('review-book-editor');
+      if (editor.children.length >= 100) {
+        showToast('The book can contain at most 100 pages.', 'error');
+        return;
+      }
+      editor.insertAdjacentHTML('beforeend', renderReviewEditorRow());
+    }
+
+    function moveReviewEditorRow(button, direction) {
+      const row = button.closest('.review-editor-row');
+      const other = direction < 0 ? row.previousElementSibling : row.nextElementSibling;
+      if (other) row.parentNode.insertBefore(direction < 0 ? row : other, direction < 0 ? other : row);
+      button.focus();
+    }
+
+    async function adminSaveReviewBook(e) {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const pages = Array.from(form.querySelectorAll('.review-editor-row'), row => ({
+        image: row.querySelector('.review-image').value,
+        date: row.querySelector('.review-date').value
+      }));
+      if (pages.length && !form.elements.approved.checked) {
+        showToast('Confirm permission and the privacy check before saving.', 'error');
+        return;
+      }
+      if (pages.some(page => !page.image)) {
+        showToast('Upload an image for every page, or remove empty pages.', 'error');
+        return;
+      }
+      try {
+        const result = await apiFetch('admin/review-book/save', { method: 'POST', body: { pages, approved: form.elements.approved.checked } });
+        app.reviewBook = result.reviewBook;
+        app.reviewBookPage = 0;
+        renderCurrentView();
+        showToast('Guest book saved.');
       } catch (err) {
         showToast(err.message, 'error');
       }

@@ -8,6 +8,7 @@ declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 require __DIR__ . '/mailer.php';
 require __DIR__ . '/auth.php';
+require __DIR__ . '/review_book.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $route = trim((string)($_GET['route'] ?? ''), '/');
@@ -117,6 +118,11 @@ try {
         case 'admin/settings/save':
             if ($method !== 'POST') jsonResponse(['ok' => false, 'error' => 'Method not allowed'], 405);
             handleAdminSaveSettings($pdo);
+            break;
+
+        case 'admin/review-book/save':
+            if ($method !== 'POST') jsonResponse(['ok' => false, 'error' => 'Method not allowed'], 405);
+            handleAdminSaveReviewBook($pdo);
             break;
 
         case 'admin/bank-transfer/save':
@@ -265,6 +271,7 @@ function handleBootstrap(PDO $pdo): void
         'facebook_url' => $settings['facebook_url'] ?? '',
         'brand_logo' => $settings['brand_logo'] ?? '',
         'brand_favicon' => $settings['brand_favicon'] ?? '',
+        'home_hero_image' => $settings['home_hero_image'] ?? '',
         'team_photo_owner' => $settings['team_photo_owner'] ?? '',
         'team_photo_hotel' => $settings['team_photo_hotel'] ?? '',
         'team_photo_drivers' => $settings['team_photo_drivers'] ?? '',
@@ -277,6 +284,7 @@ function handleBootstrap(PDO $pdo): void
         'seasonalRates' => fetchSeasonalRates($pdo, true),
         'tours' => fetchTours($pdo, true),
         'settings' => $publicSettings,
+        'reviewBook' => getReviewBook($settings),
         'bankTransfer' => publicBankTransfer($settings),
         'turnstileSiteKey' => (string)($CONFIG['turnstile']['site_key'] ?? ''),
         'user' => currentUser(),
@@ -958,14 +966,14 @@ function handleAdminSaveSettings(PDO $pdo): void
     $user = requireOwner();
     $data = getJsonBody();
     $settings = $data['settings'] ?? [];
-    $allowedKeys = ['contact_email', 'whatsapp_url', 'instagram_url', 'facebook_url', 'brand_logo', 'brand_favicon', 'team_photo_owner', 'team_photo_hotel', 'team_photo_drivers'];
+    $allowedKeys = ['contact_email', 'whatsapp_url', 'instagram_url', 'facebook_url', 'brand_logo', 'brand_favicon', 'home_hero_image', 'team_photo_owner', 'team_photo_hotel', 'team_photo_drivers'];
 
-    foreach (['brand_logo' => false, 'brand_favicon' => true] as $key => $favicon) {
+    foreach (['brand_logo' => false, 'brand_favicon' => true, 'home_hero_image' => false] as $key => $favicon) {
         if (array_key_exists($key, $settings) && (!is_string($settings[$key])
             || !validBrandImage(trim($settings[$key]), $favicon, dirname(__DIR__) . '/uploads'))) {
             jsonResponse(['ok' => false, 'error' => $favicon
                 ? 'Upload a square PNG favicon, or clear the field to restore the default.'
-                : 'Upload a valid JPG, PNG, or WebP logo, or clear the field to restore the default.'], 400);
+                : 'Upload a valid JPG, PNG, or WebP image, or clear the field to restore the default.'], 400);
         }
     }
 
@@ -980,6 +988,32 @@ function handleAdminSaveSettings(PDO $pdo): void
     $settings = getSiteSettings($pdo);
     unset($settings['bank_transfer']);
     jsonResponse(['ok' => true, 'settings' => $settings]);
+}
+
+function handleAdminSaveReviewBook(PDO $pdo): void
+{
+    $user = requireOwner();
+    $data = getJsonBody();
+    if (!empty($data['pages']) && ($data['approved'] ?? false) !== true) {
+        jsonResponse(['ok' => false, 'error' => 'Confirm permission and the privacy check before saving.'], 400);
+    }
+    try {
+        $pages = validateReviewBook($data['pages'] ?? null, dirname(__DIR__) . '/uploads');
+    } catch (InvalidArgumentException $e) {
+        jsonResponse(['ok' => false, 'error' => $e->getMessage()], 400);
+    }
+    $value = json_encode($pages, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+    $pdo->beginTransaction();
+    try {
+        $stmt = $pdo->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
+        $stmt->execute(['review_book', $value]);
+        logAudit($pdo, $user['name'] . ' (Owner)', 'Updated the public guest review book.', $user['id']);
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
+    }
+    jsonResponse(['ok' => true, 'reviewBook' => $pages]);
 }
 
 function handleAdminSaveBankTransfer(PDO $pdo): void

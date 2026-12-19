@@ -228,6 +228,7 @@ INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`) VALUES
 ('facebook_url', ''),
 ('brand_logo', ''),
 ('brand_favicon', ''),
+('home_hero_image', ''),
 ('team_photo_owner', ''),
 ('team_photo_hotel', ''),
 ('team_photo_drivers', ''),
